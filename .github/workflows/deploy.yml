@@ -4,6 +4,7 @@ on:
     branches: [main]
   schedule:
     - cron: "17 */6 * * *"
+    - cron: "43 3 * * 1" # also saves the list, see the last job
   workflow_dispatch:
 permissions:
   contents: read
@@ -59,7 +60,7 @@ jobs:
   # Saves the list once a week. This also stops GitHub from pausing the schedule of a quiet repository.
   save:
     needs: sync
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.run_number % 28 == 0)
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 3 * * 1'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
