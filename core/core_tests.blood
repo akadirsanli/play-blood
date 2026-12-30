@@ -52,6 +52,10 @@ test "categories match whole words" {
     assert categorize("Sends mail") == "Apps"
     assert categorize("A side-scrolling planet-defence shooter") == "Games"
     assert categorize("Local model runner") == "Apps"
+    assert categorize("A 16-step stereo sequencer") == "Music"
+    assert categorize("Learn the Blood programming language in Hindi") == "Learn"
+    assert categorize("Physics and reinforcement learning") == "Graphics"
+    assert category_slug("Dev tools") == "dev-tools"
 }
 
 test "a desktop app is not playable on its product page" {
@@ -99,4 +103,9 @@ test "a gain needs a count from before it" {
     assert gained(counts, 50, 600, 3000, 500) == .Some(50)
     // Stars can also be taken back.
     assert gained(counts, 15, 0, 3000, 2000) == .Some(0)
+}
+
+test "sizes are written for people" {
+    assert short_size(0) == "1 KB" && short_size(950) == "950 KB" && short_size(1234) == "1.2 MB"
+    assert short_size(5000) == "5 MB" && short_size(53355) == "53 MB" && short_size(1_240_000) == "1.2 GB"
 }

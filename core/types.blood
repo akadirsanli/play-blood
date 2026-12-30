@@ -1,0 +1,46 @@
+/// The tiles that lead to one kind of project each.
+namespace core
+
+priv fn count_in(items: [Project], name: str) -> u64 {
+    let n: u64 = 0
+    for p in items { if p.category == name { n += 1 } }
+    n
+}
+
+/// The picture for a category: its first playable project that has one, else any of its projects that has one.
+pub fn face_of(items: [Project], name: str) -> str {
+    let spare = ""
+    for p in items {
+        if p.category != name || !p.shot { continue }
+        if p.kind is .Play { return p.slug() }
+        if spare.is_empty() { spare = p.slug() }
+    }
+    spare
+}
+
+/// One tile: a type of project and how many there are.
+@derive(Eq, std.Show, web.Wire)
+pub struct Tile {
+    pub href: str
+    pub name: str
+    pub note: str
+    /// Address of the picture, or empty.
+    pub image: str
+    pub here: bool
+}
+
+/// One tile for each category, and one for the pulse. `here` is the category of the page itself, or empty.
+pub fn tiles_of(items: [Project], base: str, here: str) -> Vec<Tile> {
+    let tiles: Vec<Tile> = []
+    for name in CATEGORIES {
+        let n = count_in(items, name)
+        if n == 0 { continue }
+        let face = face_of(items, name)
+        tiles.push(Tile {
+            href: "${base}/${category_slug(name)}/", name: name.clone(), note: grouped(n), here: name == here,
+            image: if face.is_empty() { "" } else { "${base}/shots/${face}.webp" },
+        })
+    }
+    tiles.push(Tile { href: "${base}/pulse/", name: "Pulse", note: "daily stats", image: "", here: false })
+    tiles
+}

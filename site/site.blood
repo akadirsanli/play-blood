@@ -21,7 +21,7 @@ priv fn Place.github(p: Place) -> str { "https://github.com/${p.repo}" }
 
 priv fn Place.submit(p: Place) -> str { "${p.github()}/issues/new?template=project.yml" }
 
-priv fn head_of(at: Place, title: str, about: str, canonical: str, image: str) -> web.Head {
+fn head_of(at: Place, title: str, about: str, canonical: str, image: str) -> web.Head {
     web.Head {
         title, description: about, canonical,
         icons: web.Icons { svg: at.link("/favicon.svg") },
@@ -38,7 +38,7 @@ priv const INK: str = """
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".03 .04" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter><filter id="stamp" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".06 .09" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></svg>
 """
 
-priv fn draw_top(at: Place, mut v: web.View<()>) {
+fn draw_top(at: Place, mut v: web.View<()>) {
     v.html(web.Html.trusted(INK))
     v.header(class: "top") { v =>
         v.link(at.link("/"), class: "logo") { v =>
@@ -58,7 +58,7 @@ priv fn draw_top(at: Place, mut v: web.View<()>) {
     }
 }
 
-priv fn draw_foot(at: Place, mut v: web.View<()>) {
+fn draw_foot(at: Place, mut v: web.View<()>) {
     v.footer(class: "foot") { v =>
         v.p { v => v.text("A community site, not affiliated with Anomaly. Projects belong to their authors and run on their own servers.") }
         v.p { v =>
@@ -73,7 +73,7 @@ priv fn draw_foot(at: Place, mut v: web.View<()>) {
 priv fn add_home(mut s: web.build.Site, at: Place, items: [core.Project], pulse: core.Pulse, wasm: str) {
     let canonical = s.canonical("/")
     let head = head_of(at, "Play Blood: run Blood projects in your browser", TAGLINE, canonical, s.canonical("/social.png"))
-    let props = arcade.Props { projects: items.to_vec(), base: at.base.clone() }
+    let props = arcade.Props { projects: items.to_vec(), base: at.base.clone(), tiles: core.tiles_of(items, at.base, "") }
     s.add_page("/", head) { v =>
         draw_top(at, mut v)
         draw_ticker(at, pulse, mut v)
@@ -134,7 +134,16 @@ priv fn add_player(mut s: web.build.Site, at: Place, p: core.Project, next: core
                 mode_button("btn when-wide", "normal", "Exit full view", mut v)
             }
             v.section(class: "about") { v =>
-                v.p(class: "about__text") { v => v.text(p.about) }
+                v.div(class: "about__text") { v =>
+                    v.p { v => v.text(p.about) }
+                    v.p(class: "facts") { v =>
+                        v.link(at.link("/${core.category_slug(p.category)}/")) { v => v.text(p.category) }
+                        let stars = "★ ${core.grouped(p.stars)} stars"
+                        v.span { v => v.text(stars) }
+                        if p.size > 0 { v.span { v => v.text("${core.short_size(p.size)} repository") } }
+                        v.span { v => v.text("since ${core.short_date(p.created)}, ${p.created[0..4]}") }
+                    }
+                }
                 v.div(class: "badge") { v =>
                     v.p { v => v.text("Your project? Put this badge in your README:") }
                     v.el("img") { v =>
@@ -163,7 +172,8 @@ priv fn add_player(mut s: web.build.Site, at: Place, p: core.Project, next: core
                                     v.attr("height", "700")
                                     v.attr("loading", "lazy")
                                 }
-                                v.span { v => v.text(x.name()) }
+                                v.span(class: "more__name") { v => v.text(x.name()) }
+                                v.span(class: "dim") { v => v.text(core.facts(x)) }
                             }
                         }
                     }
@@ -237,6 +247,7 @@ priv fn run() needs { std.sys.Fs, std.sys.Stdio, std.sys.Env } fails { std.sys.I
     let at = Place { repo: move repo, origin: s.origin.clone(), base: move base, css: move css }
 
     add_home(mut s, at, items, pulse, wasm)
+    add_types(mut s, at, items, wasm)
     if !pulse.at.is_empty() { add_pulse(mut s, at, items, pulse, history) }
     let live: Vec<core.Project> = []
     // Playable projects come first, so "Next" stays in the fun part for as long as it can.

@@ -31,9 +31,10 @@ struct Found {
     pub pages: bool
     pub topics: str
     pub created: str
+    pub size: u64
 }
 
-priv const REPO_JQ: str = "{repo:.full_name, about:(.description // \"\"), stars:.stargazers_count, homepage:(.homepage // \"\"), pages:.has_pages, topics:((.topics // [])|join(\",\")), created:.created_at}"
+priv const REPO_JQ: str = "{repo:.full_name, about:(.description // \"\"), stars:.stargazers_count, homepage:(.homepage // \"\"), pages:.has_pages, topics:((.topics // [])|join(\",\")), created:.created_at, size:.size}"
 
 /// Hand-written corrections in data/curated.json.
 @derive(Eq, std.Json)
@@ -233,7 +234,7 @@ priv fn run() needs { std.sys.Clock, std.sys.Fs, std.sys.Process, std.sys.Stdio,
         items.push(core.Project {
             repo: f.repo.clone(), about: shorten(f.about), stars: f.stars, url: move url, kind: .Native,
             category: move category, created: f.created[0..std.num.min(f.created.len(), 10)].clone(), shot: false,
-            day: gains[n].day, week: gains[n].week, pick: curated.picks.contains(f.repo),
+            day: gains[n].day, week: gains[n].week, size: f.size, pick: curated.picks.contains(f.repo),
         })
     }
     let answers = run_all(probes, 16)?

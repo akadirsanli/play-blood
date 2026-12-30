@@ -68,7 +68,7 @@ priv fn draw_columns(points: [core.Point], unit: str, mut v: web.View<()>) {
 }
 
 /// One bar for each name, longest first.
-priv fn draw_bars(points: [core.Point], label: str, unit: str, mut v: web.View<()>) {
+priv fn draw_bars(points: [core.Point], unit: str, mut v: web.View<()>) {
     let top = peak_of(points)
     v.div(class: "bars") { v =>
         for p in points {

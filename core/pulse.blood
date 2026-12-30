@@ -60,6 +60,8 @@ pub struct Pulse {
     pub playable: u64 = 0
     pub owners: u64 = 0
     pub project_stars: u64 = 0
+    /// Size of all the repositories together, in KB.
+    pub size: u64 = 0
     pub new_day: u64 = 0
     pub new_week: u64 = 0
     /// New projects on each day.
@@ -155,6 +157,8 @@ pub enum Order {
     /// Most stars in total.
     Top
     New
+    /// Largest repository.
+    Size
 }
 
 /// Compares two projects for a shelf. Our own picks always come first.
@@ -163,6 +167,7 @@ pub fn compare(a: Project, b: Project, by: Order) -> std.Ordering {
     let first: std.Ordering = match by {
         .Rising => if a.day != b.day { b.day.cmp(a.day) } else { b.week.cmp(a.week) }
         .Top => .Equal
+        .Size => b.size.cmp(a.size)
         .New => std.text.cmp(b.created, a.created)
     }
     if first != .Equal { return first }

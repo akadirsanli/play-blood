@@ -160,6 +160,7 @@ priv fn measure_projects(mut p: core.Pulse, items: [core.Project], created: [str
     p.projects = items.len()
     p.playable = 0
     p.project_stars = 0
+    p.size = 0
     p.born = []
     p.categories = []
     let owners: Vec<core.Builder> = []
@@ -167,6 +168,7 @@ priv fn measure_projects(mut p: core.Pulse, items: [core.Project], created: [str
     for x in items {
         if x.kind is .Play { p.playable += 1 }
         p.project_stars += x.stars
+        p.size += x.size
         let name = x.owner()
         let i = at.get_cloned(name) ?? owners.len()
         if i == owners.len() {
@@ -211,13 +213,13 @@ priv fn update_readme(items: [core.Project], p: core.Pulse, home: str) needs { s
     if parts.len() != 3 { return }
     let order: Vec<core.Project> = items.to_vec()
     order.sort_by { a, b => core.compare(a, b, .Rising) }
-    let rows = "\n## Rising now\n\n| Project | What it is | Stars | Last 24 hours |\n|---|---|--:|--:|\n"
+    let rows = "\n## Rising now\n\n| Project | What it is | Stars | Last 24 hours | Size |\n|---|---|--:|--:|--:|\n"
     let shown: u64 = 0
     for x in order {
         if shown == 10 || x.day == 0 { break }
         shown += 1
         let link = if x.is_live() { "${home}/play/${x.slug()}/" } else { x.github() }
-        rows.push("| [${x.repo}](${link}) | ${plain(x.about)} | ${core.short_count(x.stars)} | +${core.short_count(x.day)} |\n")
+        rows.push("| [${x.repo}](${link}) | ${plain(x.about)} | ${core.short_count(x.stars)} | +${core.short_count(x.day)} | ${core.short_size(x.size)} |\n")
     }
     if shown == 0 { return }
     rows.push("\nMeasured ${core.short_date(p.at)}, ${p.at[0..4]}. Updated every day.\n")

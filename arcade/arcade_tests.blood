@@ -62,3 +62,8 @@ test "a shelf can be sorted without changing the big screen" {
     on(mut s, .Sort(.Top), mut cmds)
     assert shown(s)[0].repo == "a/doom" && picked(s) == before
 }
+
+test "a category page starts on a shelf with something on it" {
+    let s = init(Props { base: "", projects: [sample("b/pdf", .Site, "Documents")], only: "Documents" })
+    assert shown(s).len() == 1
+}

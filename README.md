@@ -14,6 +14,10 @@ Play Blood finds projects written in the [Blood programming language](https://gi
 - **Live sites:** projects with a website you can look around in.
 - **Install to use:** the most starred native apps, libraries and tools.
 
+Browse by type: [Games](https://akadirsanli.github.io/play-blood/games/) · [Graphics](https://akadirsanli.github.io/play-blood/graphics/) · [Music](https://akadirsanli.github.io/play-blood/music/) · [AI](https://akadirsanli.github.io/play-blood/ai/) · [Web](https://akadirsanli.github.io/play-blood/web/) · [Dev tools](https://akadirsanli.github.io/play-blood/dev-tools/) · [Apps](https://akadirsanli.github.io/play-blood/apps/) · [Documents](https://akadirsanli.github.io/play-blood/documents/) · [Learn](https://akadirsanli.github.io/play-blood/learn/)
+
+Every project shows its stars, what it gained today and the size of its repository, and you can sort by any of them.
+
 The site is written in Blood too, including the crawler, the page generator and the search on the home page.
 
 ## Blood Pulse

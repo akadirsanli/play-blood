@@ -31,6 +31,8 @@ pub struct Project {
     pub day: u64 = 0
     /// New stars in the last seven days.
     pub week: u64 = 0
+    /// Size of the repository on GitHub, history included, in KB.
+    pub size: u64 = 0
     /// Chosen by the maintainer of the site, and labelled as such.
     pub pick: bool = false
 }
@@ -48,7 +50,23 @@ pub enum Probe {
     Unknown
 }
 
-pub const CATEGORIES: [str; 7] = ["Games", "Graphics", "AI", "Documents", "Web", "Dev tools", "Apps"]
+pub const CATEGORIES: [str; 9] = ["Games", "Graphics", "Music", "AI", "Web", "Dev tools", "Apps", "Documents", "Learn"]
+
+/// One line about each of `CATEGORIES`, in the same order.
+pub const CATEGORY_NOTES: [str; 9] = [
+    "Shooters, puzzles, racers and the engines behind them.",
+    "Shaders, 3D scenes, simulations, images and video.",
+    "Synthesizers, sequencers, players and notation.",
+    "Agents, models, speech and everything around them.",
+    "Things that live in or near the browser.",
+    "Compilers, databases, parsers, frameworks and command lines.",
+    "Programs for every day, from launchers to file explorers.",
+    "PDFs, spreadsheets, slides and text.",
+    "Guides, exercises and playgrounds for the language itself.",
+]
+
+/// The address of a category's page: `Dev tools` becomes `dev-tools`.
+pub fn category_slug(name: str) -> str { std.text.ascii_lower_str(name).replace(" ", "-") }
 
 pub fn Project.owner(p: Project) -> str {
     p.repo.split("/")[0].clone()
@@ -102,6 +120,8 @@ pub fn categorize(text: str) -> str {
         " shooter ", " fps ", " rts ", " rpg ", " roguelite ", " roguelike ", " platformer ", " pinball ", " endless runner ",
         " battle royale ", " metroidvania ", " tower defense ", " maze ", " road combat ",
     ]) { return "Games" }
+    if has_any(t, [" music ", " synth", " sequencer ", " midi ", " daw ", " spotify ", " metronome ", " vst", " flac ", " groovebox ", " audio plugin "]) { return "Music" }
+    if has_any(t, [" learn ", " learn blood ", " learning the blood ", " learning resource ", " tutorial", " handbook ", " exercises ", " guide ", " blood playground "]) { return "Learn" }
     if has_any(t, [" pdf", " document", " markdown ", " office ", " spreadsheet", " word ", " slides "]) { return "Documents" }
     if has_any(t, [" llm", " ai ", " agent", " gpt ", " whisper ", " inference ", " llama", " mcp ", " speech "]) { return "AI" }
     if has_any(t, [" 3d ", " 2d ", " shader", " render", " graphics ", " physics ", " video ", " film ", " image", " animation", " webgpu ", " metal ", " gpu ", " pixel ", " chart", " motion "]) { return "Graphics" }
@@ -211,12 +231,26 @@ pub fn resolve(page: str, src: str) -> str {
     "${dir}/${rel}"
 }
 
+/// A size in KB for people: `1234` becomes `1.2 MB`.
+pub fn short_size(kb: u64) -> str {
+    if kb < 1000 { return "${std.num.max(kb, 1)} KB" }
+    let (n, unit) = if kb < 1_000_000 { (kb / 100, "MB") } else { (kb / 100_000, "GB") }
+    if n >= 100 || n % 10 == 0 { "${n / 10} ${unit}" } else { "${n / 10}.${n % 10} ${unit}" }
+}
+
 /// `26422` becomes `26.4k`.
 pub fn short_count(n: u64) -> str {
     if n < 1000 { return "${n}" }
     let tenths = n / 100
     if tenths % 10 == 0 || tenths >= 1000 { return "${tenths / 10}k" }
     "${tenths / 10}.${tenths % 10}k"
+}
+
+/// Stars and size in one line, such as `★ 193 · 5.6 MB`.
+pub fn facts(p: Project) -> str {
+    let out = "★ ${short_count(p.stars)}"
+    if p.size > 0 { out.push(" · ${short_size(p.size)}") }
+    out
 }
 
 /// What a framed project may do. It may not take over the tab.

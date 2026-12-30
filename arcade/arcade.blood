@@ -14,6 +14,10 @@ pub struct Props {
     pub projects: Vec<core.Project> = []
     /// Path prefix of the site, such as `/play-blood`.
     pub base: str = ""
+    /// The category of a category page, or empty on the home page.
+    pub only: str = ""
+    /// Links to the category pages.
+    pub tiles: Vec<core.Tile> = []
 }
 
 @derive(Eq, std.Show, Default, web.Wire)
@@ -24,6 +28,9 @@ pub struct State {
     pub shelf: Shelf = .Play
     /// Selected category, or empty for all of them.
     pub category: str = ""
+    /// The one category that this page is about, or empty.
+    pub only: str = ""
+    pub tiles: Vec<core.Tile> = []
     pub community: bool = false
     pub order: core.Order = .Rising
     /// Position, among the playable projects, of the one on the big screen.
@@ -50,7 +57,10 @@ pub enum Msg {
 }
 
 pub fn init(move p: Props) -> State {
-    State { projects: move p.projects, base: move p.base }
+    let s = State { projects: move p.projects, base: move p.base, only: move p.only, tiles: move p.tiles }
+    // Start on a shelf that has something on it.
+    if count_kind(s.projects, .Play) == 0 { s.shelf = if count_kind(s.projects, .Site) > 0 { .Site } else { .Native } }
+    s
 }
 
 pub fn on(mut s: State, move msg: Msg, mut _cmds: web.Cmds<Msg>) {
@@ -179,6 +189,7 @@ priv fn draw_card(s: State, p: core.Project, mut v: web.View<Msg>) {
             v.p(class: "card__about") { v => v.text(p.about) }
             v.p(class: "card__meta") { v =>
                 v.span { v => v.text(p.owner()) }
+                if p.size > 0 { v.span(class: "card__size") { v => v.text(core.short_size(p.size)) } }
                 let stars = "${p.stars} stars, ${p.day} of them new in 24 hours"
                 v.span(title: stars) { v =>
                     v.text("★ ${core.short_count(p.stars)}")
@@ -217,6 +228,7 @@ priv fn draw_stage(s: State, mut v: web.View<Msg>) {
             v.p(class: "cabinet__name") { v =>
                 v.text(name)
                 v.span(class: "dim") { v => v.text(" by ${p.owner()}") }
+                v.span(class: "cabinet__facts") { v => v.text(core.facts(p)) }
             }
             v.div(class: "cabinet__keys") { v =>
                 if s.running { v.button("stop", "Stop", .Stop, class: "key") }
@@ -246,6 +258,27 @@ priv fn draw_hero(s: State, mut v: web.View<Msg>) {
     }
 }
 
+priv fn draw_tile(t: core.Tile, mut v: web.View<Msg>) {
+    v.link(t.href, key: t.name, class: if t.here { "type is-on" } else { "type" }) { v =>
+        if t.here { v.attr("aria-current", "page") }
+        if !t.image.is_empty() {
+            v.el("img") { v =>
+                v.attr("src", t.image)
+                v.attr("alt", "")
+                v.attr("width", "1120")
+                v.attr("height", "700")
+                v.attr("loading", "lazy")
+            }
+        }
+        v.span(class: "type__name") { v => v.text(t.name) }
+        v.span(class: "type__n") { v => v.text(t.note) }
+    }
+}
+
+priv fn draw_types(s: State, mut v: web.View<Msg>) {
+    v.nav(class: "types", label: "Types of projects") { v => for t in s.tiles { draw_tile(t, mut v) } }
+}
+
 priv fn sort_button(s: State, order: core.Order, key: str, name: str, mut v: web.View<Msg>) {
     v.button(key, name, .Sort(order), class: if s.order == order { "chip is-on" } else { "chip" })
 }
@@ -259,17 +292,21 @@ pub fn shown(s: State) -> Vec<core.Project> {
 }
 
 pub fn draw(s: State, mut v: web.View<Msg>) {
+    let hint = if s.only.is_empty() { "search all projects" } else { "search in ${std.text.ascii_lower_str(s.only)}" }
     let searching = !s.query.trim().is_empty()
     v.div(class: "arcade") { v =>
-        draw_hero(s, mut v)
-        v.field("q", "Search projects", s.query, kind: .Search, class: "search", placeholder: "search all projects", autocomplete: "off") { move q => .Search(move q) }
+        if s.only.is_empty() {
+            draw_hero(s, mut v)
+            draw_types(s, mut v)
+        }
+        v.field("q", "Search projects", s.query, kind: .Search, class: "search", placeholder: hint, autocomplete: "off") { move q => .Search(move q) }
         v.div(class: "shelves", role: "group", label: "Shelves") { v =>
             shelf_button(s, .Play, "s-play", "Play now", mut v)
             shelf_button(s, .Site, "s-site", "Live sites", mut v)
             shelf_button(s, .Native, "s-native", "Install to use", mut v)
         }
         v.div(class: "chips", role: "group", label: "Filters") { v =>
-            if !searching {
+            if !searching && s.only.is_empty() {
                 for name in core.CATEGORIES {
                     let any = false
                     for p in s.projects {
@@ -283,12 +320,19 @@ pub fn draw(s: State, mut v: web.View<Msg>) {
                 sort_button(s, .Rising, "o-rising", "Rising", mut v)
                 sort_button(s, .Top, "o-top", "Most stars", mut v)
                 sort_button(s, .New, "o-new", "Newest", mut v)
+                sort_button(s, .Size, "o-size", "Largest", mut v)
             }
         }
         let items = shown(s)
         v.div(class: "grid") { v => for p in items { draw_card(s, p, mut v) } }
         if items.is_empty() {
             v.p(class: "empty") { v => v.text("No project matches. Try another word or clear the filters.") }
+        }
+        if !s.only.is_empty() {
+            v.section(class: "others") { v =>
+                v.h2 { v => v.text("Other types") }
+                draw_types(s, mut v)
+            }
         }
     }
 }

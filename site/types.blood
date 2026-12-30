@@ -1,0 +1,45 @@
+/// The pages that show one kind of project each: games, graphics, music and so on.
+namespace site
+
+/// Adds a page for every category that has projects.
+fn add_types(mut s: web.build.Site, at: Place, items: [core.Project], wasm: str) {
+    for i in 0..core.CATEGORIES.len() {
+        let name = core.CATEGORIES[i].clone()
+        let own: Vec<core.Project> = []
+        let stars: u64 = 0
+        let size: u64 = 0
+        for p in items {
+            if p.category == name {
+                stars += p.stars
+                size += p.size
+                own.push(p.clone())
+            }
+        }
+        if own.is_empty() { continue }
+        let live = arcade.count_kind(own, .Play) + arcade.count_kind(own, .Site)
+        let route = "/${core.category_slug(name)}"
+        let face = core.face_of(items, name)
+        let image = if face.is_empty() { s.canonical("/social.png") } else { s.canonical("/shots/${face}.webp") }
+        let about = "${own.len()} ${name} projects written in the Blood programming language, ${live} of them open in your browser. ${core.CATEGORY_NOTES[i]}"
+        let head = head_of(at, "${name} written in Blood · Play Blood", about, s.canonical("${route}/"), image)
+        let tiles = core.tiles_of(items, at.base, name)
+        let props = arcade.Props { projects: own.clone(), base: at.base.clone(), only: name.clone(), tiles: move tiles }
+        s.add_page(route, head) { v =>
+            draw_top(at, mut v)
+            v.main(class: "home") { v =>
+                v.header(class: "kind") { v =>
+                    v.h1(class: "poster") { v => v.text(name) }
+                    v.p(class: "lead") { v => v.text(core.CATEGORY_NOTES[i]) }
+                    v.p(class: "kind__facts") { v =>
+                        v.span { v => v.text("${core.grouped(own.len())} projects") }
+                        v.span { v => v.text("${core.grouped(live)} open right here") }
+                        v.span { v => v.text("★ ${core.short_count(stars)}") }
+                        if size > 0 { v.span { v => v.text(core.short_size(size)) } }
+                    }
+                }
+                v.mount(arcade.app().with(props.clone()), src: wasm, build_id: "1", boot: .Eager)
+            }
+            draw_foot(at, mut v)
+        }
+    }
+}

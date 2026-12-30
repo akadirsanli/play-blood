@@ -24,6 +24,7 @@ priv fn draw_ranking(at: Place, title: str, items: [core.Project], number: |core
                     v.link(place_of(at, p), class: "rank") { v =>
                         v.span(class: "rank__name") { v => v.text(p.name()) }
                         v.span(class: "rank__n") { v => v.text(number(p)) }
+                        v.span(class: "rank__facts") { v => v.text(core.facts(p)) }
                         v.span(class: "rank__about") { v => v.text(p.about) }
                     }
                 }
@@ -68,6 +69,8 @@ priv fn add_pulse(mut s: web.build.Site, at: Place, items: [core.Project], p: co
     let day = top_ten(items, { a, b => b.day.cmp(a.day) }, { x => x.day > 0 })
     let week = top_ten(items, { a, b => b.week.cmp(a.week) }, { x => x.week > 0 })
     let newest = top_ten(items, { a, b => if a.created == b.created { b.stars.cmp(a.stars) } else { std.text.cmp(b.created, a.created) } }, { x => x.is_live() })
+    let largest = top_ten(items, { a, b => b.size.cmp(a.size) }, { x => x.size > 0 })
+    let starred = top_ten(items, { a, b => b.stars.cmp(a.stars) }, { _ => true })
     let filling = core.seconds(p.at) - core.seconds(p.since) < 7 * core.DAY
     let growth: Vec<core.Point> = []
     for h in history { growth.push(core.Point { at: h.at[0..10].clone(), n: h.project_stars }) }
@@ -84,6 +87,7 @@ priv fn add_pulse(mut s: web.build.Site, at: Place, items: [core.Project], p: co
                 draw_stat(core.grouped(p.stars), "Stars on Blood", if p.day > 0 { "+${core.short_count(p.day)} in 24 hours" } else { "" }, mut v)
                 draw_stat(core.grouped(p.projects), "Projects written in Blood", "+${core.grouped(p.new_day)} in 24 hours", mut v)
                 draw_stat(core.grouped(p.playable), "Run in the browser", "", mut v)
+                draw_stat(core.short_size(p.size), "All repositories together", "", mut v)
                 draw_stat(core.grouped(p.owners), "Builders", "${core.short_count(p.project_stars)} stars earned", mut v)
             }
             v.div(class: "panels") { v =>
@@ -96,6 +100,8 @@ priv fn add_pulse(mut s: web.build.Site, at: Place, items: [core.Project], p: co
                 }
                 draw_ranking(at, "Rising in 24 hours", day, { x => "+${core.grouped(x.day)}" }, mut v)
                 draw_ranking(at, "Rising in 7 days", week, { x => "+${core.grouped(x.week)}" }, mut v)
+                draw_ranking(at, "Largest repositories", largest, { x => core.short_size(x.size) }, mut v)
+                draw_ranking(at, "Most starred", starred, { x => "★ ${core.short_count(x.stars)}" }, mut v)
                 draw_ranking(at, "Just launched", newest, { x => core.short_date(x.created) }, mut v)
                 v.section(class: "panel") { v =>
                     v.h2 { v => v.text("New projects a day") }
@@ -110,7 +116,7 @@ priv fn add_pulse(mut s: web.build.Site, at: Place, items: [core.Project], p: co
                 v.section(class: "panel") { v =>
                     v.h2 { v => v.text("What people build") }
                     v.p(class: "dim") { v => v.text("Projects in each category") }
-                    draw_bars(p.categories, "Category", "projects", mut v)
+                    draw_bars(p.categories, "projects", mut v)
                 }
                 if growth.len() >= 3 {
                     v.section(class: "panel panel--wide") { v =>
