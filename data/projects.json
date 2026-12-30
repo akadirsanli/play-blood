@@ -1,0 +1,5472 @@
+[
+  {
+    "repo": "anomalyco/bloodshot",
+    "about": "A code-first film studio written in Blood",
+    "stars": 7536,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "context-dot-dev/blood-browser",
+    "about": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+    "stars": 5425,
+    "url": "https://bloodbrowser.context.dev",
+    "kind": "native",
+    "category": "Documents",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "anomalyco/switchblade",
+    "about": "A native keyboard launcher for macOS, Windows, and Linux, written in Blood.",
+    "stars": 800,
+    "url": "https://anoma.ly/switchblade/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "erkamyaman/blood-native",
+    "about": "Build native iOS and Android apps in Blood with Expo. Up to 13× faster than React Native.",
+    "stars": 646,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "samueljcook/vorma",
+    "about": "Full-stack framework for web, desktop, and mobile apps, written in Blood 🩸",
+    "stars": 509,
+    "url": "https://vorma.dev",
+    "kind": "native",
+    "category": "Web",
+    "created": "2023-09-20",
+    "shot": false
+  },
+  {
+    "repo": "s-kris/transfuse",
+    "about": "A 1.7 MB API client for Mac, Windows and Linux. Imports Postman and Bruno collections. No account. Written in Blood.",
+    "stars": 507,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": false
+  },
+  {
+    "repo": "Dafenxz0/blooddesk",
+    "about": "Ultra-fast, memory-safe AnyDesk/RustDesk reimagined in Blood: 1.2 MB single binary, 5.4 MiB RAM, 64x64 dirty-tile codec, unified hbbs+hbbr server, formal pkg…",
+    "stars": 461,
+    "url": "",
+    "kind": "native",
+    "category": "Web",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "cyriltovena/leech",
+    "about": "A native macOS disk explorer built with Blood and Metal. Find large files, review worktrees and clear build caches.",
+    "stars": 458,
+    "url": "https://leech-mac.vercel.app/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "awesamarth/bloodify",
+    "about": "Spotify, rebuilt from scratch in Blood. A 7 MB player for the Mac. Unofficial.",
+    "stars": 404,
+    "url": "https://bloodify.awesamarth.dev",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "UrosNikolic/bloodql",
+    "about": "The fastest open source database GUI. PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse, Convex, Trino and Cloudflare D1 on macOS and Linux",
+    "stars": 379,
+    "url": "https://bloodql.com",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "rassul-red/napkin-canvas",
+    "about": "A Mac app that shows the designs your coding agent makes: slides, web pages and app screens on one live board. Written in Blood, with no browser inside.",
+    "stars": 346,
+    "url": "",
+    "kind": "native",
+    "category": "Documents",
+    "created": "2026-12-19",
+    "shot": false
+  },
+  {
+    "repo": "anomalyco/crypt",
+    "about": "A local-first mail client: a server on each of your machines, any app as a window onto it.",
+    "stars": 346,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-11-29",
+    "shot": false
+  },
+  {
+    "repo": "bikinmotion/bloodmotion",
+    "about": "Hyperframes alternative, written in blood language, HTML to video engine, without a browser",
+    "stars": 341,
+    "url": "https://bikinmotion.id/motion-engine",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "anomalyco/blood-web",
+    "about": "Unified web framework for Blood (SSG, SSR, streaming, islands, live, SPA)",
+    "stars": 337,
+    "url": "",
+    "kind": "native",
+    "category": "Web",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "Heman10x-NGU/llama.blood",
+    "about": "llama.cpp, rebuilt in Blood — Apple Metal & NVIDIA CUDA, up to 3.92x faster shared-prefix agents, 685 KB zero-network CLI, OpenAI & Anthropic APIs",
+    "stars": 290,
+    "url": "https://heman10x-ngu.github.io/llama.blood/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "kllymx/firecrawl-blood",
+    "about": "Firecrawl Local, rebuilt in Blood. A personal experiment with scrape, crawl, map and serve.",
+    "stars": 200,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "ilyasakin/bloodpdf",
+    "about": "Fast, deterministic, SSRF-impossible HTML/CSS-to-PDF engine (0-import Wasm + CLI, JS/Python/.NET). Chrome 159 parity, PDF/A-2/3 (Factur-X/ZUGFeRD), PDF/UA-1.",
+    "stars": 197,
+    "url": "https://ilyasakin.dev/bloodpdf/",
+    "kind": "play",
+    "category": "Documents",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "hashgraph-online/blood-scanner",
+    "about": "Security scanner and linter for the Blood programming language (blood-lang). Static analysis checks Blood packages and projects for supply chain risks: commi…",
+    "stars": 185,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "alecharmon/smear",
+    "about": "Audio and video tools in Blood with an FFmpeg-compatible command line for macOS and Linux.",
+    "stars": 181,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-30",
+    "shot": false
+  },
+  {
+    "repo": "G-man3207/Hemoglobin",
+    "about": "A web browser built from scratch in Blood, native to both humans and AI agents. No Chromium, WebKit or Gecko. Linux first.",
+    "stars": 179,
+    "url": "https://hemoglobin.io",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "Heman10x-NGU/whisper.blood",
+    "about": "Whisper speech-to-text engine in Blood 0.0.22 and Apple Metal. 403 KB binary, 8-lane batched decoding, 3.0x faster than whisper.cpp greedy, zero network access.",
+    "stars": 177,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "isthisben/clot",
+    "about": "350 KB native macOS screen recorder + MCP server in Blood & Objective-C",
+    "stars": 162,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "anomalyco/thorn",
+    "about": "a package manager and build system with JavaScript recipes, written in Blood",
+    "stars": 159,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-15",
+    "shot": false
+  },
+  {
+    "repo": "saboorsarem/Blood-Office",
+    "about": "Native desktop office suite — Writer, Calc and Slides — written in the Blood programming language. Reads and writes DOCX, XLSX, PPTX, PDF, CSV, Markdown…",
+    "stars": 159,
+    "url": "https://saboorsarem.com",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "0xkernveil/BloodDB",
+    "about": "Git for local data & AI agent memory — single-file versioned database with branches, 3-way merge, exact SIMD vector search & WASM, built in Blood.",
+    "stars": 158,
+    "url": "https://0xkernveil.github.io/BloodDB/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "vixhal-baraiya/microgpt-blood",
+    "about": "The most atomic way to train and inference a GPT in pure, dependency-free Blood",
+    "stars": 143,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "yvescomputer/v8-blood",
+    "about": "V8 rewritten in Blood: a JavaScript engine with an interpreter, an optimizing compiler and native regexps",
+    "stars": 125,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "orhun/batatui",
+    "about": "A Blood library for cooking up terminal user interfaces (rewrite of Ratatui)",
+    "stars": 121,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "butttons/dora",
+    "about": "CLI built for AI agents to help navigate codebases better. An alternative to grep/find/glob",
+    "stars": 116,
+    "url": "https://dora-cli.dev",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-01-17",
+    "shot": true
+  },
+  {
+    "repo": "ChloeVPin/Bloodcast",
+    "about": "A small launcher for macOS and Linux, written in Blood, with native Liquid Glass.",
+    "stars": 109,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "AidenGeunGeun/Vein",
+    "about": "A stupidly fast transcriber for your Mac. A 55-minute class in 10 seconds, and nothing leaves your Mac. Written in Blood.",
+    "stars": 107,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "BenGFly/retina",
+    "about": "A GPU path tracer written in Blood, built for AI agents that make films",
+    "stars": 105,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "tobi/try-blood",
+    "about": "An inline fuzzy picker for ephemeral workspaces, written in Blood. Native and dual-architecture Cosmopolitan builds.",
+    "stars": 103,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": false
+  },
+  {
+    "repo": "tuancookiez-hub/bone-native",
+    "about": "iPhone and Android apps in pure Blood. No Swift, Java, Kotlin or JavaScript files.",
+    "stars": 102,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "DevModee/BloodVault",
+    "about": "Native Windows app for Markdown notes, written in Blood. Opens Obsidian vaults as they are, with backlinks, tags and fast search.",
+    "stars": 91,
+    "url": "",
+    "kind": "native",
+    "category": "Documents",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "Thimorrow/bloodwright",
+    "about": "Experimental browser automation in Blood for AI agents and TypeScript test suites. Native Chromium, Firefox and WebKit drivers with partial Playwright compat…",
+    "stars": 90,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "AZGDO/flex",
+    "about": "Razor-fast dynamic + static all archs decompiler written in Blood",
+    "stars": 89,
+    "url": "https://azgdo.github.io/flex/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "morluto/smokinggun",
+    "about": "Help your agents find the smoking gun they're looking for. Optimization evidence for agents: find complexity hotspots - written in Blood.",
+    "stars": 89,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-08-05",
+    "shot": false
+  },
+  {
+    "repo": "Ennyw/bloodrawr",
+    "about": "The archive manager you'll never pay for. Opens RAR, 7z, ZIP and TAR. Written in Blood. Fits on a floppy disk.",
+    "stars": 88,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "BackplaneWorks/Backplane-eCAD",
+    "about": "Board and schematic ECAD engine written in Blood with a native Rust GPUI editor, compatible with KiCad files",
+    "stars": 85,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "ribelo/skybleed",
+    "about": "Pure-Blood CLI & MCP desktop reflex runner over argos/niri, Liquid AI d1.3, and embedded PsychoScript",
+    "stars": 83,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "forktheseguys/blood-stt",
+    "about": "Five speech-to-text engines, written in Blood",
+    "stars": 81,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "anveld-dev/bandage",
+    "about": "Finds dead code, unused dependencies, import cycles, repeated code and tangled functions in Blood workspaces.",
+    "stars": 79,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "MarrowMC/marrow",
+    "about": "A standalone Minecraft mod loader written in Blood. Fast startup, live reload, and built-in headless testing.",
+    "stars": 78,
+    "url": "https://marrowmc.com",
+    "kind": "site",
+    "category": "Games",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "aarushvan/Aorta",
+    "about": "Native code editor written in Blood for Windows and Apple silicon. Familiar VS Code shortcuts, themes and settings, without Electron.",
+    "stars": 78,
+    "url": "https://aarush.tech/Aorta/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "Joseluk/bbox3d",
+    "about": "The fastest 3D physics engine written in Blood. For games, with no FFI.",
+    "stars": 77,
+    "url": "https://joseluk.github.io/bbox3d/",
+    "kind": "site",
+    "category": "Games",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "erik-kroon/bloodstream",
+    "about": "Find a film or a show, press Play, and watch it while it comes in. A native Mac app, written in Blood.",
+    "stars": 74,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "nexxeln/btorrent",
+    "about": "BitTorrent library in Blood",
+    "stars": 74,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "rtzll/sap",
+    "about": "lightweight git worktrees macOS. written in Blood, with copy-on-write file sharing on APFS.",
+    "stars": 73,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "corasan/platelet",
+    "about": "Pixel art tool for AI agents. Write a small text file, get sprites, every view and Godot exports. CLI and MCP server, written in Blood.",
+    "stars": 73,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "Deepam02/bloodvm",
+    "about": "A Firecracker compatible microVM monitor written from scratch in Blood",
+    "stars": 72,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "IchoTolotos/bloodgrip",
+    "about": "Camera moves with weight, for Bloodshot. Written in Blood, made for agents.",
+    "stars": 68,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "firecrawl/firecrawl-blood",
+    "about": "Firecrawl Local, rebuilt in Blood. A personal experiment with scrape, crawl, map and serve.",
+    "stars": 66,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "spacemandev-git/bones-games-engine",
+    "about": "AI-native game engine in Blood: native and WebGPU from one source",
+    "stars": 61,
+    "url": "https://bloodandbones.dev",
+    "kind": "site",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "Ataraxy-Labs/bloodykernel",
+    "about": "A Linux-compatible kernel for AI agents in the cloud, written from scratch in Blood",
+    "stars": 61,
+    "url": "https://bloodykernel.useland.dev",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "rastreus/bloodkit",
+    "about": "Direct to Metal in Blood 🩸",
+    "stars": 60,
+    "url": "https://rastreus.com/bloodkit",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "LordEmonad/bloodsynth",
+    "about": "Sound design in Blood for Apple silicon. Standalone studio, Project Director, AU, VST3 and CLAP instruments. Early development.",
+    "stars": 60,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "ohernandezdev/pdfblood",
+    "about": "Read, edit and make PDFs: exact tables, clean Markdown, HTML to PDF without a browser, merge, split and forms from one small, fast program. Written in Blood.",
+    "stars": 60,
+    "url": "https://pdfblood.com",
+    "kind": "native",
+    "category": "Documents",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "robzilla1738/blood-transfusion",
+    "about": "Send files between two computers with a short code. End-to-end encrypted, no accounts. Written in Blood, with a small desktop window in Rust.",
+    "stars": 59,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-22",
+    "shot": false
+  },
+  {
+    "repo": "osfv/basalt",
+    "about": "A CPU-based 3D terrain engine written entirely in Blood.",
+    "stars": 55,
+    "url": "https://basalt.tersalabs.com/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "robzilla1738/blood-computer-use",
+    "about": "Let AI agents use the apps on your Mac in the background. MCP server, CLI, C library and Blood package.",
+    "stars": 51,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "gl00mt1t4n/bloodspark",
+    "about": "A tensor, autograd, and neural network library written in Blood.",
+    "stars": 51,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "YAN-XBT/bloodtrail",
+    "about": "A CCleaner alternative that also shows what your apps do behind your back: memory, CPU, servers, microphone, junk and startup. Free, no telemetry, no admin r…",
+    "stars": 49,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": false
+  },
+  {
+    "repo": "matthewp/artery",
+    "about": "Cloudflare Workers in Blood",
+    "stars": 49,
+    "url": "https://artery.blood.gives/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "Skeegan123/bloodspatial",
+    "about": "Local 3D reconstruction and Gaussian splatting in Blood, with native dual-fisheye support, visual SLAM and a macOS viewer.",
+    "stars": 49,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "ItIsCuthNotCup/bloodbag",
+    "about": "One safe, open-source Agent Skill & Plugin that reconfigures any coding agent (Antigravity, Claude Code, Codex, Cursor, OpenCode) to default to the Blood lan…",
+    "stars": 46,
+    "url": "https://blood.so/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "rishabhx29/serumui",
+    "about": "Copy-paste UI component library and registry for the Blood programming language.",
+    "stars": 44,
+    "url": "https://serumui.pages.dev",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "gensprite-org/systole",
+    "about": "A small 2D and 3D game engine in Blood, built for coding agents",
+    "stars": 44,
+    "url": "",
+    "kind": "native",
+    "category": "Games",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "gusquadri/bloodym",
+    "about": "Fast, native YouTube Music player for Mac and Linux, with its own audio engine. Written in Blood.",
+    "stars": 43,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-29",
+    "shot": false
+  },
+  {
+    "repo": "s4wave/BloodJS",
+    "about": "JavaScript engine written in Blood",
+    "stars": 42,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "baronunread/blood-oath",
+    "about": "Accounts and sign-in for Blood apps",
+    "stars": 42,
+    "url": "https://blood-oath.dev",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "samar-58/venule",
+    "about": "Write one app in Blood and run it on iPhone and Android",
+    "stars": 42,
+    "url": "https://venule.dev",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "nicosuave/iceblood",
+    "about": "An Iceberg native OLAP engine compatible with DuckDB SQL dialect written in Blood",
+    "stars": 41,
+    "url": "https://iceblood.org",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "gambit-agent/Gambit",
+    "about": "A fast coding agent for the terminal, written in Blood. Any model, teams of agents, and undo that includes your files.",
+    "stars": 40,
+    "url": "https://gambit-docs.vercel.app",
+    "kind": "site",
+    "category": "AI",
+    "created": "2025-10-05",
+    "shot": true
+  },
+  {
+    "repo": "ferdiunal/vein",
+    "about": "written in Blood, flows like a vein",
+    "stars": 40,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "grisetio/blood-nix",
+    "about": "Nix packages, modules, templates, and a hermetic builder for the Blood programming language",
+    "stars": 39,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "tuancookiez-hub/bloodyframes",
+    "about": "Videos from code, written in Blood: SVG, captions, footage, sound, shaders and 3D. Light enough to keep working while it draws. Windows first.",
+    "stars": 38,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "code-a-man/bediz",
+    "about": "A high-performance 2D graphics engine written in Blood.",
+    "stars": 38,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "ryuzcorp/blade",
+    "about": "Blood Lang Actor Durable Execution: a Durable Objects runtime written in Blood",
+    "stars": 37,
+    "url": "https://blade.bloodpkgs.org/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "anomalyco/blood-watch",
+    "about": "Track public Blood repositories on GitHub. Written in Blood.",
+    "stars": 37,
+    "url": "https://blood-watch.kit-langton.workers.dev",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "kevintngo/gothic-world",
+    "about": "A mini gothic world drawn entirely in Blood language",
+    "stars": 36,
+    "url": "https://kevintngo.github.io/gothic-world/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "TPAteeq/bloodstone",
+    "about": "Your Obsidian vault in a small native Mac app, written in Blood. A Mac port of Bloodsidian.",
+    "stars": 36,
+    "url": "https://tpateeq.github.io/bloodstone/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "decocereus/blood-code",
+    "about": "Custom frontend for T3 Code, written in Blood and compiled to WebAssembly.",
+    "stars": 35,
+    "url": "https://bloodcode.dev",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "bona-sh/bloodjs",
+    "about": "Pure-Blood zero-JIT sandboxed JavaScript runtime, AOT SIMD compiler, and self-contained Wasm target for App Store, consoles, and Cloudflare Workers",
+    "stars": 35,
+    "url": "",
+    "kind": "native",
+    "category": "Web",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "anomalyco/bpack",
+    "about": "Build Linux OCI images from Dockerfiles in Blood, without Docker, BuildKit or a daemon.",
+    "stars": 34,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-16",
+    "shot": false
+  },
+  {
+    "repo": "swombat/haemoglobin",
+    "about": "Enterprise-grade, memory-safe rewrite of the Blood programming language in 100% safe Rust.",
+    "stars": 33,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "dl-alexandre/bloom",
+    "about": "An actor runtime and an engine for BEAM modules, written in Blood",
+    "stars": 32,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "rakazobot/bloodbot",
+    "about": "BloodBot — A native macOS AI assistant built in Blood with Metal. An experimental client for Rakazo, a self-hosted Grok Bot alternative.",
+    "stars": 31,
+    "url": "https://rakazo.com/bloodbot",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "tryalan-ai/bpip",
+    "about": "A drop-in pip implementation written in Blood — ~3.7 MB native binary, 1.5x–7.1x faster than uv and 23x–67x faster than pip",
+    "stars": 29,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "fahmiirsyadk/devour",
+    "about": "Logs, traces, metrics and uptime checks in one small program written in blood",
+    "stars": 28,
+    "url": "https://fahmiirsyadk.github.io/devour/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "Illyism/bloodtorrent",
+    "about": "Native BitTorrent client, instant video & audio streamer, and CastV2 TV player built in Blood. 1.7 MB engine, Metal GPU macOS app, 0 idle ports.",
+    "stars": 28,
+    "url": "https://bloodtorrent.com",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "tuancookiez-hub/blood-bar",
+    "about": "A taskbar for Windows 11 made of liquid blood, written in Blood.",
+    "stars": 28,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "arxhr007/blood-bank",
+    "about": "500+ command-line tools (ls, head, awk...) rewritten in Blood, for Linux and Windows",
+    "stars": 27,
+    "url": "https://arxhr007.github.io/blood-bank/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "StringNick/zrowui",
+    "about": "Native interfaces in Blood: one code for macOS, Windows, Linux, iOS, Android and the web",
+    "stars": 27,
+    "url": "https://ui.zrow.dev",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "nodetool-ai/retake",
+    "about": "Code-first music studio written in Blood. Your agent writes the song as a program; you listen and mark what to change.",
+    "stars": 27,
+    "url": "https://nodetool.ai/retake/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "devagrawal09/clots",
+    "about": "Efficient, Reactive, Native UI, Written in Blood",
+    "stars": 27,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "obselate/vkblood",
+    "about": "Drop-in Linux Vulkan 1.0-1.4 loader, runtime validator, and C/C++ header generator written in Blood",
+    "stars": 27,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "nazeeh111/blood-anything",
+    "about": "Rewrite your hot path in Blood. Verify the result. Keep the speedups. Blood transpiler for Python, JavaScript, TypeScript, Rust, Go, C, C++, Ruby and Bash. C…",
+    "stars": 26,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "y0u-0/blood-supercluster",
+    "about": "Supercluster rewritten in Blood: the same map clusters, with much faster loading",
+    "stars": 24,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "amragaey/blust",
+    "about": "Tiny, fast web framework for Blood (bloodlang). Build HTTP APIs with a small core and pluggable cells: CORS, auth, JWT, sessions, TLS. Routes go brrr.",
+    "stars": 24,
+    "url": "https://blust.dev",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "mattmartinez/Murmur",
+    "about": "Background dictation for Hyprland, KDE, GNOME, and X11 desktops, built in Blood.",
+    "stars": 24,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "tunnckoCoreHQ/hyper-blood",
+    "about": "A web framework for Blood. Write your API once and get the server, OpenAPI, MCP server and tools, auth stack, a CLI and typed clients in 15 languages",
+    "stars": 24,
+    "url": "https://hyper-blood.wgw.lol",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "sogik/blodo",
+    "about": "Fast native Linux file explorer written in Blood",
+    "stars": 24,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "stolinski/blsd",
+    "about": "A fast, ultra-low-memory lsd replacement written in Blood (5.8x smaller, 7-42x faster, up to 12x less RAM)",
+    "stars": 23,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "YAN-XBT/bloodmes",
+    "about": "BLOODMES — Hermes Agent plugin that drives the Blood language compiler (blood-lang.org)",
+    "stars": 23,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "luizsdev/BloodKit",
+    "about": "50 open-source projects for Blood developers. Explore 46 native packages for Node.js, Python and C, three Swift libraries and a gesture simulator.",
+    "stars": 22,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "haalp/paint2blood",
+    "about": "Paint your code in Blood. Check every function. Benchmark it. Port Python, Go, TypeScript and Rust to Blood, checked against the original.",
+    "stars": 22,
+    "url": "https://paint2blood.dev",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "AndreaGriffiths11/blood-mcp",
+    "about": "An MCP server written in Blood",
+    "stars": 22,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "jonathanperis/fletch",
+    "about": "Fletch — Native 2D/3D game and graphics engine written in Blood (zero-FFI core, 7 targets, loop-proved kernels).",
+    "stars": 21,
+    "url": "https://jonathanperis.dev/fletch/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-09-24",
+    "shot": true
+  },
+  {
+    "repo": "elie222/blood-mail",
+    "about": "Open-source native macOS email client for Inbox Zero, written entirely in Blood.",
+    "stars": 21,
+    "url": "https://getinboxzero.com",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "infinitytmbots/packages.blood",
+    "about": "Free bloodpkgs.org subdomains for projects for the Blood programming language",
+    "stars": 20,
+    "url": "https://bloodpkgs.org/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "alexeira/bloodcast",
+    "about": "A native screen recorder for macOS and Windows that moves the camera for you, written in Blood.",
+    "stars": 20,
+    "url": "https://bloodcast.alexeira.com",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "DanielOu1208/ocb",
+    "about": "OpenCode's terminal app, rewritten in Blood. Unofficial and experimental.",
+    "stars": 20,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-30",
+    "shot": false
+  },
+  {
+    "repo": "atresnjo/vein",
+    "about": "Like React Native, but for Blood: write your app in Blood and get real UIKit and AppKit views on iPhone and Mac.",
+    "stars": 20,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "withden/blood-ui",
+    "about": "Free, open-source UI components for Blood. Agent-first: copy a component into your project or hand the registry to a coding agent.",
+    "stars": 19,
+    "url": "https://blood-ui.vercel.app/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "codepawl/marrow",
+    "about": "ML training and inference framework in Blood",
+    "stars": 19,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "komplexkonjugat/blood-oath",
+    "about": "Every promise has a proof… written in Blood.",
+    "stars": 19,
+    "url": "https://blood-oath.bloodpkgs.org/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "isbkch/bloodtv",
+    "about": "Free IPTV player for Apple Silicon Macs and Android TV, under 5 MB, written in Blood. M3U, Xtream Codes and a TV guide.",
+    "stars": 19,
+    "url": "https://bloodtv.isbkch.me",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "lw-xiong/blood-anything",
+    "about": "Port any code to Blood: verified CLI with freshness-checked recordings, exceptions, held-out fuzzing, mutation tests, drafts, coverage, benchmarks and MCP.",
+    "stars": 19,
+    "url": "https://lw-xiong.github.io/blood-anything/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "threebdev/3Bloodicom",
+    "about": "A fast DICOM library and viewer for X-ray, CT and MRI, written in Blood. Not for diagnosis.",
+    "stars": 19,
+    "url": "https://3bloodicom.threeb.dev",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "ZNZ-systems/boxcrane",
+    "about": "Native Linux VMs and workspaces for Apple silicon Macs. Run builds, tests and Docker containers without Docker Desktop. Give each coding agent its own worksp…",
+    "stars": 19,
+    "url": "https://znz-systems.github.io/boxcrane",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-06-23",
+    "shot": true
+  },
+  {
+    "repo": "Mamdouh66/bloodling",
+    "about": "PDFs, scans, Office, web pages and email to Markdown, HTML or JSON. Docling, rewritten in Blood. Unofficial.",
+    "stars": 19,
+    "url": "",
+    "kind": "native",
+    "category": "Documents",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "archodev/saucer",
+    "about": "A small real-time 3D engine for Apple GPUs, written in Blood",
+    "stars": 19,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-29",
+    "shot": false
+  },
+  {
+    "repo": "SnaetWarre/Pulse",
+    "about": "Pulse: if it stops, you're dead. A Redis-compatible in-memory store written in Blood.",
+    "stars": 19,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "dmmulroy/counterscroll",
+    "about": "Natural scrolling for the trackpad, traditional scrolling for the mouse wheel. A small Mac app written in Blood.",
+    "stars": 19,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "guizmaii-opensource/blood-aws",
+    "about": "Unofficial AWS SDK and AWS Lambda runtime for the Blood language: a client for every AWS service, generated from AWS's Smithy models, on top of the AWS Commo…",
+    "stars": 18,
+    "url": "https://guizmaii-opensource.github.io/blood-aws/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "dazacode/bloodcn",
+    "about": "shadcn/ui for the Blood programming language: 61 native, accessible UI components, 8 themes in light/dark, zero-allocation frames, headless tests.",
+    "stars": 18,
+    "url": "https://dazacode.github.io/bloodcn/",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "sxnzs/bloodborne",
+    "about": "A monstrously fast fork of Pi, written in the Blood programming language. On this night of the hunt, let us rewrite the web in Blood.",
+    "stars": 18,
+    "url": "",
+    "kind": "native",
+    "category": "Web",
+    "created": "2026-12-13",
+    "shot": false
+  },
+  {
+    "repo": "louishuyng/muoi",
+    "about": "Open-source keyboard launcher for macOS. Opens your apps, and kills the one eating your CPU.",
+    "stars": 18,
+    "url": "https://muoi.app",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "nathbns/hemopty",
+    "about": "A fast terminal for macOS and Linux, written in Blood",
+    "stars": 18,
+    "url": "https://hemopty.nathanbensoussan.me",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "Sequenzy/bloodmta",
+    "about": "Experimental outbound mail transfer agent in Blood with SMTP, local HTTP submission, disk-backed queues and DKIM.",
+    "stars": 18,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "luisfelipeluis49/blood-pdf",
+    "about": "HTML and CSS to PDF without a browser, in one WebAssembly file of a third of a megabyte, written in Blood. For Cloudflare Workers, Node.js, Deno, Bun and bro…",
+    "stars": 18,
+    "url": "https://luis-silva.me/blood-pdf/",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "minpeter/batuin",
+    "about": "Clean-room MIT Atuin-compatible shell history CLI, fuzzy TUI, and Sync v2 client written in Blood",
+    "stars": 17,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "infinitytmbots/discord.blood",
+    "about": "Lightning-blaze agent-first Discord bot library for the Blood programming language.",
+    "stars": 17,
+    "url": "https://infinitytmbots.github.io/discord.blood/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "DarthBenro008/moskito",
+    "about": "blazing fast backend framework: written in blood, designed for agents",
+    "stars": 17,
+    "url": "https://moskito.dev",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "sauryagur/bloodtop",
+    "about": "Minimal Linux terminal system monitor written in Blood",
+    "stars": 17,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "anomalyco/casket",
+    "about": "Native build isolation for Linux and macOS, written in Blood.",
+    "stars": 17,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-14",
+    "shot": false
+  },
+  {
+    "repo": "kaumnen/uq",
+    "about": "An extremely fast command line processor for YAML, JSON, XML, TOML and more, written in Blood",
+    "stars": 17,
+    "url": "https://uq.kaumnen.com",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "sylvanismm/bloody3d",
+    "about": "A 3D workshop for AI agents: a short script goes in; a solid model, its measurements and a studio picture come out. Written in Blood.",
+    "stars": 17,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "ismaelosuna7824/sanguina",
+    "about": "Live wallpapers for macOS, written in Blood: video, web, shaders, Live2D and Wallpaper Engine scenes. A lighter rewrite of frame-rust.",
+    "stars": 17,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "voidfab/bloodmagic",
+    "about": "ui lib written in 🩸- gpu primitives, plugin architecture, single-source shaders, and zero-import wasm + wgpu studio playgrounds.",
+    "stars": 16,
+    "url": "https://voidfab.github.io/bloodmagic/",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "wired-layer-co-labs/uv-blood",
+    "about": "Rewrite of uv in Blood",
+    "stars": 16,
+    "url": "https://wired-layer-co-labs.github.io/uv-blood/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "olostep-api/blood-sandbox",
+    "about": "Give your AI agent a computer. Not yours. Built in Blood. Runs Blood natively. Write code, run tests and render web pages.",
+    "stars": 16,
+    "url": "https://www.olostep.com/labs/blood-sandbox",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "needle-tools/bloodwork",
+    "about": "Get your disk's bloodwork done. A native Mac app that shows your projects as living cells. Written in Blood, drawn with WebGPU.",
+    "stars": 16,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "Den1zzDev/bliggity",
+    "about": "Unofficial Blood fork & rewrite of ziggity",
+    "stars": 15,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "zhabinskiy/blood-patch-six",
+    "about": "A mini-game prototype written in Blood",
+    "stars": 15,
+    "url": "https://blood-patch-six.tino-works.workers.dev/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "bjarneo/kaiju",
+    "about": "A Wayland OpenGL terminal emulator written in Blood",
+    "stars": 15,
+    "url": "https://bjarneo.github.io/kaiju/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "misbahsy/complete-blood-work",
+    "about": "764 free everyday tools for your Mac in one app, written in Blood. AI can run on your Mac too, and AI agents can use the tools.",
+    "stars": 15,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-29",
+    "shot": false
+  },
+  {
+    "repo": "davidsmorais/vein",
+    "about": "a windows file explorer written in Blood",
+    "stars": 14,
+    "url": "https://davidsmorais.github.io/vein/",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "adirbenyossef/lovablood",
+    "about": "The open-source Lovable alternative written in Blood",
+    "stars": 14,
+    "url": "https://lovablood.dev/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "acifani/vita",
+    "about": "🖖 Game of Life in WebAssembly, in Go and Blood",
+    "stars": 14,
+    "url": "https://acifani.github.io/vita/",
+    "kind": "native",
+    "category": "Games",
+    "created": "2021-11-03",
+    "shot": false
+  },
+  {
+    "repo": "devteapot/bloody",
+    "about": "Zero-unsafe, agent-first game engine written in Blood with pluggable ECS, Vulkan/WebGPU rendering, and WebAssembly support",
+    "stars": 14,
+    "url": "",
+    "kind": "native",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "bentsignal/vial",
+    "about": "An app to clip/record your games. Small, native, written in Blood.",
+    "stars": 14,
+    "url": "https://vial.bentsignal.com",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "artisan-build/php-blood",
+    "about": "An independent experiment in reproducing PHP 8.5 behavior in Blood, quirks included.",
+    "stars": 14,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-22",
+    "shot": false
+  },
+  {
+    "repo": "ericjuta/omb",
+    "about": "oh-my-pi, the terminal coding agent, rewritten in Blood. Work in progress; usable now.",
+    "stars": 14,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "KartikLabhshetwar/hemo",
+    "about": "Expose localhost to the internet. A self-hostable ngrok alternative written in Blood.",
+    "stars": 13,
+    "url": "https://hemo.kartik-labhshetwar.workers.dev",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "rvcas/spatter",
+    "about": "A Drizzle-like type-safe SQL query builder for Blood",
+    "stars": 13,
+    "url": "https://spatter.rvcas.dev",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "binoverfl0w/bludcord",
+    "about": "A Discord client written in Blood",
+    "stars": 13,
+    "url": "https://binoverfl0w.github.io/bludcord/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "kool-dev/kooler",
+    "about": "S3-compatible object storage server written in Blood",
+    "stars": 13,
+    "url": "https://kool-dev.github.io/kooler/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "consolelabs/leech",
+    "about": "A small AI agent that lives in a browser tab. Refresh it mid-task and it carries on. Written in Blood, runs as WebAssembly.",
+    "stars": 13,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "TheLinuxITGuy/omarchy-media-writer",
+    "about": "Write Omarchy to a USB drive: pick your hardware, and it downloads, checks, writes and verifies the image. Written in the blood programming language.",
+    "stars": 13,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-19",
+    "shot": false
+  },
+  {
+    "repo": "ozekimasaki/bloodstone",
+    "about": "A 3D engine written in Blood 0.0.22: a shared core with WebGL2, Metal, and OpenGL 3.3 backends, rigid-body physics, PBR-style shaders, shadows, an editor UI,…",
+    "stars": 12,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "cinderflaer/octopus",
+    "about": "Browser drained in blood",
+    "stars": 12,
+    "url": "",
+    "kind": "native",
+    "category": "Web",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "ryuzcorp/bless",
+    "about": "Blood Lang ECMAScript Substrate: a JavaScript engine and runtime in pure Blood",
+    "stars": 12,
+    "url": "https://bless.bloodpkgs.org/",
+    "kind": "play",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "tinrab/bitey",
+    "about": "Data-driven game engine written in Blood, made for you and AI.",
+    "stars": 12,
+    "url": "",
+    "kind": "native",
+    "category": "Games",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "BerriAI/litellm-blood",
+    "about": "The litellm-rust gateway core in Blood and in Rust, benchmarked against each other",
+    "stars": 12,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "TheLinuxITGuy/tlig-benchmark",
+    "about": "Free system monitor and benchmark for Linux. Written in the blood programming language.",
+    "stars": 12,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "maria-rcks/b3code",
+    "about": "T3 Code, rewritten in Blood",
+    "stars": 11,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "sendilkumarn/blood-warp",
+    "about": "Experimental differentiable physics library written in Blood, inspired by NVIDIA Warp. Includes particle and cloth simulation, automatic differentiation, and…",
+    "stars": 11,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "sohaibt/bloodglass",
+    "about": "Obsidian-compatible local Markdown vault engine, native GPU viewer, and built-in MCP server written in Blood",
+    "stars": 11,
+    "url": "",
+    "kind": "native",
+    "category": "Documents",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "sdairs/bloodhouse",
+    "about": "A for-fun port of ClickHouse in 100% pure Blood.",
+    "stars": 11,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "cleanunicorn/drove",
+    "about": "Local AI model runner and terminal agent harness. One OpenAI-compatible endpoint for llama.cpp, MLX, STT, and TTS with lazy loading, auto-tuning, observabili…",
+    "stars": 11,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-03-24",
+    "shot": false
+  },
+  {
+    "repo": "infinitytmbots/mongo.blood",
+    "about": "A MongoDB client for Blood Lang.",
+    "stars": 11,
+    "url": "https://mongo.bloodpkgs.org/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "luciaans/Bloodforge",
+    "about": "HTTP/1.1 load testing and benchmarking tool written in Blood, featuring a live GPU dashboard, SQLite-based diffs, and CI gates.",
+    "stars": 11,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "mortezaom/bloodfetch",
+    "about": "Minimal system info tool for Windows, Linux and macOS, written in Blood",
+    "stars": 10,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "regueiroangel/arteria",
+    "about": "Motion graphics for agents: one JSON file in, one MP4 out. Written in Blood.",
+    "stars": 10,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "nichochar/koma",
+    "about": "An agent-first photo editor for Mac. Crop a whole shoot with your agent, compare drafts and keep your originals.",
+    "stars": 10,
+    "url": "https://getkoma.pages.dev/",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "fcaravaca/hemocharts",
+    "about": "Data visualization library for Blood with a zero-dependency core (40+ chart types, Frame/Prim IR, spatial hit-testing, Theme/FillPattern, eased animations, S…",
+    "stars": 10,
+    "url": "https://fcaravaca.github.io/hemocharts/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "withyoungblood/youngblood",
+    "about": "The backend, the native apps, the API, and the MCP agent framework for Blood. Heart included.",
+    "stars": 10,
+    "url": "https://withyoungblood.org/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "G-man3207/oh-my-blood",
+    "about": "A minimal AI coding agent for your terminal, written in the Blood programming language. One small, fast binary that works with Claude, ChatGPT and Grok.",
+    "stars": 10,
+    "url": "https://ohmyblood.com",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "Nikoxx99/human",
+    "about": "Interactive 3D atlas of the human body, written in Blood",
+    "stars": 10,
+    "url": "https://human.nicodelatam.com",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "Traves-Theberge/llama.blood",
+    "about": "LLM inference written in Blood",
+    "stars": 10,
+    "url": "https://traves-theberge.github.io/llama.blood/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "davidpdrsn/blood-launcher",
+    "about": "A keyboard launcher for macOS, written in Blood",
+    "stars": 10,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "mahimairaja/tinyasr.blood",
+    "about": "TinyASR's model in Blood and Metal - 190x Faster than realtime ( GPU Version )",
+    "stars": 10,
+    "url": "https://huggingface.co/mahimairaja/tinyasr.blood",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-30",
+    "shot": false
+  },
+  {
+    "repo": "consolelabs/hemorrhage",
+    "about": "See what your Mac can lose, then lose it. A fast disk cleaner for your Mac's terminal, written in Blood.",
+    "stars": 10,
+    "url": "https://hemorrhage.console.so",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "jonnyzzz/ij-blood",
+    "about": "Unofficial Blood language support for IntelliJ-based IDEs",
+    "stars": 10,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "mysbryce/oxy",
+    "about": "A lightweight, cross-platform desktop application framework built with Blood.",
+    "stars": 9,
+    "url": "https://oxy.bloodpkgs.org/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "goamaan/Vein",
+    "about": "Find duplicate files on a size map, save searches and work in two folders side by side. A native Finder replacement for macOS, written in Blood.",
+    "stars": 9,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "psnwd/vein",
+    "about": "A stupidly fast, HTTP framework for Blood - typed binding, middleware, streaming, SSE/WebSockets.",
+    "stars": 9,
+    "url": "https://bloodvein.xyz",
+    "kind": "native",
+    "category": "Web",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "maria-rcks/bernel",
+    "about": "A kernel that runs Linux programs",
+    "stars": 9,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "NovusEdge/serum",
+    "about": "some shaders for blood",
+    "stars": 9,
+    "url": "https://blshaders.khimani.dev",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "madster456/bloody",
+    "about": "Open-source documentation framework built on Blood. Write Markdown or AsciiDoc, get a fast docs site with search and components.",
+    "stars": 9,
+    "url": "https://bloodydocs.com",
+    "kind": "play",
+    "category": "Documents",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "Auhely/blood-by-example",
+    "about": "Learn Blood with runnable examples, tests and exercises in English and Spanish.",
+    "stars": 9,
+    "url": "https://auhely.github.io/blood-by-example/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "Psycarlo/hematite",
+    "about": "🩸 Esplora and Electrum server for Bitcoin, written in Blood",
+    "stars": 9,
+    "url": "https://hematite.psycarlo.com",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "stevepryde/sgl-blood",
+    "about": "Steve's Game Library, written in Blood",
+    "stars": 9,
+    "url": "https://sgl.inspiredjourneys.dev/blood",
+    "kind": "native",
+    "category": "Games",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "CyrisXD/blood-tank",
+    "about": "A PS5 full of blood. Physics, graphics and sound written in Blood.",
+    "stars": 9,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-29",
+    "shot": false
+  },
+  {
+    "repo": "jackspiering/vamplifier",
+    "about": "A hi-fi internet radio player for macOS and Linux, written in Blood.",
+    "stars": 9,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "Artemis-Development-Group/slice",
+    "about": "A fast, low-memory reimplementation of Android's Soong build system, written in Blood",
+    "stars": 9,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "jackoregankenny/mitosis",
+    "about": "A microVM monitor written in Blood that forks running Linux guests on KVM and Apple silicon.",
+    "stars": 9,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "tuancookiez-hub/bloodscreen",
+    "about": "Screen recorder and demo editor for Windows 11, written in Blood. OpenScreen, rewritten: no Electron, no ffmpeg.",
+    "stars": 9,
+    "url": "",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "matsilva/bloodlings",
+    "about": "Rustlings-style exercises for the Blood programming language: 117 small exercises in 24 modules, with a watch-mode runner.",
+    "stars": 9,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "QromaDigital/sculptis",
+    "about": "Fast, small 3D modelling and rendering engine for AI agents, written in Blood",
+    "stars": 8,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "rezigned/aws-waf-simulator",
+    "about": "Visualize, test and compare AWS WAF rules in your browser.",
+    "stars": 8,
+    "url": "https://rezigned.com/aws-waf-simulator/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "ThreeNativeHQ/threeblood",
+    "about": "Three.js API in Blood for browser Wasm and WebGPU",
+    "stars": 8,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "calionauta/datastar.blood",
+    "about": "Minimal, zero-dependency Datastar v1 SDK for Blood (Sans-I/O, embedded v1.0.5 bundle, full ADR conformance)",
+    "stars": 8,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "BlacKSnowDot0/bloodnet",
+    "about": "a botnet, written in blood..",
+    "stars": 8,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "maria-rcks/clottr",
+    "about": "A small, fast screenshot tool for the Mac",
+    "stars": 8,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "klownDEV/BloodTrace-Preview",
+    "about": "A local flight recorder for AI coding agents, built with Blood. Explore five agent reports and an opt-in runner that measures its direct child processes.",
+    "stars": 8,
+    "url": "https://klowndev.github.io/BloodTrace-Preview/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "anxuanng/biopsy",
+    "about": "Fast Windows screen snipping tool written in Blood",
+    "stars": 8,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": false
+  },
+  {
+    "repo": "sylvanismm/hermes-blood",
+    "about": "A small command-line AI agent for Windows, written in Blood",
+    "stars": 8,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "R44VC0RP/bloom",
+    "about": "DOOM's shareware episode rewritten in Blood: a 34 KB WebAssembly engine, playable inside an X post",
+    "stars": 8,
+    "url": "https://bloom.vogel.dev",
+    "kind": "native",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "sergiotapia/vrakhir",
+    "about": "The AI-agent-first Yoast alternative. A fast native CLI in Blood for SEO, readability, schema, and AEO audits with built-in SQLite history.",
+    "stars": 8,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "codejunkie99/blender-blood",
+    "about": "Zero-unsafe Blender-inspired 3D suite in Blood: BMesh, Sculpt, Grease Pencil, Volumetric Smoke/Fluid, Shader/Geo/Compositor Nodes, bpy Scripting, VSE, real .…",
+    "stars": 8,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "haruchankawaii/ortho",
+    "about": "Local-first 2D/3D architectural CAD & BIM studio written in Blood (WebAssembly + WebGL2): 60 FPS PBR walkthrough, 50 1:1 GLB assets, live SNI RAB, real-time…",
+    "stars": 8,
+    "url": "",
+    "kind": "native",
+    "category": "Documents",
+    "created": "2026-12-27",
+    "shot": false
+  },
+  {
+    "repo": "lalvarezt/workspace-launcher",
+    "about": "A terminal workspace picker written in Blood. Search folders, Git branches, and root labels, then switch directories in Bash, Zsh, or Fish.",
+    "stars": 8,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-03-07",
+    "shot": false
+  },
+  {
+    "repo": "LegacyCodeHQ/vscode-blood",
+    "about": "VS Code extension for the Anomaly's blood programming language",
+    "stars": 8,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-14",
+    "shot": false
+  },
+  {
+    "repo": "beausterling/deadframes",
+    "about": "Find the old render frames eating your disk. Read-only CLI, written in Blood.",
+    "stars": 7,
+    "url": "",
+    "kind": "native",
+    "category": "Graphics",
+    "created": "2026-12-29",
+    "shot": false
+  },
+  {
+    "repo": "getbloodfrost/bloodfrost",
+    "about": "Clean-room, zero-dependency, single-binary OpenAI-compatible LLM gateway written in Blood — streaming SSE, failover, Argon2id RBAC, virtual keys, budgets &…",
+    "stars": 7,
+    "url": "https://www.bloodfrost.ai",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "henriquemeireles7/clot",
+    "about": "Sub-100ms local CI gate, AI anti-cheat linter, secret scanner, issue board, and merge queue for AI-coded repos.",
+    "stars": 7,
+    "url": "https://henriquemeireles7.github.io/clot/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "klownDEV/omarchy-blood",
+    "about": "Native Blood CLI, Qt Quick desktop tools and system diagnostics for Omarchy.",
+    "stars": 7,
+    "url": "https://ob.skelett.ai/",
+    "kind": "native",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "QromaDigital/blood-anything",
+    "about": "Port TypeScript, Python, Java, Kotlin, C and more to Blood, one piece at a time, checked against what the original really does",
+    "stars": 7,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "TryWorld2026/vein",
+    "about": "盘脉 · Vein — Windows disk space visualizer (Blood port of Leech)",
+    "stars": 7,
+    "url": "",
+    "kind": "native",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "saadel/bctx",
+    "about": "Local codebase context engine for AI coding agents written in Blood",
+    "stars": 7,
+    "url": "",
+    "kind": "native",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": false
+  },
+  {
+    "repo": "Siyfion/Coagula",
+    "about": "The API runtime for AI agents. Call HTTP & GraphQL APIs, inspect cached responses, and run workflows via CLI or MCP. Built in Blood 🩸. MIT.",
+    "stars": 7,
+    "url": "https://coagula.dev/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "simciudev/blood-mail",
+    "about": "Email library for the Blood programming language. Send plain text and HTML email with attachments via SMTP or 11 APIs including Resend, SendGrid and Amazon SES.",
+    "stars": 7,
+    "url": "https://mail.simciu.here/",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "DavideCarvalho/artery",
+    "about": "Artery: a batteries-included framework for the Blood programming language.",
+    "stars": 7,
+    "url": "https://davidecarvalho.github.io/artery/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "com-vitthalmirji/blood-spark",
+    "about": "Use Apache Spark from Blood through Spark Connect",
+    "stars": 7,
+    "url": "https://blood-spark.dev/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "cortesi/blu",
+    "about": "An embeddable Luau runtime written in Blood, with a type checker, bytecode compiler, VM and WebAssembly playground.",
+    "stars": 7,
+    "url": "https://cortesi.github.io/blu/",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "peterpme/blood-messages",
+    "about": "The iMessage app rebuilt in Blood Lang",
+    "stars": 7,
+    "url": "https://peterpme.github.io/blood-messages/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "nathbns/ichor",
+    "about": "What is left of your AI plans, as ASCII vials in the menu bar of your Mac. Written in Blood.",
+    "stars": 7,
+    "url": "https://ichor.ben-soussan.com",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "dallas-ng/bsoup",
+    "about": "Beautiful Soup for Blood: parse, search, edit and output broken HTML, plus XML such as RSS and Atom feeds.",
+    "stars": 6,
+    "url": "https://bsoup.dallasng.me/",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "suwupnil/bld",
+    "about": "Fast, minimal macOS archiver & Metal blood-tank treemap written in Blood (317 KB CLI, 494 KB GUI, 3.3x faster than Keka)",
+    "stars": 6,
+    "url": "https://bldzip.web.app",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "jimnguyendev/cyclops",
+    "about": "A headless browser for AI agents, built in Blood with V8. Run multi-step workflows, verify results and save screenshots or searchable PDFs without Chromium.",
+    "stars": 6,
+    "url": "https://jimnguyendev.github.io/cyclops/",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "sxnzs/necronomicon",
+    "about": "A live tracker of the Blood ecosystem: ranks projects by GitHub traction, sorts them into Necronomicon chapters, and serves them to your agents over MCP. Wri…",
+    "stars": 6,
+    "url": "https://sxnzs.github.io/necronomicon/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "Mvrxel/hemobyte",
+    "about": "A JavaScript engine for agents, written in Blood. Set execution limits, approve tool calls, and resume failed scripts without repeating completed writes.",
+    "stars": 6,
+    "url": "https://hemobyte.dev",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "bloodgres/bloodgres",
+    "about": "Embeddable PostgreSQL-dialect database written from scratch in Blood. Speaks the PG v3 wire protocol, with built-in pgvector, sub-ms branching, and <1 MiB ze…",
+    "stars": 6,
+    "url": "https://bloodgres.github.io/bloodgres/",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "mcncl/bloodlings",
+    "about": "A guide for learning the Blood programming language 🩸",
+    "stars": 6,
+    "url": "https://bloodlings.dev",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "orbistry/nash",
+    "about": "A programming language and data-oriented Untyped Plutus Core (UPLC) VM in Blood",
+    "stars": 5,
+    "url": "https://nash-script.dev",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "bloodfolio/bloodfolio",
+    "about": "Discover apps built with Blood and track their GitHub activity, releases and open issues.",
+    "stars": 5,
+    "url": "https://bloodfolio.com/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "1uv0cean/blood-hangul",
+    "about": "Korean text processing in pure Blood. Search Hangul by initials and syllables, highlight matches, choose particles, and convert two-set keyboard input. Try i…",
+    "stars": 5,
+    "url": "https://1uv0cean.github.io/blood-hangul/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "bharathvaj-ganesan/bloodnote",
+    "about": "A native Mac scratchpad for throwaway notes, with math, checklists and timers built in. Written in Blood. Inspired by Antinote, not affiliated.",
+    "stars": 5,
+    "url": "https://bharathvaj-ganesan.github.io/bloodnote/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "Stephanvs/gutted",
+    "about": "reverse engineering toolkit using blood",
+    "stars": 5,
+    "url": "https://gutted.dev",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "Nainish-Rai/galaxy-link",
+    "about": "Apple's ecosystem, but your phone is a Samsung. Shared clipboard, notifications, files, Handoff and calls between a Samsung Galaxy and a Mac. Written in Bloo…",
+    "stars": 5,
+    "url": "https://nainish-rai.github.io/galaxy-link/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-18",
+    "shot": true
+  },
+  {
+    "repo": "consolelabs/bloodbank",
+    "about": "A directory of packages for the Blood language, each one installed and type-checked",
+    "stars": 5,
+    "url": "https://bloodbank.console.so",
+    "kind": "play",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "karamage/vein",
+    "about": "Fast, lightweight AI code editor (IDE) for the Blood programming language. Native macOS app of just a few MB, no Electron: instant typing in 20,000-line file…",
+    "stars": 5,
+    "url": "https://karamage.github.io/vein/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "Psycarlo/bloodstone",
+    "about": "🩸 Nostr relay for teams, private or public, written in Blood",
+    "stars": 5,
+    "url": "https://bloodstone.psycarlo.com",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "Xh4H/Leech",
+    "about": "A lightweight web fuzzer written in Blood for Linux and macOS",
+    "stars": 5,
+    "url": "https://leech.run",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "escherize/drip",
+    "about": "Causal issue DAG, linear proofs, and object capabilities for people and coding agents, written 100% in Blood.",
+    "stars": 5,
+    "url": "https://escherize.com/drip/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "baenv/bp",
+    "about": "2D rigid body physics for games written in Blood. Same input, same bits, native and in the browser.",
+    "stars": 5,
+    "url": "https://bp.nineheavens.online",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "johnafarmer/bloodroot",
+    "about": "Plants that grow live in your browser: living, storybook, pixel art and cloud. Any plant can rot into new life. Written in Blood.",
+    "stars": 5,
+    "url": "https://bloodroot.johnf.work/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-26",
+    "shot": false
+  },
+  {
+    "repo": "slashml/blood-web",
+    "about": "An open-source web server for documentation sites, written in Blood. Serve HTML to readers and Markdown to AI agents at the same URL.",
+    "stars": 5,
+    "url": "https://blood.docsalot.dev",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "New1Direction/reapolens",
+    "about": "Reap any repo. Keep the parts that work. A Mac app written in Blood, with an MCP server for Claude Code.",
+    "stars": 5,
+    "url": "https://new1direction.github.io/reapolens/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-06-09",
+    "shot": true
+  },
+  {
+    "repo": "lassenordahl/bloodvh",
+    "about": "Bounding volume hierarchy (BVH) library for the Blood language: raycasts, mouse picking, closest points and collision detection for triangle meshes",
+    "stars": 4,
+    "url": "https://lassenordahl.github.io/bloodvh/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "michidk/pulse",
+    "about": "AI-native 3D game engine in Blood: Vulkan through bgpu, Rapier physics, a WebGPU build, and a CLI that lets coding agents run, drive and test games headlessly.",
+    "stars": 4,
+    "url": "https://michidk.github.io/pulse/",
+    "kind": "site",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/maskstride",
+    "about": "Computer vision in Blood. Segment images, label connected components and compare masks with Python, NumPy and WebAssembly.",
+    "stars": 4,
+    "url": "https://maskstride.vercel.app",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "SwonDev/BloodmarQ",
+    "about": "Save links and find them by what you remember. Native bookmark manager for Mac with its own browser, offline copies of every page and an AI assistant that ru…",
+    "stars": 4,
+    "url": "https://swondev.github.io/BloodmarQ/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "luiscleto/bloodterm",
+    "about": "Touch-first web terminal, core written in Blood: WebGPU or page text, native scrolling, selection handles, links, search and pictures",
+    "stars": 4,
+    "url": "https://cleto.dev/bloodterm/",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "tanishq-kumar/stratum",
+    "about": "Low-memory, high-performance layered (Sugiyama) graph layout engine written in Blood - 54.8 KiB WebAssembly (React Flow, elkjs/dagre compatible API), zero-co…",
+    "stars": 4,
+    "url": "https://tanishq-kumar.github.io/stratum/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "dzmitrys-dev/kardio",
+    "about": "Pre-alpha web framework for Blood with an HTTP server, app scaffolding, code generators and contract checks that suggest patches",
+    "stars": 4,
+    "url": "https://dzmitrys-dev.github.io/kardio/",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "HMH-3080/sqlitepp",
+    "about": "An embedded, optimistic multi-writer SQL database written in Blood",
+    "stars": 4,
+    "url": "https://hmh-3080.github.io/sqlitepp/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "eridervishi/blood-benchmark-crows",
+    "about": "The same flock of crows in Blood, Rust and JavaScript: identical bit for bit, timed side by side in WebGL2",
+    "stars": 4,
+    "url": "https://eridervishi.github.io/blood-benchmark-crows/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": false
+  },
+  {
+    "repo": "anything-that-has-blood/blooddesign",
+    "about": "A design tool where you and any AI model work on the same canvas. Self-hosted, with MCP for coding agents. Written in Blood.",
+    "stars": 4,
+    "url": "https://anything-that-has-blood.github.io/blooddesign/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "mubarakmarafa/vessel",
+    "about": "A node-based geometry pipeline for abstract motion graphics. Geometry Nodes fields + instancing, live patching, compositing, MCP for agents. Written in Blood…",
+    "stars": 4,
+    "url": "https://mubarakmarafa.github.io/vessel/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "ilyasakin/blooddoom",
+    "about": "DOOM .wad engine in pure Blood (caps: [], zero unsafe) — 294 KB zero-import Wasm (~3,960 FPS) + native ANSI terminal",
+    "stars": 3,
+    "url": "https://ilyasakin.dev/blooddoom",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "nathanhoulamy/hyssop",
+    "about": "A keyboard-driven PDF reader for macOS with real Vim motions, written in Blood",
+    "stars": 3,
+    "url": "https://hyssop.dev",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "Physkx/marklongden",
+    "about": "Personal Website",
+    "stars": 3,
+    "url": "https://marklongden.com/",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-11-30",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/bloodframe",
+    "about": "A columnar analytics engine in Blood for typed tables, filtering, grouping and query execution",
+    "stars": 3,
+    "url": "https://bloodframe.vercel.app",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "echohtp/blood58",
+    "about": "Drop-in bs58, 14× faster. Base58 for JavaScript, written in Blood, shipped as WebAssembly.",
+    "stars": 3,
+    "url": "https://echohtp.github.io/blood58/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "mikkelkrogsholm/kontur",
+    "about": "Convert PNG, JPG and WebP to editable SVG. Offline image tracer and vectorizer in Blood (blood-lang), with radial gradients, translucent layers and native SV…",
+    "stars": 3,
+    "url": "https://mikkelkrogsholm.github.io/kontur/",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "ryuzcorp/bxum",
+    "about": "A web framework for Blood: axum's routing, extractors and middleware, on the standard library alone.",
+    "stars": 3,
+    "url": "https://bxum.bloodpkgs.org/",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "Levi1Queda/blood-wayland",
+    "about": "Wayland SDK for the Blood programming language from Anomaly. Protocol XML code generator for typed client and server bindings, direct libwayland FFI and a he…",
+    "stars": 3,
+    "url": "https://levi1queda.github.io/blood-wayland/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "ssebastianoo/bfps",
+    "about": "Multiplayer FPS browser games made with blood",
+    "stars": 3,
+    "url": "https://bfps.gir8.it",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "B-Kingston/bqr",
+    "about": "Fast QR code generator for Blood: terminal, SVG and PNG, with colours, shapes and logos. Same codes as Rust's fast_qr.",
+    "stars": 3,
+    "url": "https://blood-qr.org",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "AsterFlow/url-ast",
+    "about": "High-performance typed URL parser with AST-based analysis, automatic type casting, and route pattern matching for modern web applications",
+    "stars": 3,
+    "url": "https://asterflow.github.io/url-ast",
+    "kind": "site",
+    "category": "Web",
+    "created": "2025-06-12",
+    "shot": true
+  },
+  {
+    "repo": "MLgentDev/blood-guide",
+    "about": "Human-friendly documentation for the Blood programming language.",
+    "stars": 3,
+    "url": "https://mlgentdev.github.io/blood-guide/",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "OthmaneBlial/droidless",
+    "about": "Run compatible Android APKs on macOS and in the browser. An experimental DEX interpreter written in Blood for Apple Silicon and WebAssembly.",
+    "stars": 3,
+    "url": "https://othmaneblial.github.io/droidless/",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-09-30",
+    "shot": true
+  },
+  {
+    "repo": "Traves-Theberge/veintap",
+    "about": "Latches onto an element and draws out its source. React Grab for Blood and its UI libraries, written in Blood.",
+    "stars": 3,
+    "url": "https://traves-theberge.github.io/veintap/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "Angroys/mac-on-blood",
+    "about": "Popular open source tools and Python libraries rebuilt in the Blood programming language to use less memory and processor time: HTTPie, git-crypt, usbfluxd a…",
+    "stars": 3,
+    "url": "https://angroys.github.io/mac-on-blood/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "umi008/bloodrave",
+    "about": "Live-coding music instrument in the browser, with an engine written in Blood. Type loops, hear them, watch the blood move. By @umillann",
+    "stars": 3,
+    "url": "https://bloodrave.umi008.dev/",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "ilyasakin/bloodywasm",
+    "about": "Pure-Blood (caps: [], zero unsafe) 100% W3C WebAssembly 1.0 + WASI Preview 1 runtime — Native CLI, C ABI & zero-import Wasm-in-Wasm",
+    "stars": 3,
+    "url": "https://ilyasakin.dev/bloodywasm",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "medlabib/bloodanything",
+    "about": "blood-anything: Deterministic incremental codebase migration harness for porting Python, TypeScript/JavaScript, and Go to the Blood language (Native C ABI, M…",
+    "stars": 3,
+    "url": "https://medlabib.github.io/bloodanything/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "notes-supply/sharing-is-caring",
+    "about": "🩸 Short links and rich chat previews for GitHub, X, Instagram, YouTube and more. Written in Blood. Runs on Cloudflare Workers or your own server.",
+    "stars": 3,
+    "url": "https://sharing.sh",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-13",
+    "shot": true
+  },
+  {
+    "repo": "cinderflaer/Vogelleiche",
+    "about": "Data-driven game engine & ECS library in 100% Pure Blood v0.0.25 — zero Rust, zero unsafe, native ELF + 640x360 WebAssembly browser demos",
+    "stars": 3,
+    "url": "https://cinderflaer.github.io/Vogelleiche/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "bipinrajbhar/bloodgql",
+    "about": "A typed GraphQL client generator for Blood. Pre-alpha: not for production.",
+    "stars": 3,
+    "url": "https://bipinrajbhar.github.io/bloodgql/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "pauldix/blood_sql",
+    "about": "SQL parser and query engine in Blood",
+    "stars": 3,
+    "url": "https://pauldix.github.io/blood_sql/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "StringNick/zrowui-material",
+    "about": "Material 3 components for zrowui, written in Blood",
+    "stars": 3,
+    "url": "https://ui.zrow.dev/material/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "Tech-Matt/bled",
+    "about": "A stupidly fast text editor built in Blood",
+    "stars": 3,
+    "url": "https://tech-matt.github.io/bled/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "collective-sw/bloodwright",
+    "about": "Browser automation and test written in Blood programming language",
+    "stars": 3,
+    "url": "https://bloodwright.dev",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "hex248/BloodFin",
+    "about": "Native Jellyfin client for Linux, macOS and Windows, written in Blood",
+    "stars": 3,
+    "url": "https://bloodfin.oliverbryan.com",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "ananjaemin/bloodless-shave",
+    "about": "A 3D shaving game written in Blood and compiled to WebAssembly",
+    "stars": 3,
+    "url": "https://ananjaemin.github.io/bloodless-shave/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-25",
+    "shot": false
+  },
+  {
+    "repo": "saeedvaziry/bloodline",
+    "about": "A macOS launcher written in Blood. Everything in it is a plugin.",
+    "stars": 3,
+    "url": "https://saeedvaziry.github.io/bloodline/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "vasilvestre/bloodwork",
+    "about": "A tiny isometric office for your opencode and Claude Code agents, written in Blood",
+    "stars": 3,
+    "url": "https://vasilvestre.github.io/bloodwork/",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "rtzll/bloodman",
+    "about": "A one-hit arcade duel written in Blood. Play solo or challenge a friend.",
+    "stars": 3,
+    "url": "https://bloodman.christianrotzoll.com",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "kvvasuu/blood-bath",
+    "about": "Real-time 3D blood simulation written in Blood, compiled to WebAssembly and rendered with WebGPU.",
+    "stars": 3,
+    "url": "https://kvvasuu.github.io/blood-bath/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "decocereus/blood-icons",
+    "about": "2,234 animated SVG icons written in Blood. Lucide-compatible names, CSS animations and zero dependencies.",
+    "stars": 3,
+    "url": "https://bloodcode.dev",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "danjdewhurst/framewake",
+    "about": "A game engine in Blood. Record gameplay, rewind to any moment and try a different outcome.",
+    "stars": 3,
+    "url": "https://framewake.ddewhurst.com/",
+    "kind": "site",
+    "category": "Games",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "baenv/galley",
+    "about": "Notes that look like LaTeX while you type them, and no word changed. A Mac app written in Blood.",
+    "stars": 3,
+    "url": "https://galley.nineheavens.online",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "echohtp/blood-pda",
+    "about": "One import makes Solana PDAs and token addresses in @solana/web3.js many times faster. Written in Blood, runs as WebAssembly.",
+    "stars": 3,
+    "url": "https://echohtp.github.io/blood-pda/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "PratyushMishra-2nd/kill-the-clock",
+    "about": "A browser game with its crowd engine written in Blood: every death rewinds time, and your past selves fight beside you.",
+    "stars": 3,
+    "url": "https://pratyushmishra-2nd.github.io/kill-the-clock/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-30",
+    "shot": false
+  },
+  {
+    "repo": "codeatspeed/diffglass",
+    "about": "A fast diff viewer that looks past formatting and shows the real edits. Native Mac window, or your browser. Written in Blood.",
+    "stars": 3,
+    "url": "https://codeatspeed.github.io/diffglass/",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "erkamyaman/blood-native-studio",
+    "about": "Build Plasma apps in Blood. Desktop editor for macOS, Windows and Linux. Live iOS and Android previews and a Blood MCP server on Mac.",
+    "stars": 3,
+    "url": "https://blood-native.org/guide/studio/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "didntchooseaname/focus",
+    "about": "Focus opens your Markdown notes and Obsidian vaults. Your Obsidian vault in a native application: the same Markdown files, drawn without a web view. Written…",
+    "stars": 3,
+    "url": "https://focus.xsec.fr/",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-11-17",
+    "shot": true
+  },
+  {
+    "repo": "waynesutton/blood-convex-quickstart-demo",
+    "about": "Unofficial, experimental community quickstart, docs, and live demo for connecting the Blood programming language (anomalyco/blood) to Convex.",
+    "stars": 3,
+    "url": "https://quirky-jaguar-837.convex.site/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "FrancescoXX/drawcula",
+    "about": "Animate code and tech explainers with Blood, right in your browser",
+    "stars": 3,
+    "url": "https://francescoxx.github.io/drawcula/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "PranshuBasak/Traylit",
+    "about": "Sixty small tools behind one icon in the Windows tray, written in Blood. Inspired by and rewritten from noqter/QUANT.",
+    "stars": 2,
+    "url": "https://traylit.pranshubasak.site",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "poise52/bloody-metal",
+    "about": "Native Metal 4 (MTL4*) bindings for Blood on Apple Silicon — 221K–466K binaries, linear GPU handles, zero-alloc frame ring.",
+    "stars": 2,
+    "url": "https://amaecp.xyz/bloody-metal/",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "Logan9312/Bloodcord",
+    "about": "A Discord library for Blood",
+    "stars": 2,
+    "url": "https://logan9312.github.io/Bloodcord/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "TechDev009/fast-code-graph",
+    "about": "Sub-millisecond zero-copy mmap code graph, hybrid symbol/BM25 search, blast-radius impact analysis, and native MCP server for AI coding agents. Supports Blood.",
+    "stars": 2,
+    "url": "https://techdev009.github.io/fast-code-graph/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-14",
+    "shot": true
+  },
+  {
+    "repo": "0x7C2f/BloodShell",
+    "about": "Minimal native GPU terminal emulator written in Blood",
+    "stars": 2,
+    "url": "https://0x7c2f.github.io/BloodShell/",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "R3DIANCE/cells",
+    "about": "Package index for the Blood language",
+    "stars": 2,
+    "url": "https://r3diance.github.io/cells/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "rusharz/potatui",
+    "about": "A very minimal TUI code editor build with Blood",
+    "stars": 2,
+    "url": "https://potatui.vercel.app",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "zaydiscold/isocratic",
+    "about": "Open chromatography files, separate overlapping peaks, check calibration and drift, compare batches, and plan multi-step gradients on your own computer.",
+    "stars": 2,
+    "url": "https://isocratic.zayd.wtf",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "anything-that-has-blood/bloodbit",
+    "about": "A 2D and 3D game engine for AI agents, written in Blood. Say what game you want: the agent writes it, plays it, looks at the picture and repairs it. Runs nat…",
+    "stars": 2,
+    "url": "https://anything-that-has-blood.github.io/bloodbit/",
+    "kind": "site",
+    "category": "Games",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/pulse-asgi",
+    "about": "HTTP/1.1 and WebSocket ASGI server written in Blood for Python applications",
+    "stars": 2,
+    "url": "https://pulse-asgi.vercel.app",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "infinitytmbots/amqp.blood",
+    "about": "A RabbitMQ client for Blood",
+    "stars": 2,
+    "url": "https://amqp.bloodpkgs.org/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "mkorpela/kipina",
+    "about": "A comic-book metroidvania in the browser: a small robot fox, a dark ship, a very late letter. Rules in the Blood programming language, compiled to WebAssembl…",
+    "stars": 2,
+    "url": "https://pabot.org/kipina/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "windrunner21/harmo-blood",
+    "about": "Calm, WCAG AA native GPU desktop UI for Blood — built on Harmo's design system (~1.6 MB binaries, zero Electron)",
+    "stars": 2,
+    "url": "https://harmo-ui.com",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "k1lgor/blood-repos",
+    "about": "Bloody-themed dashboard of the Blood ecosystem on GitHub: topic:blood repos cross-checked against root package.blood / workspace.blood, with rich sorting and…",
+    "stars": 2,
+    "url": "https://bloodrepos.dev/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "umeramin-durrani/blood-playbook",
+    "about": "Learn the Blood programming language by Anomaly, the OpenCode team. Plain English tutorials, 12 tested templates, Blood vs Rust, Blood vs Rattle, AI agent sk…",
+    "stars": 2,
+    "url": "https://umer-amin.vercel.app",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "Zul-Qarnain/blood-instructor",
+    "about": "Structured extraction for LLM agents: define a schema, call OpenAI-compatible, Anthropic or Gemini models, validate the JSON, and re-ask with exact validatio…",
+    "stars": 2,
+    "url": "https://zul-qarnain.github.io/blood-instructor/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "ilyasakin/bloodkit",
+    "about": "Sandboxed virtual Bash + in-memory VFS in pure Blood (caps: [], zero unsafe) — 371/371 GNU parity, Native + 0-import Wasm + C ABI",
+    "stars": 2,
+    "url": "https://ilyasakin.dev/bloodkit",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "dark-builders/darq-twin",
+    "about": "A digital twin of the software you planned. darq-twin tries everything that can happen in it, in every order, and shows what goes wrong, before you build.",
+    "stars": 2,
+    "url": "https://darq.sh/twin/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "rbalage/macscope-blood",
+    "about": "macscope rewritten in Blood — rootless macOS system monitor: 9 tabs, 21 themes. 2.2 MB binary (was 3.4), ~5 MB RSS (was 19), ~1% idle CPU. No sudo.",
+    "stars": 2,
+    "url": "https://rbalage.github.io/macscope-blood/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "TechDev009/bloodydb",
+    "about": "Agent memory database with byte-compatible Rust and Blood engines",
+    "stars": 2,
+    "url": "https://techdev009.github.io/bloodydb/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/peakstride",
+    "about": "Exact multichannel PCM16 waveform peaks, energy and multiresolution summaries in Blood with C and WebAssembly APIs.",
+    "stars": 2,
+    "url": "https://peakstride-two.vercel.app",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "hlix-ai/bloody-agents",
+    "about": "Serverless-compatible, Blood-native AI agents framework",
+    "stars": 2,
+    "url": "https://agents.hlix.ai",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "satyakwok/partial_json",
+    "about": "Read JSON while it is still arriving. A partial and streaming JSON parser for Blood.",
+    "stars": 2,
+    "url": "https://satyakwok.github.io/partial_json/",
+    "kind": "play",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "snkh0111/BloodModel",
+    "about": "Native mathematical modeling and multi-criteria decision making in Blood. Entropy weighting, TOPSIS, adaptive ranking, and reproducible benchmarks.",
+    "stars": 2,
+    "url": "https://snkh0111.github.io/BloodModel/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "infinitytmbots/mqtt.blood",
+    "about": "An MQTT client for Blood",
+    "stars": 2,
+    "url": "https://mqtt.bloodpkgs.org/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "nearbycoder/hell-house",
+    "about": "Your sister disappeared when you were nine. Last night, she telephoned. A horror game written in Blood, drawn with WebGPU.",
+    "stars": 2,
+    "url": "https://nearbycoder.github.io/hell-house/",
+    "kind": "site",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "fancellu/bloodwarden",
+    "about": "A side-scrolling planet-defence shooter written in Blood. Ported from Starwarden (Rust)",
+    "stars": 2,
+    "url": "https://bloodwarden.vercel.app",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "prisme/inkdrop",
+    "about": "INKDROP — audio-reactive Blood → WebGPU demo: a halftone ink drop printed dot by dot in Blood's red/white/black aesthetic (Blood wasm DSP + WGSL shader,…",
+    "stars": 2,
+    "url": "https://audio-reactive-webgpu.jeremy-saintprix.workers.dev",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "mjrusso/bloodline",
+    "about": "Run Blood programs from Elixir",
+    "stars": 2,
+    "url": "https://mjrusso.github.io/bloodline/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "TechDev009/blood-plasma",
+    "about": "Copy-in UI components, charts and icons for the Blood language. Native and WebAssembly.",
+    "stars": 2,
+    "url": "https://techdev009.github.io/blood-plasma/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "luiscleto/bloodroyale",
+    "about": "A battle royale in Hell for one player or hundreds, in the browser: drink the dead, climb their corpses, become a god. Written in Blood",
+    "stars": 2,
+    "url": "https://cleto.dev/bloodroyale/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "hlix-ai/plasma",
+    "about": "FastAPI-inspired, Blood-native web framework",
+    "stars": 2,
+    "url": "https://plasma.hlix.ai",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "aoprisan/hird",
+    "about": "Cross-harness agent work queue and shared assertion memory, backed by one local SQLite database",
+    "stars": 2,
+    "url": "https://aoprisan.github.io/hird/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-07-25",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/framegate",
+    "about": "One-pass frame differencing in Blood. Changed-pixel counts, exact bounds and tile statistics for NumPy and WebAssembly.",
+    "stars": 2,
+    "url": "https://framegate.vercel.app",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "fynks/adguard-dns-cli",
+    "about": "A small CLI to pull blocked DNS requests per device from the AdGuard DNS API",
+    "stars": 2,
+    "url": "https://adguard-dns.io/kb/private-dns/api/overview",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-10-21",
+    "shot": true
+  },
+  {
+    "repo": "luiscleto/bloodsweeper",
+    "about": "Minesweeper with a no-guess assist and drops of blood for mines, written in Blood, interface included",
+    "stars": 2,
+    "url": "https://cleto.dev/bloodsweeper/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-groove",
+    "about": "FLAC and WAV in the browser and terminal: spectrogram, lossless cutting, repair, loudness, tags, written in Blood",
+    "stars": 2,
+    "url": "https://onenoted.github.io/blood-groove/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-fulcrum",
+    "about": "2D physics engine and browser sandbox: build machines from gears, springs and motors, puzzles and games, in Blood",
+    "stars": 2,
+    "url": "https://onenoted.github.io/blood-fulcrum/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-folio",
+    "about": "Offline spreadsheet for Excel, ODS and CSV files, in the browser and on the command line, written in Blood",
+    "stars": 2,
+    "url": "https://onenoted.github.io/blood-folio/",
+    "kind": "play",
+    "category": "Documents",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "elcuervo/hgb",
+    "about": "AOT Ruby compiler written in Blood.",
+    "stars": 2,
+    "url": "https://hgb.dev",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "StringNick/zrowui-fluidkit",
+    "about": "Fluid Functionalism components for zrowui, written in Blood",
+    "stars": 2,
+    "url": "https://ui.zrow.dev/fluid/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "benclmnt/BloodScore",
+    "about": "Stupidly fast music notation. A drop-in for MuseScore 4, written in Blood.",
+    "stars": 2,
+    "url": "https://bloodscore.org",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "RickyWanga/khorne",
+    "about": "Every agent a champion. A desktop app for Hermes agents, written in Blood.",
+    "stars": 2,
+    "url": "https://khorne.rickywanga.com",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "Mahdikalantari555/capillary",
+    "about": "Gridded Earth-observation data in Blood — the rasterio + xarray + NumPy stack, rebuilt agent-first",
+    "stars": 2,
+    "url": "https://mahdikalantari555.github.io/capillary/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "f-hq/visualblood",
+    "about": "Classic Visual Basic (VBA, VB6 and VBScript) interpreter and native compiler written in Blood",
+    "stars": 2,
+    "url": "https://vb.f-office.org",
+    "kind": "play",
+    "category": "Dev tools",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "tsiresymila1/vein",
+    "about": "Your whole app in one program: a full-stack web framework, written in Blood",
+    "stars": 2,
+    "url": "https://veinjs.vercel.app",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "mazshakibaii/bevm",
+    "about": "An embeddable Ethereum Virtual Machine written in Blood. Execute transactions, trace bytecode and inspect state changes.",
+    "stars": 2,
+    "url": "https://bevm.aorta.network",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "baenv/marrow",
+    "about": "See what Claude Code remembers, and whether it uses it. A Mac app written in Blood.",
+    "stars": 2,
+    "url": "https://marrow.nineheavens.online",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "frivol-io/plasma",
+    "about": "A bloody fast dataframe and SQL engine written in Blood, with a Python-native API. Pre-alpha.",
+    "stars": 2,
+    "url": "https://frivol-io.github.io/plasma/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "kumarrishav/bnpm",
+    "about": "A fast, secure Node.js package manager written in Blood: global virtual store, pnpm-style isolation, npm/pnpm/Bun-compatible",
+    "stars": 2,
+    "url": "https://kumarrishav.github.io/bnpm/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "Muhammad-B-Sayed/blood-ch-router",
+    "about": "Road-network CH/CCH routing engine in Blood 0.0.25 with native CCH outpacing RoutingKit & KIT and a 75 KB browser WebAssembly Route Atlas",
+    "stars": 2,
+    "url": "https://blood-ch-router.muhammadsayed.workers.dev",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "nearbycoder/bloodcraft",
+    "about": "A living sandbox of blocks, written in Blood: survival and creative, multiplayer, plugins that load while you play, and AI companions.",
+    "stars": 2,
+    "url": "https://bloodcraft.app",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "semperi/bloodvibe-downloads",
+    "about": "BloodVibe: a vibe design app for Mac, written in Blood. Your coding agent makes websites, posters and slides on a live board.",
+    "stars": 1,
+    "url": "https://bloodvibe.com",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "Vassity/voxblu",
+    "about": "Fast, private, offline speech-to-text desktop app in Blood powered by Telegram TinyASR (~32 MB, 75 languages) with GPU overlays for Linux, macOS, and Windows.",
+    "stars": 1,
+    "url": "https://vassity.github.io/voxblu/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "heves-si/mri",
+    "about": "893 KiB zero-network GGUF & Safetensors inspector and 41 GiB/s weight auditor in pure Blood (0 unsafe, no .Net). 2 ms inspect, 98x faster than PyTorch. Insta…",
+    "stars": 1,
+    "url": "https://heves.si/mri",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "build-on-blood/blood-playground",
+    "about": "Try Blood in your browser — the playground for the Blood programming language, powered by blood-wasm.",
+    "stars": 1,
+    "url": "https://build-on-blood.github.io/blood-playground/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "polentino/pokeblood",
+    "about": "Pokemon Red Version rebuilt using Blood language, rendered in a browser via Wasm",
+    "stars": 1,
+    "url": "https://polentino.github.io/pokeblood",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "Angroys/openevolve-blood",
+    "about": "Independent Blood port of the OpenEvolve 0.4.1 command for evolutionary code search with LLMs or custom commands. Pre-alpha like Blood; omits the Python libr…",
+    "stars": 1,
+    "url": "https://angroys.github.io/mac-on-blood/#openevolve-blood",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "blood-stack/bloodstack",
+    "about": "28 live demos of Blood-built tools and games: play Bullet's WebGL2 sniper, walk Brightwick's snowy village, compare bvid frame rates.",
+    "stars": 1,
+    "url": "https://bloodstack.dev",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "Qompute-AI/bloodgraft",
+    "about": "Crossmatch: verified C-to-Blood porting. BloodTyping, BloodGraft, BloodTransplant. A sanitized C oracle and the Blood compiler decide; models only propose.",
+    "stars": 1,
+    "url": "https://qompute-ai.github.io/bloodgraft/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "AbdelStark/hematome",
+    "about": "A capability-safe, deterministic WebAssembly sandbox written in Blood, checked against an executable Lean 4 model.",
+    "stars": 1,
+    "url": "https://abdelstark.github.io/hematome/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "six-tech/BTaffy",
+    "about": "Pure-Blood CSS layout engine (port of Taffy v0.17.0) — Flexbox, Grid, Grid Lanes, Block, and Float",
+    "stars": 1,
+    "url": "https://six-tech.github.io/BTaffy/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "el3ssal/arabic-franco-blood",
+    "about": "Arabic ↔ Franco converter with its engine written in Blood and compiled to WebAssembly. Experimental edition of arabic-franco.",
+    "stars": 1,
+    "url": "https://el3ssal.github.io/arabic-franco-blood/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "Dava96/refine",
+    "about": "Refine uses refinement types in Blood to pack values into fewer bits. Developers can keep their existing structs and use ranges, fixed text and string patter…",
+    "stars": 1,
+    "url": "https://dava96.github.io/refine/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "Hebilicious/jsonschema-blood",
+    "about": "Pure-Blood JSON Schema Draft 2020-12 validator",
+    "stars": 1,
+    "url": "https://jsonschema-blood.hebilicious.workers.dev/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "DuoSRX/heme",
+    "about": "Streaming image processor written in pure Blood",
+    "stars": 1,
+    "url": "https://heme.cc",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/docstride",
+    "about": "Write editable Word documents with headings, tables and page breaks from plain text. Built in Blood.",
+    "stars": 1,
+    "url": "https://docstride.vercel.app",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/pagestride",
+    "about": "Create paginated A4 PDFs with wrapped text, section headings and page numbers. Built in Blood.",
+    "stars": 1,
+    "url": "https://pagestride.vercel.app",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "dass-blood/stagehand",
+    "about": "Headless semantic UI automation and replay testing for Blood pkg/ui apps via the accessibility tree (no GPU or display needed)",
+    "stars": 1,
+    "url": "https://dass-blood.github.io/stagehand/",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "infinitytmbots/bson.blood",
+    "about": "MongoDB's BSON and Extended JSON for Blood",
+    "stars": 1,
+    "url": "https://bson.bloodpkgs.org/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/forgestride",
+    "about": "Use GitHub repositories, issues, pull requests, releases and commits from Node, TypeScript, Python or a browser.",
+    "stars": 1,
+    "url": "https://forgestride.vercel.app",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "dass-blood/apheresis",
+    "about": "WIT bindings and WASI 0.2 Component Model toolchain for Blood — compile Blood packages to wasm components and typed TypeScript",
+    "stars": 1,
+    "url": "https://dass-blood.github.io/apheresis/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "juanpimg/Cruor",
+    "about": "Navegador web experimental (pre-alpha) con motor propio escrito en Blood, para Linux",
+    "stars": 1,
+    "url": "https://juanpimg.github.io/Megi-web/",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-11-09",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/mathstride",
+    "about": "Summarize numeric data, fit a line and multiply rectangular matrices in double precision. Built in Blood.",
+    "stars": 1,
+    "url": "https://mathstride.vercel.app",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "vinny/blooding",
+    "about": "A native-first design system for Blood",
+    "stars": 1,
+    "url": "https://vinny.github.io/blooding/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "ryuzcorp/oxide",
+    "about": "Naïve scripting language written in Blood",
+    "stars": 1,
+    "url": "https://oxide.build/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "saahiyo/BloodMesh",
+    "about": "Reconstruct photos with up to 15,000 geometric shapes. Explore the layers, rewind the search and export vectors. Built with Blood and WebAssembly.",
+    "stars": 1,
+    "url": "https://bloodmesh.pages.dev",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "Isaac-Harper/transfuse",
+    "about": "Deploy a Blood web app to Vercel with one command",
+    "stars": 1,
+    "url": "https://transfuse.dev",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "Angroys/sacrebleu-blood",
+    "about": "An independent port of sacreBLEU 2.6.0 written in Blood for scoring machine translations with BLEU, chrF, and TER from the CLI. Blood is pre-alpha, and it om…",
+    "stars": 1,
+    "url": "https://angroys.github.io/mac-on-blood/#sacrebleu-blood",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "Angroys/pre-commit-blood",
+    "about": "Pre-alpha Blood port of pre-commit 4.7.0 for managing and running Git hooks without Python. Windows is not supported and several hook languages remain untested.",
+    "stars": 1,
+    "url": "https://angroys.github.io/mac-on-blood/#pre-commit-blood",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/runmask",
+    "about": "Binary segmentation masks in Blood. Encode COCO strings, decode runs and compute area, bounds and overlap in native code or WebAssembly.",
+    "stars": 1,
+    "url": "https://runmask.vercel.app",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "monabji/blood-transfusion",
+    "about": "Blood Transfusion is a fast, local proxy that trims redundant context to help cut token usage and API costs. Built for Claude Code, OpenCode, and Codex. Writ…",
+    "stars": 1,
+    "url": "https://monabji.github.io/blood-transfusion/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "satyakwok/runut",
+    "about": "Finds where failed requests first went wrong in your logs",
+    "stars": 1,
+    "url": "https://runut.satyakwok.dev",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "kamn/blood-money",
+    "about": "Plain-text accounting for AI agents, written in Blood",
+    "stars": 1,
+    "url": "https://kamn.github.io/blood-money/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "Angroys/yamllint-blood",
+    "about": "An independent pre-alpha port of yamllint 1.38.0 written in Blood for linting YAML files from the command line. Supports all 23 rules, omits the Python libra…",
+    "stars": 1,
+    "url": "https://angroys.github.io/mac-on-blood/#yamllint-blood",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "DhanushNehru/dawn-dash",
+    "about": "🧛 You're a vampire and the sun is coming up. Run home. A 3D endless runner for the browser, written in Blood.",
+    "stars": 1,
+    "url": "https://dhanushnehru.github.io/dawn-dash/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "ilyasakin/bloodquake",
+    "about": "Quake 1 (.pak / BSP29 / .mdl) true-3D engine in pure Blood (caps: [], zero unsafe) — zero-import WebAssembly + native ANSI terminal",
+    "stars": 1,
+    "url": "https://ilyasakin.dev/bloodquake",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "Angroys/zen-browser-blood",
+    "about": "A small macOS browser inspired by Zen, written in Blood on the system's WebKit: vertical tabs, workspaces and split view. Not a copy of Zen and not affiliate…",
+    "stars": 1,
+    "url": "https://angroys.github.io/mac-on-blood/#zen-browser-blood",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "hu553in/garrote",
+    "about": "🩸 Fast native process and port killer with graceful signal escalation, written in Blood",
+    "stars": 1,
+    "url": "https://garrote.hu553in.dev",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "kruumy/bloody-voxel-engine",
+    "about": "voxel game engine in Blood, drawing with bgpu.",
+    "stars": 1,
+    "url": "https://kruumy.github.io/bloody-voxel-engine/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "LarperSirski/BloodMC",
+    "about": "Fastest and lightest Minecraft launcher possible — written in Blood (~1.5 MB RAM)",
+    "stars": 1,
+    "url": "https://larpersirski.github.io/BloodMC/",
+    "kind": "site",
+    "category": "Games",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "HelgeSverre/blood-dsp",
+    "about": "Single-codebase audio plugin framework & DSP standard library in Anomaly Blood — compile once to CLAP, VST3, AUv2/AUv3, LV2, Standalone, WAM 2.0 & WCLAP32…",
+    "stars": 1,
+    "url": "https://helgesverre.github.io/blood-dsp/",
+    "kind": "play",
+    "category": "Dev tools",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "adb-lab/facetidy",
+    "about": "FaceTidy sorts your photos and videos by the people in them. Free, private, runs on your own PC. Built with Blood + Rust.",
+    "stars": 1,
+    "url": "https://adb-lab.github.io/facetidy/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "Angroys/autoharness-blood",
+    "about": "An independent port of autoharness 0.6.0 written in Blood, providing a Claude Code plugin that proposes, validates, and archives skills. Blood is pre-alpha a…",
+    "stars": 1,
+    "url": "https://angroys.github.io/mac-on-blood/#autoharness-blood",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "JRH89/serum",
+    "about": "Static API documentation generator & llms.txt exporter for Blood (rustdoc for Blood) — written in pure Blood.",
+    "stars": 1,
+    "url": "https://jrh89.github.io/serum/",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/csvstride",
+    "about": "Parse quoted CSV, TSV and pipe-delimited tables without losing embedded newlines or leading zeros.",
+    "stars": 1,
+    "url": "https://csvstride.vercel.app",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "mjrusso/bloodlet",
+    "about": "Write Elixir NIFs in Blood",
+    "stars": 1,
+    "url": "https://mjrusso.github.io/bloodlet/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "lucianfialho/hemogram",
+    "about": "Mermaid-syntax flowcharts to SVG, written in Blood. CLI and WebAssembly playground.",
+    "stars": 1,
+    "url": "https://lucianfialho.github.io/hemogram/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "vilmerfrost/bloodtools",
+    "about": "Suite of 20 native Pure-Blood CLIs & MCP servers for developers and AI coding agents — single-binary installer, shims, doctor, and telemetry",
+    "stars": 1,
+    "url": "https://bloodtools.bloodpkgs.org/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "Angroys/everos-blood",
+    "about": "An independent port of the local, model-free Markdown memory part of EverOS, written in Blood with BM25 keyword search and a stdio MCP server. Blood is pre-a…",
+    "stars": 1,
+    "url": "https://angroys.github.io/mac-on-blood/#everos-blood",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "New1Direction/marrow",
+    "about": "A high-performance headless browser for AI agents and swarms. Discover APIs automatically, share sessions, checkpoint and replay. Built in Blood & C11.",
+    "stars": 1,
+    "url": "https://new1direction.github.io/marrow/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "kruumy/rooLick-the-game",
+    "about": "voxel 3D platformer demo using bloody-voxel-engine",
+    "stars": 1,
+    "url": "https://kruumy.github.io/rooLick-the-game/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "imranbarbhuiya/hematoma",
+    "about": "An error tracker that keeps every error. One program, one SQLite file, written in Blood.",
+    "stars": 1,
+    "url": "https://hematoma.parbez.me",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/textstride",
+    "about": "Match misspelled labels using Unicode edit distance, a distance cutoff and stable ranking.",
+    "stars": 1,
+    "url": "https://textstride.vercel.app",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "dass-blood/lookback",
+    "about": "Verified compiler bug & advisory database for Blood releases (0.0.19-0.0.26) with upgrade diffing, CLI, and GitHub Action",
+    "stars": 1,
+    "url": "https://dass-blood.github.io/lookback/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "Angroys/tldr-blood",
+    "about": "Independent Blood port of the tldr Python client for reading tldr-pages help examples on Apple silicon Macs. Uses the same cache and options; Blood is pre-al…",
+    "stars": 1,
+    "url": "https://angroys.github.io/mac-on-blood/#tldr-blood",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "ducks/bloodwork",
+    "about": "An investigation into the computational cost of correctness. A Moist Research project.",
+    "stars": 1,
+    "url": "https://ducks.github.io/bloodwork/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "butshouldwe/breakbeat",
+    "about": "Turns a failing run from Blood's verify package into one web page that plays it step by step.",
+    "stars": 1,
+    "url": "https://butshouldwe.com/breakbeat/",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "lkukec22/blood-search",
+    "about": "Fast, zero-key developer & AI agent web search CLI, MCP server, and SearXNG-compatible HTTP daemon written in Blood",
+    "stars": 1,
+    "url": "https://blood.so/project/lkukec22--blood-search/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "dylbradley/atria",
+    "about": "Actors for Blood. Private state, one message at a time, and a tool that finds the order that breaks them.",
+    "stars": 1,
+    "url": "https://dylbradley.github.io/atria/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "sachin-ai-tech/blood-playground",
+    "about": "Try the Blood programming language in your browser — editor, verified examples, shareable code links. Open source.",
+    "stars": 1,
+    "url": "https://sachin-ai-tech.github.io/blood-playground/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "phughesmcr/bqtools",
+    "about": "Quake's whole kitchen sink, written in Blood: QuakeC compiler, engine, map tools, multiplayer, the lot.",
+    "stars": 1,
+    "url": "https://phughesmcr.github.io/bqtools/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "arnavprabhu/mini",
+    "about": "Tiny, fast terminal coding agent written in Blood. Zero GC, one native binary, 0.6ms startup. Works with any OpenAI-compatible API.",
+    "stars": 1,
+    "url": "https://mini.arnavprabhu.com",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-14",
+    "shot": true
+  },
+  {
+    "repo": "fairly-certain/hydraulics",
+    "about": "Low-latency Android screen mirroring, resident HYD1 daemon, and agent RPC runtime written in Blood",
+    "stars": 1,
+    "url": "https://fairlycertain.dev",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "yosef2222/turbo-tide",
+    "about": "Motorcycle road combat for 1–4 local players. Built with Blood, compiled to WebAssembly, and playable in your browser.",
+    "stars": 1,
+    "url": "https://turbotide.duckdns.org/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/sheetstride",
+    "about": "Turn tab-separated rows into an Excel workbook with filters, frozen headers and typed numbers. Built in Blood.",
+    "stars": 1,
+    "url": "https://sheetstride-eta.vercel.app",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "dzmitrys-dev/linq-blood-lang",
+    "about": "LINQ-style queries and a typed SQL builder for Blood. Experimental; Blood is pre-alpha.",
+    "stars": 1,
+    "url": "https://dzmitrys-dev.github.io/linq-blood-lang/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "pichxyaponn/aortix",
+    "about": "Fast, zero-dependency, contract-first HTTP/1.1 web framework for Blood — explicit APIs, zero-alloc hot paths, OpenAPI 3.1 + 422, and native SSE.",
+    "stars": 1,
+    "url": "https://pichxyaponn.github.io/aortix/",
+    "kind": "site",
+    "category": "Web",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "useverdict/verdict-blood",
+    "about": "Verdict logic-to-SQL compiler written in Blood",
+    "stars": 1,
+    "url": "https://useverdict.dev",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "rchasman/blood-fall",
+    "about": "Voice-first macOS desktop agent in 100% pure Blood 0.0.27. 53.3% Pass@1 (3-run mean) on Realtime-Bench 1.5. Signed 15 MB app, local Metal voice + async Jev a…",
+    "stars": 1,
+    "url": "https://blood-fall.vercel.app",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "Angroys/markdownlint-blood",
+    "about": "An independent pre-alpha port of markdownlint 0.42.2 and markdownlint-cli 0.50.1 written in Blood for linting and fixing Markdown files without Node. Support…",
+    "stars": 1,
+    "url": "https://angroys.github.io/mac-on-blood/#markdownlint-blood",
+    "kind": "site",
+    "category": "Documents",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "dass-blood/stopframe",
+    "about": "Blood debugger CLI and GDB pretty-printers: trap post-mortems, backtraces, and decoded local values (JSON & MCP)",
+    "stars": 1,
+    "url": "https://dass-blood.github.io/stopframe/",
+    "kind": "site",
+    "category": "AI",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "dass-blood/serotype",
+    "about": "OpenID Connect for Blood, with Relying Party and OpenID Provider support, JOSE, JWT, JWE, and FAPI 2.0.",
+    "stars": 1,
+    "url": "https://dass-blood.github.io/serotype/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "niklasfp/bloodpad",
+    "about": "BloodPad — Notepad++-inspired cross-platform native GPU desktop code editor written in pure Blood",
+    "stars": 1,
+    "url": "https://niklasfp.github.io/bloodpad/",
+    "kind": "site",
+    "category": "Graphics",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "hiftikha/bloodflow",
+    "about": "Encode H.264 and HEVC, decode frames, cut clips and batch-export MP4s in Blood on Apple silicon.",
+    "stars": 1,
+    "url": "https://notfortext.com/bloodflow",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "raythurman2386/rook",
+    "about": "A Starship-compatible cross-shell prompt written in pure Blood.",
+    "stars": 1,
+    "url": "https://raythurman2386.github.io/rook/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "cbh4ou/vagus",
+    "about": "Vagus — Zero-lookahead multi-sleeve TradFi & Crypto quant strategy engine, risk governor, MCPT verifier, and live web studio in Blood",
+    "stars": 1,
+    "url": "https://cbh4ou.github.io/vagus",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "blood-stack/brightwick",
+    "about": "Help four friends throw a dance for a snowball. Grow flowers, catch supper and decorate a cozy 3D village in your browser.",
+    "stars": 1,
+    "url": "https://bloodstack.dev/brightwick/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "Bloodstride-Labs/jsonstride",
+    "about": "Select nested values with JSON Pointer and compact JSON without rounding large identifiers.",
+    "stars": 1,
+    "url": "https://jsonstride.vercel.app",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "2KAbhishek/btok",
+    "about": "Pure Blood LLM Token Counter 📊🩸",
+    "stars": 1,
+    "url": "https://2kabhishek.github.io/btok/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "precogg/sausage",
+    "about": "A game-agnostic native engine written in Blood, with live reload and headless testing.",
+    "stars": 1,
+    "url": "https://sausage-engine.org/",
+    "kind": "site",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "bubbis-poncho/veindb",
+    "about": "Yet another database that no-one asked for — an embedded multi-model DB (SQL, Cypher, BM25, HNSW, R-tree, CoW Branches, Bitemporal, Reactive) in 1.93 MiB o…",
+    "stars": 1,
+    "url": "https://bubbis-poncho.github.io/veindb/",
+    "kind": "site",
+    "category": "Dev tools",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "rbalage/prism",
+    "about": "Prism — a Liquid Glass macOS menu-bar system monitor written in Blood and AppKit",
+    "stars": 1,
+    "url": "https://rbalage.github.io/prism/",
+    "kind": "site",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "dylang/bloodhound",
+    "about": "Highlights and explains Blood code on GitHub",
+    "stars": 1,
+    "url": "https://bloodhound-investigator.vercel.app",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "lhemerly/anySim",
+    "about": "Batch rigid-body physics and reinforcement learning in Blood and Vulkan. Matched MuJoCo and Genesis benchmarks on AMD and NVIDIA GPUs.",
+    "stars": 1,
+    "url": "https://lhemerly.github.io/anySim/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "TeodorVecerdi/claude-clot-engine",
+    "about": "A pocket-sized 3D engine and scene editor written in Blood. 52 KB of WebAssembly, no GPU, zero imports.",
+    "stars": 1,
+    "url": "https://vecerdi.ai/claude-clot-engine/dist/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "ilyasakin/bloodywasm-optimizer",
+    "about": "Pure-Blood (caps: [], 0 unsafe, 0 Wasm host imports) WebAssembly binary optimizer — 30.8x faster and smaller than Binaryen wasm-opt -Oz",
+    "stars": 1,
+    "url": "https://ilyasakin.dev/bloodywasm-optimizer/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "hytfjwr/sururi",
+    "about": "変換エンジンを Blood で書いた Mac 専用のIME / A Japanese input method for macOS, with its engine written in Blood.",
+    "stars": 1,
+    "url": "https://hytfjwr.github.io/sururi/",
+    "kind": "play",
+    "category": "Dev tools",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "eladser/onegig",
+    "about": "Open a 1 GB JSON file in a browser tab: see what makes it big, browse it, search it. The reader is written in Blood and compiled to WebAssembly.",
+    "stars": 1,
+    "url": "https://onegig.eladser.dev",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-apogee",
+    "about": "3D mountain flight game for the browser, with autopilot, ghost races and a terminal version, written in Blood",
+    "stars": 1,
+    "url": "https://onenoted.github.io/blood-apogee/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-rivet",
+    "about": "Parametric CAD in a text file: gears, assemblies, clearance checks, STL, STEP and DXF export, written in Blood",
+    "stars": 1,
+    "url": "https://onenoted.github.io/blood-rivet/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "moneyacademyKE/bloodunison",
+    "about": "Content-addressed functional language runtime, trust/evidence kernel & MCP/LSP server in native Blood (684 KB arm64, zero deps, BloodHeroUI Wasm demo)",
+    "stars": 1,
+    "url": "https://moneyacademyke.github.io/bloodunison/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-galley",
+    "about": "Typeset plain text as a PDF with footnotes, tables, an index, forms and booklet printing, written in Blood",
+    "stars": 1,
+    "url": "https://onenoted.github.io/blood-galley/",
+    "kind": "play",
+    "category": "Documents",
+    "created": "2026-12-21",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-soundloom",
+    "about": "Write sheet music as plain text and hear it: synthesizer, score checker, MIDI, MusicXML, step sequencer, in Blood",
+    "stars": 1,
+    "url": "https://onenoted.github.io/blood-soundloom/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-21",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-cartograph",
+    "about": "Turn-based sailing and trading game for the browser and terminal, with pixel-art islands, tides and wind, in Blood",
+    "stars": 1,
+    "url": "https://onenoted.github.io/blood-cartograph/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-21",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-spruce",
+    "about": "Scripting language with a time travel debugger, profiler and editor servers, with a playground, written in Blood",
+    "stars": 1,
+    "url": "https://onenoted.github.io/blood-spruce/",
+    "kind": "play",
+    "category": "Dev tools",
+    "created": "2026-12-21",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-hearth",
+    "about": "WebAssembly debugger, profiler and disassembler: step through a .wasm file in your browser, written in Blood",
+    "stars": 1,
+    "url": "https://onenoted.github.io/blood-hearth/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "DavidSnoble/death-notes",
+    "about": "Open-source Jupyter-style interactive notebooks for the Blood programming language (blood-lang.org)",
+    "stars": 1,
+    "url": "https://deathnotes.dsnoble.com",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "z-korp/mini-empire",
+    "about": "A tiny real-time strategy game written in Blood, compiled to WebAssembly",
+    "stars": 1,
+    "url": "https://mini-empire.pages.dev",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "jakedowns/blood-tests",
+    "about": "Small Blood language demos: bad-apple-liquid WebAssembly fluid demo",
+    "stars": 1,
+    "url": "https://jakedowns.github.io/blood-tests/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "abogartz/ktx2-bloodstream",
+    "about": "Fast runtime compositing of dozens of KTX2 textures with Blood and WebAssembly",
+    "stars": 1,
+    "url": "https://abogartz.github.io/ktx2-bloodstream/bench/three_viewer.html",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "jherr/blood-sequencer",
+    "about": "A 16-step stereo sequencer/synthesizer whose DSP core is written in Blood and compiled to WebAssembly",
+    "stars": 1,
+    "url": "https://jherr.github.io/blood-sequencer/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "ryoppippi/bloodos",
+    "about": "An ARM64 operating system in Blood. The same kernel boots on QEMU and a custom WebAssembly CPU in an offline browser.",
+    "stars": 1,
+    "url": "https://bloodos.ryoppippi.com",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "codingstark-dev/fever-dream",
+    "about": "A playable game with no game code: a 55 KB neural net in Blood dreams every frame",
+    "stars": 1,
+    "url": "https://fever.oss.codes",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "jaksa-v/nova-pinball",
+    "about": "A pinball game for the Mac: table rendered in Blender, played live in Blood",
+    "stars": 1,
+    "url": "https://jaksav.com/pinball/play",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "bbarker/playlet",
+    "about": "A small game engine for the Blood language, for browsers, Linux and Windows",
+    "stars": 1,
+    "url": "https://playlet.bloodpkgs.org/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "emnetu/vitriol",
+    "about": "A 10-minute survival game written in Blood, running natively in your browser with WebAssembly and WebGPU.",
+    "stars": 1,
+    "url": "https://emnetu.github.io/vitriol/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "nearbycoder/wickreef",
+    "about": "An original tidal strategy game for the browser. Simulation in Blood, compiled to WebAssembly; hand-written WebGL2 renderer.",
+    "stars": 1,
+    "url": "https://nearbycoder.github.io/wickreef/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "kevmok/myaku",
+    "about": "Open-source 2D & 3D native game engine written 100% in Blood on SDL3 GPU, built for coding agents over 3-tool Code Mode MCP.",
+    "stars": 1,
+    "url": "https://myaku.kevinmok.com",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "TheAakashSingh/blood-seekho",
+    "about": "Learn the Blood programming language in Hindi",
+    "stars": 0,
+    "url": "https://blood-seekho.vercel.app",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "jacksonjp0311-gif/circrx",
+    "about": "CircRX: The Blood Rite 4-axis graded, sheaf-cohomological, and premonoidal compiler for Blood (v0.0.28)",
+    "stars": 0,
+    "url": "https://jacksonjp0311-gif.github.io/circrx/",
+    "kind": "play",
+    "category": "Dev tools",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "alexandr-belogubov/paid-once",
+    "about": "Replay 720 webhook delivery orders in Blood and WebAssembly. Explore duplicate affiliate commissions and early refunds.",
+    "stars": 0,
+    "url": "https://alexandr-belogubov.github.io/paid-once/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "xberenguer/blood-lightning",
+    "about": "Animated ASCII thunderstorm wallpaper for Wayland with synchronized keyboard backlighting. Written in Blood and tested on Hyprland with ARM64 Linux. Includes…",
+    "stars": 0,
+    "url": "https://xberenguer.github.io/blood-lightning/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "drunk-kraken/ghosthold",
+    "about": "Ghosthold: a first-person 3D game written in Blood. Every pixel of the view in a 75 KB WebAssembly module with zero imports. By The Drunk Kraken.",
+    "stars": 0,
+    "url": "https://drunk-kraken.github.io/ghosthold/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-transfusions-boogaloo",
+    "about": "Games, editors, simulators and tools that run in the browser as WebAssembly: example programs written in Blood",
+    "stars": 0,
+    "url": "https://onenoted.github.io/blood-transfusions-boogaloo/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-21",
+    "shot": true
+  },
+  {
+    "repo": "KartikBazzad/bloodyduck",
+    "about": "An analytical SQL database written in Blood",
+    "stars": 0,
+    "url": "https://kartikbazzad.github.io/bloodyduck/",
+    "kind": "play",
+    "category": "Dev tools",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "cB-Sigma/blood-in-blood-out",
+    "about": "Blood in, blood out, in Blood. A fast browser arcade game where you're always bleeding out and every kill puts blood back in. Game logic written in Blood, co…",
+    "stars": 0,
+    "url": "https://cb-sigma.github.io/blood-in-blood-out/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "WynterJones/bleeds",
+    "about": "5.6 MB pure-Blood local SQLite task graph for AI coding agents — zero-daemon drop-in replacement for Beads (bd)",
+    "stars": 0,
+    "url": "https://bleeds.wynter.ai",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-daybook",
+    "about": "Meeting planner across time zones: reads .ics calendars, ranks times that work for all, in browser or CLI, in Blood",
+    "stars": 0,
+    "url": "https://onenoted.github.io/blood-daybook/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-kestrel",
+    "about": "RISC-V assembler, linker, simulator and debugger for 32-bit firmware, in the browser or terminal, written in Blood",
+    "stars": 0,
+    "url": "https://onenoted.github.io/blood-kestrel/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "ilja/blood-run",
+    "about": "A vertical shooter with art, music and sound generated in code. Built with Blood.",
+    "stars": 0,
+    "url": "https://ilja.github.io/blood-run/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-shuttle",
+    "about": "Parser generator with live parse trees, conflict explanations and error repair (LALR, LR(1)), written in Blood",
+    "stars": 0,
+    "url": "https://onenoted.github.io/blood-shuttle/",
+    "kind": "play",
+    "category": "Dev tools",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-firefly",
+    "about": "16-bit computer simulator with an assembler, a small language, an operating system and a pen plotter, written in Blood",
+    "stars": 0,
+    "url": "https://onenoted.github.io/blood-firefly/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-21",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-atoll",
+    "about": "FAT disk image viewer and editor: open, change and repair floppy, SD card and USB images in the browser, in Blood",
+    "stars": 0,
+    "url": "https://onenoted.github.io/blood-atoll/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-farad",
+    "about": "Analog circuit simulator for browser and terminal: transient, AC, DC, noise and tolerances from a netlist, in Blood",
+    "stars": 0,
+    "url": "https://onenoted.github.io/blood-farad/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "OneNoted/blood-nightjar",
+    "about": "GTFS trip planner for the browser and command line, with delays, closures and missed connections, written in Blood",
+    "stars": 0,
+    "url": "https://onenoted.github.io/blood-nightjar/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-21",
+    "shot": true
+  },
+  {
+    "repo": "moneyacademyKE/bloodbankai",
+    "about": "Single-file BloodDB Format-2 task-memory mesh for AI agents in native Blood — 15.2x Apple Accelerate AMX search, Formulas/Molecules, human CLI & BloodHeroU…",
+    "stars": 0,
+    "url": "https://moneyacademyke.github.io/bloodbankai/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "im4aLL/blood-handbook",
+    "about": "Blood Programming Language Handbook",
+    "stars": 0,
+    "url": "https://blood-handbook.habibhadi.com/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "bbarker/concur-blood",
+    "about": "Concur for the Blood programming language",
+    "stars": 0,
+    "url": "https://bbarker.github.io/concur-blood/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "gotwarlost/groovebox",
+    "about": "experiments with the blood programming language, WASM, and audio",
+    "stars": 0,
+    "url": "https://gotwarlost.github.io/groovebox/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "Reisenkodie/blood-lab",
+    "about": "Experimental projects and benchmarks in the Blood programming language",
+    "stars": 0,
+    "url": "https://reisenkodie.github.io/blood-lab/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "jsjgdh/blood-book",
+    "about": "The Blood Book — interactive guide to the Blood programming language",
+    "stars": 0,
+    "url": "https://blood-book.vercel.app",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "areai51/built-with-blood",
+    "about": "Directory listing of all the sites and alternative apps built with the blood programming language",
+    "stars": 0,
+    "url": "https://areai51.github.io/built-with-blood/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "unvibe-coding/blood-runner",
+    "about": "A small jumping game written in the Blood programming language: web (WebAssembly) and native Mac",
+    "stars": 0,
+    "url": "https://play.brixus365.com/blood-runner",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "GabrielAvenging/blood-body-run",
+    "about": "A Temple Run-style endless runner through the human body, written in the Blood programming language (WebAssembly).",
+    "stars": 0,
+    "url": "https://gabrielavenging.github.io/blood-body-run/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "samheutmaker/blood-vst",
+    "about": "Steinberg VST3 & macOS AUv2 audio plugin SDK for the Blood programming language, with LittleBloodBoy vocal pitch/formant/drive example plugin",
+    "stars": 0,
+    "url": "https://samheutmaker.github.io/blood-vst/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "DarkShadow1107/marrow",
+    "about": "Marrow — open-source toolkit for games, GUI & Windows 11 desktop apps in the Blood programming language (bindgen, OpenGL, Vulkan, C++ & TS porting)",
+    "stars": 0,
+    "url": "https://darkshadow1107.github.io/marrow/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "port1991/serpentrail",
+    "about": "Serpentrail is an independent project by zatoshi.dev, built with the Blood programming language. It is not affiliated with or endorsed by the Blood project.",
+    "stars": 0,
+    "url": "https://port1991.github.io/serpentrail/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "hackpatato/Blood-Learn",
+    "about": "BloodLearn is an unofficial English and Turkish learning resource for the Blood programming language. It brings together language guides, compiler notes, and…",
+    "stars": 0,
+    "url": "https://hackpatato.github.io/Blood-Learn/en",
+    "kind": "play",
+    "category": "Dev tools",
+    "created": "2026-12-25",
+    "shot": true
+  },
+  {
+    "repo": "wmfeht/blood-squared",
+    "about": "A port of Blood (1997), written in Blood (anomalyco/blood), derived from NBlood — freestanding WebAssembly + WebGL2.",
+    "stars": 0,
+    "url": "https://wmfeht.github.io/blood-squared/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "VictorZhayon/rowsift",
+    "about": "Local-first CSV, TSV, and NDJSON inspector & cleaner powered by Blood compiled to freestanding WebAssembly",
+    "stars": 0,
+    "url": "https://rowsift.vercel.app",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "VictorZhayon/sand-wasm",
+    "about": "Interactive falling-sand physics simulator in Blood compiled to freestanding WebAssembly (wasm32-unknown-unknown)",
+    "stars": 0,
+    "url": "https://sand-wasm.vercel.app",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "andynu/blood-brick",
+    "about": "blood language play - brick game",
+    "stars": 0,
+    "url": "https://andynu.com/bloodbrick/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "derbaderbin/destroy-your-company-speedrun-simulator",
+    "about": "Destroy your company Speedrun Simulator, a parody browser game written in Blood",
+    "stars": 0,
+    "url": "https://derbaderbin.github.io/destroy-your-company-speedrun-simulator/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "yosoykyle/blood-2048",
+    "about": "Tactile 2048 powered by a 28 KB zero-import Blood WebAssembly engine, 0.22 ms AI hint solver, Material 3 Expressive spring physics, Global/Country leaderboar…",
+    "stars": 0,
+    "url": "https://blood-2048.cloud.run",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "pablomg-dev/blood-wasm-rhythm",
+    "about": "Tap Tempo, metronome, and rhythm counter written in Blood 0.0.26 and compiled to standalone WebAssembly (18.8 KB, 0 imports).",
+    "stars": 0,
+    "url": "https://pablomg-dev.github.io/blood-wasm-rhythm/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "RickUsingGitHub/BloodTower",
+    "about": "PRISM BASTION — From-scratch zero-unsafe Blood Lang WASM tower defense (zero libs/assets)",
+    "stars": 0,
+    "url": "https://rickusinggithub.github.io/BloodTower/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "grigio/blooddrops",
+    "about": "Crimson Rain: 3D blood drop bench with WebGL2 + Blood/WASM physics",
+    "stars": 0,
+    "url": "https://grigio.github.io/blooddrops/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-28",
+    "shot": false
+  },
+  {
+    "repo": "Alyx-ML/Sultan-Chronicles",
+    "about": "A multiplayer RTS written in Blood+WASM",
+    "stars": 0,
+    "url": "https://alyx-ml.github.io/Sultan-Chronicles/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-29",
+    "shot": false
+  },
+  {
+    "repo": "RickUsingGitHub/BloodGIG",
+    "about": "SOLARIS RIFT - from-scratch 3D SDF raymarched canyon flight-shooter in Blood Lang v0.0.25 (zero unsafe) -> WASM",
+    "stars": 0,
+    "url": "https://rickusinggithub.github.io/BloodGIG/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "RickUsingGitHub/BloodGTAD",
+    "about": "GTAD: VICE BASTION - from-scratch 3D GTA6 x Tower Defense city game in Blood Lang v0.0.25 (zero unsafe) -> WASM",
+    "stars": 0,
+    "url": "https://rickusinggithub.github.io/BloodGTAD/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "ohiabir-cell/blood-bike-rider",
+    "about": "Ridgeline Rider - 2D browser motorbike game with a Blood/WASM physics core",
+    "stars": 0,
+    "url": "https://ohiabir-cell.github.io/blood-bike-rider/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "jan-bures/chimebound-blood",
+    "about": "Playable offline browser port of Chimebound — pure Blood WASM core + zero-dependency browser shell",
+    "stars": 0,
+    "url": "https://janbures.dev/chimebound",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "h4-labs/bloodray",
+    "about": "Zero-authority offline RE workbench & structured decompiler in pure Blood (ELF PLT/GOT, PE IAT/forwarders, Mach-O, WASM, x86-64/AArch64/RV64, sandboxed emula…",
+    "stars": 0,
+    "url": "https://h4-labs.github.io/bloodray/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "h4-labs/blood-hunt",
+    "about": "Zero-authority cross-domain DFIR and AppSec correlator unifying SARIF 2.1.0, blood-sbom, blood-evtx, blood-pcap, and blood-yara reports in pure Blood",
+    "stars": 0,
+    "url": "https://h4-labs.github.io/blood-hunt/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "TON14/blood-gltf-viewer",
+    "about": "Pure-Blood CPU PBR glTF 2.0 / GLB viewer and zero-import WASM web app (caps: [], zero FFI)",
+    "stars": 0,
+    "url": "https://ton14.github.io/blood-gltf-viewer/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "nozamdavid/blood-arm64",
+    "about": "AArch64 interpreter in Blood. Boot ARM64 Linux with a framebuffer desktop, VirtIO, SMP, snapshots and an optional Wasm JIT.",
+    "stars": 0,
+    "url": "https://nozamdavid.github.io/blood-arm64/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "x0rium/bad-apple-blood",
+    "about": "BAD APPLE!! reconstructed live by parallel 1D Complex Fourier Series + 2D Discrete Sine Transform in 7 KB Blood WASM + WebGL2",
+    "stars": 0,
+    "url": "https://x0rium.github.io/bad-apple-blood/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "h4-labs/blood-evtx",
+    "about": "Zero-authority Windows EVTX parser, slack carver, anti-forensic tamper detector, and Sigma v2 engine in pure Blood (CLI + MCP + 0-import WASM)",
+    "stars": 0,
+    "url": "https://h4-labs.github.io/blood-evtx/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "driftwright/cedar-blood",
+    "about": "Pure-Blood Cedar policy engine, evaluator, schema validator & formal verifier (caps: [])",
+    "stars": 0,
+    "url": "https://driftwright.github.io/cedar-blood/",
+    "kind": "play",
+    "category": "Dev tools",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "MikeCase/voidlance",
+    "about": "Early alpha — 2D twin-stick survivor roguelite in Blood (wasm) + static canvas",
+    "stars": 0,
+    "url": "https://mikecase.github.io/voidlance/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "Tourettes99/acrylic-waterfall-blood",
+    "about": "Interactive full-screen acrylic paint waterfall simulation with a pure-Blood WASM fluid engine and compressed H.264 CAVLC MP4 screen recorder",
+    "stars": 0,
+    "url": "https://tourettes99.github.io/acrylic-waterfall-blood/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "wink-/blood-forge",
+    "about": "Lightweight Blood WASM + WebGPU physical-world CAD & 3D FEA builder for AI agents (codemode-first ports of Earcut, Manifold CrossSection/Halfedge, and Pynite…",
+    "stars": 0,
+    "url": "https://wink-.github.io/blood-forge/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "ALWAQAD-afk/blood-visual-lab",
+    "about": "مختبر بصري تفاعلي بثلاثة أوضاع (زخارف هندسية، جسيمات عربية، راسم بكسلات ثلاثي الأبعاد…",
+    "stars": 0,
+    "url": "https://alwaqad-afk.github.io/blood-visual-lab/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "h4-labs/blood-sbom",
+    "about": "Supply-chain SBOM (CycloneDX 1.6 / SPDX 3.0.1), OpenVEX, transitive capability/FFI lineage, unaudited crypto/TLS detector, and ELF/Mach-O/PE/WASM inspector w…",
+    "stars": 0,
+    "url": "https://h4-labs.github.io/blood-sbom/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "Ponraaj/bonnx",
+    "about": "Pure-Blood ONNX runtime, protobuf codec, tokenizer suite, CLI, and TypeScript/Wasm/Python SDKs",
+    "stars": 0,
+    "url": "https://bonnx.ponraaj.com",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "savasturkoglu1/flow-lab",
+    "about": "Akış Laboratuvarı — Blood Wasm SIMD + WebGL2 parçacık akış alanı, JS tabanı ve canlı benchmark",
+    "stars": 0,
+    "url": "https://savasturkoglu1.github.io/flow-lab/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "h4-labs/blood-yara",
+    "about": "Zero-authority YARA-subset scanner, bounded hex/Thompson-NFA engine, entropy triage, MITRE ATT&CK tags, MCP server, and offline zero-import WASM32 workbench…",
+    "stars": 0,
+    "url": "https://h4-labs.github.io/blood-yara/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "h4-labs/blood-pcap",
+    "about": "Zero-authority PCAP/PCAPNG parser, DNS tunneling & loop guard, TLS JA4 fingerprinter, credential-redacting HTTP inspector, and MCP server in pure Blood",
+    "stars": 0,
+    "url": "https://h4-labs.github.io/blood-pcap/",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "ahmedexmor/blood-physarum",
+    "about": "Zero-import WebAssembly Physarum slime-mold sandbox & 5-level puzzle game written in Blood (~14.5 KB gzipped)",
+    "stars": 0,
+    "url": "https://ahmedexmor.github.io/blood-physarum/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "Gohans1/elemental-sandbox-3d",
+    "about": "Elemental Sandbox 3D - a WebGPU falling-sand chemistry sandbox with a Blood/WASM simulation core",
+    "stars": 0,
+    "url": "https://gohans1.github.io/elemental-sandbox-3d/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "Railander/Solomancer",
+    "about": "Solomancer — Dark-fantasy browser idle RPG prototype built in pure Blood (WASM) + WebGPU/WebGL2 HDR",
+    "stars": 0,
+    "url": "https://railander.github.io/Solomancer/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "monikalnbo/blackout-archive",
+    "about": "停电档案馆 Blackout Archive — first-person 3D horror game written in Blood, drawn with WebGPU. Recover five files from the dark stacks; something walk…",
+    "stars": 0,
+    "url": "https://monikalnbo.github.io/blackout-archive/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "garyburton/zen",
+    "about": "Zen — calm ball pit and sand garden modes, written in Blood (wasm) with a WebGL2 renderer",
+    "stars": 0,
+    "url": "https://zen-jade-phi.vercel.app",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "aadct/qr2953",
+    "about": "WebAssembly size & speed benchmark targeting the 2,953-byte QR v40-L limit: Blood 0.0.25 vs Rust 1.101.0 vs Zig 0.17.1",
+    "stars": 0,
+    "url": "https://aadct.github.io/qr2953/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-27",
+    "shot": true
+  },
+  {
+    "repo": "atulpatildbz/rail-rush",
+    "about": "Clean-room 3-lane endless runner written in Blood lang (macOS Metal, Browser WebGL2/WASM, Android ARM64)",
+    "stars": 0,
+    "url": "https://atulpatildbz.github.io/rail-rush/",
+    "kind": "play",
+    "category": "Graphics",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "Kedhareswer/blood-brain",
+    "about": "I rewrote my second brain (a knowledge graph) in Blood. Ask it something and watch the blood reach the answer. WebAssembly, no server, no LLM.",
+    "stars": 0,
+    "url": "https://kedhar-brain.pages.dev",
+    "kind": "play",
+    "category": "AI",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "kishorek/hemoglyph",
+    "about": "Blood OCR library and CLI for English and Tamil: PP-OCRv5 on a pure-Blood ONNX runtime, with a WebAssembly build.",
+    "stars": 0,
+    "url": "https://kishorek.github.io/hemoglyph/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "sternelee/webxtract-blood",
+    "about": "Fast, zero-dependency HTML article extractor written in pure Blood: metadata, clean text, Markdown, sanitized HTML, Node/browser WebAssembly, and a webxtract…",
+    "stars": 0,
+    "url": "https://sterne.cn/webxtract-blood/",
+    "kind": "play",
+    "category": "Documents",
+    "created": "2026-12-29",
+    "shot": true
+  },
+  {
+    "repo": "NandkishorJadoun/bgifsicle",
+    "about": "A from-scratch gifsicle rewrite in Blood — native CLI & standalone zero-import WebAssembly npm package",
+    "stars": 0,
+    "url": "https://nandkishorjadoun.github.io/bgifsicle/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "rajkksns/ferroheme",
+    "about": "Iron meets Ichor — Blood-lang x Rust polyglot simulation, C-ABI FFI & WebAssembly hot-reload arena",
+    "stars": 0,
+    "url": "https://rajkksns.github.io/ferroheme/",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "nearbycoder/every-color-overboard",
+    "about": "Paint the water. Dress the city. A marbling incremental game, made with Blood and WebAssembly.",
+    "stars": 0,
+    "url": "https://nearbycoder.github.io/every-color-overboard/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "arturo-source/echo-game",
+    "about": "Game idea to try Blood lang",
+    "stars": 0,
+    "url": "https://arturo-source.github.io/echo-game/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "mrodhansen/blood-beat",
+    "about": "3D tactical rhythm arena game written in Blood (WebAssembly + Blood 3D engine + Blood WebSocket server)",
+    "stars": 0,
+    "url": "https://mrodhansen.github.io/blood-beat/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "andynu/blood-terramaze",
+    "about": "blood language play - an astronaut digs through a maze",
+    "stars": 0,
+    "url": "https://andynu.com/bloodterramaze/",
+    "kind": "play",
+    "category": "Apps",
+    "created": "2026-12-28",
+    "shot": true
+  },
+  {
+    "repo": "SuarezPM/bloodopolis",
+    "about": "1,000 living cities in one browser tab, with mayors written by AIs. The city simulation of 1989, written anew in Blood.",
+    "stars": 0,
+    "url": "https://bloodopolis.vercel.app",
+    "kind": "play",
+    "category": "Web",
+    "created": "2026-12-26",
+    "shot": true
+  },
+  {
+    "repo": "nullinstinct/ring-blood",
+    "about": "WIP phone rhythm game rewritten in Blood (v0.0.19 -> wasm32)",
+    "stars": 0,
+    "url": "https://nullinstinct.github.io/ring-blood/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": true
+  },
+  {
+    "repo": "arjunkshah12345-hash/bloodworks",
+    "about": "Four browser demos written in Blood: a million droplets, a survivors game, falling sand and a chess engine",
+    "stars": 0,
+    "url": "https://arjunkshah12345-hash.github.io/bloodworks/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "sathishyogesh20-del/Cosmic-Power-Dash",
+    "about": "Browser Based game written in blood and assembly",
+    "stars": 0,
+    "url": "https://cosmic-power-dash-web.vercel.app",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-30",
+    "shot": true
+  },
+  {
+    "repo": "hemoglobine-engine/hemoglobine",
+    "about": "Hemoglobine: a game engine in the Blood language",
+    "stars": 0,
+    "url": "https://hemoglobine.dev/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "mustafa-hanif/blood-space-rts",
+    "about": "Mars Space RTS: a browser strategy game, simulated in Blood and WebAssembly",
+    "stars": 0,
+    "url": "https://mustafa-hanif.github.io/blood-space-rts/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-24",
+    "shot": true
+  },
+  {
+    "repo": "nearbycoder/blood-sport",
+    "about": "A boxing match fought with liquid. Fluid simulation game in Blood, WebAssembly and WebGL 2.",
+    "stars": 0,
+    "url": "https://nearbycoder.github.io/blood-sport/",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-22",
+    "shot": true
+  },
+  {
+    "repo": "nathanqueme/bloody-santa",
+    "about": "Santa, a sled, and reindeer that have had enough. A 3D game written in Blood.",
+    "stars": 0,
+    "url": "https://bloody-santa.vercel.app",
+    "kind": "play",
+    "category": "Games",
+    "created": "2026-12-23",
+    "shot": false
+  }
+]
