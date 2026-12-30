@@ -1,0 +1,46 @@
+namespace arcade
+
+priv fn sample(repo: str, kind: core.Kind, category: str) -> core.Project {
+    core.Project { repo: repo.clone(), about: "A thing in Blood", stars: 5, url: "https://a.dev/", kind, category: category.clone(), created: "2026-12-20", shot: false }
+}
+
+priv fn state() -> State {
+    init(Props {
+        base: "/play-blood",
+        projects: [sample("a/doom", .Play, "Games"), sample("b/pdf", .Site, "Documents"), sample("anomalyco/x", .Native, "Apps"), sample("c/life", .Play, "Games")],
+    })
+}
+
+test "a shelf shows its own projects and a search shows all" {
+    let s = state()
+    let cmds = web.Cmds.new<Msg>()
+    assert is_shown(s, s.projects[0]) && !is_shown(s, s.projects[1])
+    on(mut s, .Search("PDF blood"), mut cmds)
+    assert !is_shown(s, s.projects[0]) && is_shown(s, s.projects[1])
+}
+
+test "choosing a category twice clears it" {
+    let s = state()
+    let cmds = web.Cmds.new<Msg>()
+    on(mut s, .Pick("AI"), mut cmds)
+    assert !is_shown(s, s.projects[0])
+    on(mut s, .Pick("AI"), mut cmds)
+    assert is_shown(s, s.projects[0])
+}
+
+test "official projects can be hidden" {
+    let s = state()
+    let cmds = web.Cmds.new<Msg>()
+    on(mut s, .Open(.Native), mut cmds)
+    assert is_shown(s, s.projects[2])
+    on(mut s, .Community, mut cmds)
+    assert !is_shown(s, s.projects[2])
+}
+
+test "the random button always opens a playable project" {
+    let s = state()
+    let cmds = web.Cmds.new<Msg>()
+    on_mount(mut s, web.Env { seed: (7, 0) }, mut cmds)
+    on(mut s, .Shuffle, mut cmds)
+    assert pick_url(s) == "/play-blood/play/c--life/"
+}

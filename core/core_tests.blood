@@ -1,0 +1,53 @@
+namespace core
+
+test "slugs are path safe" {
+    assert slug("Heman10x-NGU/llama.blood") == "heman10x-ngu--llama-blood"
+}
+
+test "star counts are short" {
+    assert short_count(744) == "744"
+    assert short_count(1000) == "1k"
+    assert short_count(26422) == "26.4k"
+    assert short_count(126422) == "126k"
+}
+
+test "broad searches keep only Blood projects" {
+    assert is_blood_project("a/doom", "DOOM engine in pure Blood", "", "2026-12-28T00:00:00Z")
+    assert is_blood_project("a/gambit", "A coding agent, written in Blood.", "", "2025-10-05T00:00:00Z")
+    assert is_blood_project("a/tool", "", "cli,blood-lang", "2026-12-28T00:00:00Z")
+    assert !is_blood_project("a/lab", "Counts cells in blood samples", "", "2024-01-01T00:00:00Z")
+    assert !is_blood_project("a/awesome-blood", "Projects written in Blood", "blood-lang", "2026-12-28T00:00:00Z")
+}
+
+test "live pages come from the homepage, then GitHub Pages" {
+    assert live_url("A/b", "http://demo.dev/x", false) == "https://demo.dev/x"
+    assert live_url("A/b", "https://github.com/A/b/releases", true) == "https://a.github.io/b/"
+    assert live_url("A/a.github.io", "", true) == "https://a.github.io/"
+    assert live_url("A/b", "", false) == ""
+}
+
+test "probes read framing headers" {
+    assert read_probe("HTTP/2 200\r\nserver: x\r\n\r\n<html><canvas></canvas>\n@@200") == .Frame { wasm: false }
+    assert read_probe("HTTP/2 200\r\n\r\n<script>load('a.wasm')</script>\n@@200") == .Frame { wasm: true }
+    assert read_probe("HTTP/2 200\r\nX-Frame-Options: DENY\r\n\r\n<html>\n@@200") == .Refused
+    assert read_probe("HTTP/2 200\r\ncontent-security-policy: frame-ancestors 'self'\r\n\r\n<html>\n@@200") == .Refused
+    assert read_probe("HTTP/2 404\r\n\r\n<html>\n@@404") == .Gone
+    assert read_probe("\n@@000") == .Unknown
+    // A page that only talks about the header is fine.
+    assert read_probe("HTTP/2 200\r\n\r\n<p>\nx-frame-options: deny</p>\n@@200") == .Frame { wasm: false }
+}
+
+test "scripts resolve against the page" {
+    let html = "<script type=\"module\" src=\"./main.js\"></script><script src='/a/b.js'></script><script src=\"https://cdn.x/y.js\"></script>"
+    let urls = script_urls("https://a.github.io/demo/", html)
+    assert urls.len() == 2
+    assert urls[0] == "https://a.github.io/demo/main.js"
+    assert urls[1] == "https://a.github.io/a/b.js"
+    assert resolve("https://a.dev", "m.js") == "https://a.dev/m.js"
+}
+
+test "categories match whole words" {
+    assert categorize("DOOM .wad engine in pure Blood") == "Games"
+    assert categorize("Fast HTML-to-PDF engine") == "Documents"
+    assert categorize("Sends mail") == "Apps"
+}

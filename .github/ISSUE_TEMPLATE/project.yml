@@ -1,0 +1,23 @@
+name: Add a project
+description: Tell us about a Blood project that is missing or listed wrongly.
+title: "Project: "
+labels: [project]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub repository
+      placeholder: owner/name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Live page
+      description: The page that should open in the player. Leave it empty if there is none.
+      placeholder: https://owner.github.io/name/
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: For example a wrong category, or a page that does not work in the player.

@@ -1,0 +1,23 @@
+name: Install Blood
+description: Installs the pinned Blood toolchain, Clang and wasm-ld.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        VERSION: "0.0.26"
+        SHA256: "48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6"
+      run: |
+        set -euo pipefail
+        grep -q "toolchain: \"$VERSION\"" workspace.blood
+        if ! command -v clang >/dev/null || ! command -v wasm-ld >/dev/null; then
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends clang lld
+        fi
+        archive="blood-$VERSION-linux-x86_64.tar.gz"
+        curl -fsSL --retry 3 -o "$RUNNER_TEMP/$archive" "https://github.com/anomalyco/blood/releases/download/v$VERSION/$archive"
+        echo "$SHA256  $RUNNER_TEMP/$archive" | sha256sum -c -
+        mkdir -p "$RUNNER_TEMP/blood"
+        tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/blood"
+        echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
+        "$RUNNER_TEMP/blood/blood" --version

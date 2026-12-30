@@ -1,0 +1,5 @@
+// Play Blood: every Blood project you can run in a browser tab.
+Workspace {
+    toolchain: "0.0.26"
+    members: ["core", "arcade", "sync", "site"]
+}

@@ -1,0 +1,14 @@
+{
+  "include": [
+    "anomalyco/bloodshot", "context-dot-dev/blood-browser", "anomalyco/switchblade", "erkamyaman/blood-native",
+    "cyriltovena/leech", "anomalyco/crypt", "rassul-red/napkin-canvas", "UrosNikolic/BloodQL", "anomalyco/blood-web",
+    "acifani/vita", "ilyasakin/blooddoom", "ilyasakin/bloodquake", "ananjaemin/bloodless-shave"
+  ],
+  "exclude": ["anomalyco/blood", "lusor-ai/lusor"],
+  "fixes": [
+    {"repo": "ilyasakin/blooddoom", "kind": "play", "category": "Games"},
+    {"repo": "ilyasakin/bloodquake", "kind": "play", "category": "Games"},
+    {"repo": "ananjaemin/bloodless-shave", "kind": "play", "category": "Games"},
+    {"repo": "acifani/vita", "kind": "play", "category": "Games"}
+  ]
+}

@@ -1,0 +1,295 @@
+/// Rebuilds data/projects.json from GitHub. Uses the `gh`, `curl` and `google-chrome` programs.
+///
+/// Usage: sync [--shots]
+namespace sync
+
+priv const DATA: str = "data/projects.json"
+priv const CURATED: str = "data/curated.json"
+priv const SHOTS: str = "shots"
+/// How many projects without a live page to list.
+priv const MAX_NATIVE: u64 = 150
+/// How many live websites to list. Playable projects have no limit.
+priv const MAX_SITE: u64 = 200
+/// How many live pages to check, which bounds the length of a run.
+priv const MAX_PROBES: u64 = 1200
+/// How many screenshots one run takes. The next run takes the rest.
+priv const MAX_NEW_SHOTS: u64 = 240
+priv const AGENT: str = "Mozilla/5.0 (compatible; play-blood)"
+
+/// One search result, shaped by `REPO_JQ`.
+@derive(Eq, std.Json)
+struct Found {
+    pub repo: str
+    pub about: str
+    pub stars: u64
+    pub homepage: str
+    pub pages: bool
+    pub topics: str
+    pub created: str
+}
+
+priv const REPO_JQ: str = "{repo:.full_name, about:(.description // \"\"), stars:.stargazers_count, homepage:(.homepage // \"\"), pages:.has_pages, topics:((.topics // [])|join(\",\")), created:.created_at}"
+
+/// Hand-written corrections in data/curated.json.
+@derive(Eq, std.Json)
+struct Curated {
+    /// Projects to list even when no search finds them.
+    pub include: Vec<str>
+    /// Projects never to list.
+    pub exclude: Vec<str>
+    /// Fixes for one project each.
+    pub fixes: Vec<Fix>
+}
+
+@derive(Eq, std.Json)
+struct Fix {
+    pub repo: str
+    /// Page to open instead of the homepage.
+    pub url: Option<str> = .None
+    pub kind: Option<core.Kind> = .None
+    pub category: Option<str> = .None
+}
+
+/// Searches, each with the number of 100-result pages to read.
+priv const SEARCHES: [(str, u64); 9] = [
+    ("topic:blood-lang", 8),
+    ("topic:bloodlang", 1),
+    ("\"in blood\" in:description created:>2026-12-11", 4),
+    ("\"written in blood\" in:description", 3),
+    ("\"blood programming language\" in:description", 3),
+    ("\"anomalyco/blood\" in:readme created:>2026-12-11", 4),
+    ("blood wasm created:>2026-12-11", 2),
+    ("blood webassembly created:>2026-12-11", 1),
+    ("blood game created:>2026-12-11", 2),
+]
+
+priv fn say(line: str) needs { std.sys.Stdio } { std.sys.Stdio.eprintln("[sync] ${line}") }
+
+priv fn run_all(argvs: Vec<Vec<str>>, width: u64) -> Vec<str> needs { std.sys.Process } fails { std.sys.IoError } {
+    let cmds: Vec<std.sys.Command> = []
+    for argv in argvs {
+        let cmd = std.sys.command(argv[0])
+        for i in 1..argv.len() { std.sys.arg(mut cmd, argv[i]) }
+        cmds.push(move cmd)
+    }
+    let out: Vec<str> = []
+    // Pages can hold any bytes, so read them as bytes.
+    for o in std.sys.run_capture_batch(cmds, width)? { out.push(std.text.from_utf8_lossy(o.stdout)) }
+    out
+}
+
+/// One `Found` per line; anything else, such as an API error, is skipped.
+priv fn read_found(text: str) -> Vec<Found> {
+    let out: Vec<Found> = []
+    for line in text.lines() {
+        if (try std.json.decode<Found>(line)) is .Ok(f) { out.push(f) }
+    }
+    out
+}
+
+priv fn search_github() -> Vec<Found> needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let argvs: Vec<Vec<str>> = []
+    for (query, pages) in SEARCHES {
+        for page in 1..=pages {
+            argvs.push([
+                "gh", "api", "-X", "GET", "search/repositories", "-f", "q=${query}", "-f", "sort=stars",
+                "-F", "per_page=100", "-F", "page=${page}", "--jq", ".items[]|${REPO_JQ}|tojson",
+            ])
+        }
+    }
+    let out: Vec<Found> = []
+    // GitHub allows 30 searches a minute, which is why `SEARCHES` adds up to fewer.
+    let answers = run_all(argvs, 2)?
+    let empty: u64 = 0
+    for a in answers {
+        let found = read_found(a)
+        if found.is_empty() { empty += 1 }
+        for f in found { out.push(f.clone()) }
+    }
+    say("${answers.len()} searches, ${empty} empty, ${out.len()} results")
+    out
+}
+
+priv fn probe_args(url: str) -> Vec<str> {
+    ["curl", "-sSLi", "--compressed", "-m", "20", "--max-filesize", "8000000", "-A", AGENT, "-w", "\n@@%{http_code}", "--proto", "=https", "--", url.clone()]
+}
+
+priv fn read_old() -> Vec<core.Project> needs { std.sys.Fs } {
+    let old: Option<Vec<core.Project>> = try { std.json.decode<Vec<core.Project>>(std.sys.Fs.read_text(DATA)?)? }
+    old ?? []
+}
+
+priv fn find_old(old: [core.Project], repo: str) -> Option<core.Project> {
+    for p in old {
+        if p.repo == repo { return .Some(p.clone()) }
+    }
+    .None
+}
+
+/// Cuts a description at a word, near 160 bytes.
+priv fn shorten(text: str) -> str {
+    let t = text.trim()
+    if t.len() <= 160 { return t }
+    let end = t.floor_char_boundary(157)
+    "${t[0..end].trim()}…"
+}
+
+priv fn take_shots(items: [core.Project], answered: Set<str>) needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Fs.make_dir_all(SHOTS)?
+    let argvs: Vec<Vec<str>> = []
+    // Playable projects come first when there are more than one run can take.
+    let queue: Vec<core.Project> = []
+    for p in items { if p.kind is .Play { queue.push(p.clone()) } }
+    for p in items { if p.kind is .Site { queue.push(p.clone()) } }
+    for p in queue {
+        let path = "${SHOTS}/${p.slug()}.webp"
+        if argvs.len() >= MAX_NEW_SHOTS { break }
+        // A page that did not answer the probe would only give a picture of an error.
+        if !answered.contains(p.repo) || std.sys.Fs.exists(path)? { continue }
+        argvs.push([
+            "timeout", "-k", "5", "45", "google-chrome", "--headless=new", "--hide-scrollbars", "--mute-audio", "--no-first-run",
+            "--enable-unsafe-swiftshader", "--window-size=1120,700", "--virtual-time-budget=9000",
+            "--user-data-dir=/tmp/play-blood-${p.slug()}", "--screenshot=${path}", p.url.clone(),
+        ])
+    }
+    say("taking ${argvs.len()} screenshots")
+    let _ = run_all(argvs, 4)?
+}
+
+priv fn run() needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Env } fails { std.sys.IoError, std.json.Bad, std.Malformed } {
+    let curated = std.json.decode<Curated>(std.sys.Fs.read_text(CURATED)?)?
+    let old = read_old()
+
+    // 1. Find repositories.
+    let found: Vec<Found> = []
+    let seen: Set<str> = Set.new()
+    for f in search_github()? {
+        if curated.exclude.contains(f.repo) || seen.contains(f.repo) { continue }
+        if curated.include.contains(f.repo) || core.is_blood_project(f.repo, f.about, f.topics, f.created) {
+            let _ = seen.insert(f.repo.clone())
+            found.push(f.clone())
+        }
+    }
+    let missing: Vec<Vec<str>> = []
+    for repo in curated.include {
+        if !seen.contains(repo) { missing.push(["gh", "api", "repos/${repo}", "--jq", "${REPO_JQ}|tojson"]) }
+    }
+    for a in run_all(missing, 4)? {
+        for f in read_found(a) {
+            if seen.insert(f.repo.clone()) { found.push(f.clone()) }
+        }
+    }
+    if found.len() < 20 {
+        say("GitHub returned only ${found.len()} projects; keeping the old list")
+        return
+    }
+    found.sort_by { a, b => b.stars.cmp(a.stars) }
+    say("${found.len()} Blood projects")
+
+    // 2. Ask every live page whether it can be framed.
+    let items: Vec<core.Project> = []
+    let probes: Vec<Vec<str>> = []
+    let probed: Vec<u64> = []
+    for f in found {
+        let url = core.live_url(f.repo, f.homepage, f.pages)
+        let category = core.categorize("${f.repo} ${f.about}")
+        for x in curated.fixes {
+            if x.repo == f.repo {
+                if x.url is .Some(u) { url = u.clone() }
+                if x.category is .Some(c) { category = c.clone() }
+            }
+        }
+        if !url.is_empty() && probes.len() < MAX_PROBES {
+            probed.push(items.len())
+            probes.push(probe_args(url))
+        }
+        items.push(core.Project {
+            repo: f.repo.clone(), about: shorten(f.about), stars: f.stars, url: move url, kind: .Native,
+            category: move category, created: f.created[0..std.num.min(f.created.len(), 10)].clone(), shot: false,
+        })
+    }
+    let answers = run_all(probes, 16)?
+    let answered: Set<str> = Set.new()
+    let script_of: Vec<u64> = []
+    let scripts: Vec<Vec<str>> = []
+    for k in 0..probed.len() {
+        let i = probed[k]
+        match core.read_probe(answers[k]) {
+            .Frame { wasm } => {
+                let _ = answered.insert(items[i].repo.clone())
+                items[i].kind = if wasm { .Play } else { .Site }
+                if !wasm {
+                    for src in core.script_urls(items[i].url, answers[k]) {
+                        script_of.push(i)
+                        scripts.push(probe_args(src))
+                    }
+                }
+            }
+            .Refused | .Gone => {}
+            .Unknown => {
+                // The page may be down for a minute, so trust the last answer.
+                if find_old(old, items[i].repo) is .Some(o) {
+                    if o.url == items[i].url { items[i].kind = o.kind }
+                }
+            }
+        }
+    }
+
+    // 3. A page is playable when it or its own scripts load WebAssembly.
+    let sources = run_all(scripts, 16)?
+    for k in 0..sources.len() {
+        if core.runs_wasm(sources[k]) && !answers_island(answers, probed, script_of[k]) { items[script_of[k]].kind = .Play }
+    }
+    for x in curated.fixes {
+        if x.kind is .Some(kind) {
+            for i in 0..items.len() {
+                if items[i].repo == x.repo && items[i].is_live() { items[i].kind = kind }
+            }
+        }
+    }
+
+    // 4. Keep every playable project and the most starred of the rest.
+    let kept: Vec<core.Project> = []
+    let play: u64 = 0
+    let site: u64 = 0
+    let native: u64 = 0
+    for p in items {
+        let keep = match p.kind {
+            .Play => { play += 1; true }
+            .Site => { site += 1; site <= MAX_SITE }
+            .Native => { native += 1; native <= MAX_NATIVE }
+        }
+        if keep { kept.push(p.clone()) }
+    }
+    let args = std.os.args()
+    if args.contains("--shots") { take_shots(kept, answered)? }
+    for i in 0..kept.len() {
+        kept[i].shot = kept[i].is_live() && std.sys.Fs.exists("${SHOTS}/${kept[i].slug()}.webp")?
+    }
+
+    std.sys.write_text(DATA, "${std.json.format_pretty(std.json.encode(kept))?}\n")?
+    say("found ${play} playable, ${site} live sites, ${native} others; listed ${kept.len()}")
+}
+
+/// Whether the page of project `i` is a `blood-web` page, whose own runtime mentions WebAssembly.
+priv fn answers_island(answers: [str], probed: [u64], i: u64) -> bool {
+    for k in 0..probed.len() {
+        if probed[k] == i { return answers[k].contains("data-bw-island") }
+    }
+    false
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let failure: Option<str> = try { run()?; .None } catch {
+            std.sys.IoError { kind, path, .. } => .Some("${kind} at ${path}")
+            std.json.Bad { .. } => .Some("a JSON file is not valid")
+            std.Malformed { .. } => .Some("a file is not valid UTF-8")
+        }
+        if failure is .Some(why) {
+            say("failed: ${why}")
+            return 1
+        }
+        0
+    }
+}

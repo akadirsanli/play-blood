@@ -1,0 +1,227 @@
+/// Builds the whole site into `dist/`.
+///
+/// Reads `GITHUB_REPOSITORY` (`owner/name`) to work out the address, so a fork deploys unchanged.
+namespace site
+
+priv const TITLE: str = "Play Blood"
+priv const TAGLINE: str = "Run projects written in the Blood programming language, right in your browser."
+
+/// Where the site lives.
+struct Place {
+    /// `owner/name` of the repository that hosts it.
+    pub repo: str
+    pub origin: str
+    pub base: str
+    pub css: str
+}
+
+priv fn Place.link(p: Place, path: str) -> str { "${p.base}${path}" }
+
+priv fn Place.github(p: Place) -> str { "https://github.com/${p.repo}" }
+
+priv fn Place.submit(p: Place) -> str { "${p.github()}/issues/new?template=project.yml" }
+
+priv fn head_of(at: Place, title: str, about: str, canonical: str, image: str) -> web.Head {
+    web.Head {
+        title, description: about, canonical,
+        icons: web.Icons { svg: at.link("/favicon.svg") },
+        color_scheme: "light",
+        theme_color: "#efe6d5",
+        styles: [at.css.clone()],
+        preload_fonts: [at.link("/fonts/bricolage.woff2")],
+        social: web.Social { card: .LargeImage, site_name: TITLE, image: image.clone() },
+    }
+}
+
+priv fn draw_top(at: Place, mut v: web.View<()>) {
+    v.header(class: "top") { v =>
+        v.link(at.link("/"), class: "logo") { v => v.text(TITLE) }
+        v.nav(class: "top__nav", label: "Site") { v =>
+            v.link(at.submit()) { v => v.text("Add a project") }
+            v.link(at.github()) { v => v.text("Star on GitHub") }
+        }
+    }
+}
+
+priv fn draw_foot(at: Place, mut v: web.View<()>) {
+    v.footer(class: "foot") { v =>
+        v.p { v => v.text("A community site, not affiliated with Anomaly. Projects belong to their authors and run on their own servers.") }
+        v.p { v =>
+            v.link("https://github.com/anomalyco/blood") { v => v.text("The Blood language") }
+            v.link(at.link("/projects.json")) { v => v.text("Data as JSON") }
+            v.link(at.github()) { v => v.text("Source, in Blood") }
+        }
+    }
+}
+
+priv fn add_home(mut s: web.build.Site, at: Place, items: [core.Project], wasm: str) {
+    let canonical = s.canonical("/")
+    let head = head_of(at, "Play Blood: run Blood projects in your browser", TAGLINE, canonical, s.canonical("/social.png"))
+    let props = arcade.Props { projects: items.to_vec(), base: at.base.clone() }
+    let live = arcade.count_kind(items, .Play) + arcade.count_kind(items, .Site)
+    s.add_page("/", head) { v =>
+        draw_top(at, mut v)
+        v.main(class: "home") { v =>
+            v.section(class: "hero") { v =>
+                v.h1 { v => v.text("Don’t read about Blood. Play it.") }
+                v.p { v => v.text("${live} projects written in the Blood programming language that open right here, with nothing to install. The list updates itself every six hours.") }
+            }
+            v.mount(arcade.app().with(props.clone()), src: wasm, build_id: "1", boot: .Eager)
+            v.section(class: "join") { v =>
+                v.h2 { v => v.text("Built something in Blood?") }
+                v.p { v => v.text("Tag your repository with the topic blood-lang and set its website to your live page. It shows up here by itself. If it doesn’t, tell us.") }
+                v.link(at.submit(), class: "btn") { v => v.text("Add a project") }
+            }
+        }
+        draw_foot(at, mut v)
+    }
+}
+
+priv fn badge_code(at: Place, page: str) -> str {
+    "[![Play it live](${at.origin}${at.base}/badge.svg)](${page})"
+}
+
+priv fn mode_button(cls: str, value: str, text: str, mut v: web.View<()>) {
+    v.el("button", class: cls) { v =>
+        v.attr("type", "button")
+        v.tap(.DocAttr { name: "data-player", value: value.clone() })
+        v.text(text)
+    }
+}
+
+priv fn add_player(mut s: web.build.Site, at: Place, p: core.Project, next: core.Project) {
+    let route = "/play/${p.slug()}"
+    let page = s.canonical("${route}/")
+    let name = p.name()
+    let image = if p.shot { s.canonical("/shots/${p.slug()}.webp") } else { s.canonical("/social.png") }
+    let title = "${name}, live in your browser · Play Blood"
+    let head = head_of(at, title, p.about, page, image)
+    s.add_page(route, head) { v =>
+        v.main(class: "player") { v =>
+            v.header(class: "bar") { v =>
+                v.link(at.link("/"), class: "bar__back", label: "Back to all projects") { v => v.text("← All") }
+                v.div(class: "bar__title") { v =>
+                    v.h1 { v => v.text(name) }
+                    v.span { v => v.text("by ${p.owner()}") }
+                }
+                v.nav(class: "bar__acts", label: "Project") { v =>
+                    v.link(p.github(), class: "btn btn--star") { v => v.text("★ Star ${core.short_count(p.stars)}") }
+                    v.link(p.url, class: "btn btn--line") { v =>
+                        v.attr("target", "_blank")
+                        v.attr("rel", "noopener")
+                        v.text("Open original ↗")
+                    }
+                    mode_button("btn btn--line when-normal", "wide", "Full view", mut v)
+                    v.link(at.link("/play/${next.slug()}/"), class: "btn") { v => v.text("Next →") }
+                }
+            }
+            v.div(class: "stage") { v =>
+                v.p(class: "stage__wait") { v => v.text("Loading ${name}. If nothing appears, use “Open original”.") }
+                v.el("iframe", class: "stage__frame", title: name) { v =>
+                    v.attr("src", p.url)
+                    v.attr("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-modals allow-downloads")
+                    v.attr("allow", "fullscreen; autoplay; gamepad; clipboard-write; cross-origin-isolated")
+                    v.attr("referrerpolicy", "strict-origin-when-cross-origin")
+                }
+                mode_button("btn when-wide", "normal", "Exit full view", mut v)
+            }
+            v.section(class: "about") { v =>
+                v.p(class: "about__text") { v => v.text(p.about) }
+                v.div(class: "badge") { v =>
+                    v.p { v => v.text("Your project? Put this badge in your README:") }
+                    v.el("img") { v =>
+                        v.attr("src", at.link("/badge.svg"))
+                        v.attr("alt", "Play it live")
+                        v.attr("width", "118")
+                        v.attr("height", "28")
+                    }
+                    v.el("button", class: "btn btn--line") { v =>
+                        v.attr("type", "button")
+                        v.tap(.Copy { text: badge_code(at, page), done: "Copied" })
+                        v.text("Copy badge")
+                    }
+                }
+            }
+        }
+    }
+}
+
+priv fn add_missing(mut s: web.build.Site, at: Place) {
+    let head = head_of(at, "Not found · Play Blood", "This page does not exist.", "", "")
+    head.noindex = true
+    s.add_page("/404.html", head) { v =>
+        draw_top(at, mut v)
+        v.main(class: "home") { v =>
+            v.section(class: "hero") { v =>
+                v.h1 { v => v.text("That project isn’t here.") }
+                v.p { v => v.text("It may have moved or gone offline since you got the link.") }
+                v.link(at.link("/"), class: "btn") { v => v.text("See all projects") }
+            }
+        }
+        draw_foot(at, mut v)
+    }
+}
+
+/// Plain Markdown list, for people and coding agents.
+priv fn llms_text(items: [core.Project]) -> str {
+    let out = "# Play Blood\n\n${TAGLINE}\n\n## Live projects\n\n"
+    for p in items {
+        if p.is_live() { out.push("- [${p.repo}](${p.url}): ${p.about}\n") }
+    }
+    out
+}
+
+priv fn run() needs { std.sys.Fs, std.sys.Stdio, std.sys.Env } fails { std.sys.IoError, std.json.Bad, std.Malformed } {
+    let repo = std.sys.Env.var("GITHUB_REPOSITORY") ?? "akadirsanli/play-blood"
+    let parts = repo.split("/")
+    let host = "${std.text.ascii_lower_str(parts[0])}.github.io"
+    let base = if parts[1] == host { "" } else { "/${parts[1]}" }
+
+    let raw = std.sys.Fs.read_text("data/projects.json")?
+    let items = std.json.decode<Vec<core.Project>>(raw)?
+
+    let s = web.build.Site.for_subpath("dist", base)
+    s.clean = true
+    s.origin = "https://${host}"
+    s.public_dir = "static"
+    s.tap_file = "vendor/js/blood-tap.min.js"
+    s.runtime_file = "vendor/js/blood-boot.min.js"
+    s.emit_robots = base.is_empty()
+    let css = s.add_asset("style.css", "site/style.css")?
+    let wasm = s.add_asset("arcade.wasm", "target/arcade.wasm")?
+    let at = Place { repo: move repo, origin: s.origin.clone(), base: move base, css: move css }
+
+    add_home(mut s, at, items, wasm)
+    let live: Vec<core.Project> = []
+    // Playable projects come first, so "Next" stays in the fun part for as long as it can.
+    for p in items { if p.kind is .Play { live.push(p.clone()) } }
+    for p in items { if p.kind is .Site { live.push(p.clone()) } }
+    for i in 0..live.len() { add_player(mut s, at, live[i], live[(i + 1) % live.len()]) }
+    add_missing(mut s, at)
+    s.add_raw("projects.json", raw)
+    s.add_raw("llms.txt", llms_text(items))
+
+    let report = s.build()?
+    if std.sys.Fs.exists("shots")? {
+        std.sys.Fs.make_dir_all("dist/shots")?
+        for p in live {
+            if p.shot { std.sys.Fs.write("dist/shots/${p.slug()}.webp", std.sys.Fs.read("shots/${p.slug()}.webp")?)? }
+        }
+    }
+    std.sys.Stdio.write_out("built ${report.pages.len()} pages\n")?
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let failure: Option<str> = try { run()?; .None } catch {
+            std.sys.IoError { kind, path, .. } => .Some("${kind} at ${path}")
+            std.json.Bad { .. } => .Some("data/projects.json is not valid JSON")
+            std.Malformed { .. } => .Some("data/projects.json is not valid UTF-8")
+        }
+        if failure is .Some(why) {
+            std.sys.Stdio.eprintln("site: ${why}")
+            return 1
+        }
+        0
+    }
+}

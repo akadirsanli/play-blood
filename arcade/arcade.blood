@@ -1,0 +1,200 @@
+/// The home page, drawn once on the server and then taken over by WebAssembly in the browser.
+namespace arcade
+
+@derive(Copy, Eq, std.Show, Default, web.Wire)
+pub enum Shelf {
+    @std.Default(default)
+    Play
+    Site
+    Native
+}
+
+@derive(Eq, std.Show, Default, web.Wire)
+pub struct Props {
+    pub projects: Vec<core.Project> = []
+    /// Path prefix of the site, such as `/play-blood`.
+    pub base: str = ""
+}
+
+@derive(Eq, std.Show, Default, web.Wire)
+pub struct State {
+    pub projects: Vec<core.Project> = []
+    pub base: str = ""
+    pub query: str = ""
+    pub shelf: Shelf = .Play
+    /// Selected category, or empty for all of them.
+    pub category: str = ""
+    pub community: bool = false
+    /// Position in the playable projects that the random button opens.
+    pub pick: u64 = 0
+    /// Random number for the pick, and whether it has been used.
+    pub seed: u64 = 0
+    pub shuffled: bool = false
+}
+
+pub enum Msg {
+    Search(str)
+    Open(Shelf)
+    Pick(str)
+    Community
+    Shuffle
+}
+
+pub fn init(move p: Props) -> State {
+    State { projects: move p.projects, base: move p.base }
+}
+
+pub fn on(mut s: State, move msg: Msg, mut _cmds: web.Cmds<Msg>) {
+    match move msg {
+        .Search(q) => { s.query = move q }
+        .Open(shelf) => {
+            s.shelf = shelf
+            s.category = ""
+        }
+        .Pick(name) => { s.category = if s.category == name { "" } else { name } }
+        .Community => { s.community = !s.community }
+        .Shuffle => {
+            let n = count_kind(s.projects, .Play)
+            if n > 0 { s.pick = s.seed % n }
+            s.shuffled = true
+        }
+    }
+}
+
+pub fn on_mount(mut s: State, env: web.Env, mut _cmds: web.Cmds<Msg>) {
+    s.seed = env.seed.0
+}
+
+/// Picks a new random project on every visit. This waits for a timer because the first draw
+/// only adopts the server's HTML, and would leave the old link in place.
+pub fn listen(s: State, mut sub: web.Subs<Msg>) {
+    if !s.shuffled { sub.after("shuffle", std.time.millis(1), .Shuffle) }
+}
+
+pub fn count_kind(items: [core.Project], kind: core.Kind) -> u64 {
+    let n: u64 = 0
+    for p in items {
+        if p.kind == kind { n += 1 }
+    }
+    n
+}
+
+priv fn kind_of(shelf: Shelf) -> core.Kind {
+    match shelf {
+        .Play => .Play
+        .Site => .Site
+        .Native => .Native
+    }
+}
+
+/// Address of the random pick.
+pub fn pick_url(s: State) -> str {
+    let at: u64 = 0
+    for p in s.projects {
+        if p.kind is .Play {
+            if at == s.pick { return "${s.base}/play/${p.slug()}/" }
+            at += 1
+        }
+    }
+    "${s.base}/"
+}
+
+/// Whether a project is on screen. A search looks at every shelf.
+pub fn is_shown(s: State, p: core.Project) -> bool {
+    if s.community && p.is_official() { return false }
+    let q = std.text.ascii_lower_str(s.query).trim()
+    if !q.is_empty() {
+        let hay = std.text.ascii_lower_str("${p.repo} ${p.about} ${p.category}")
+        for word in q.split(" ") {
+            if !hay.contains(word) { return false }
+        }
+        return true
+    }
+    p.kind == kind_of(s.shelf) && (s.category.is_empty() || s.category == p.category)
+}
+
+priv fn shelf_button(s: State, shelf: Shelf, key: str, name: str, mut v: web.View<Msg>) {
+    let on = s.shelf == shelf && s.query.trim().is_empty()
+    v.button(key, "${name} ${count_kind(s.projects, kind_of(shelf))}", .Open(shelf), class: if on { "shelf is-on" } else { "shelf" })
+}
+
+priv fn draw_card(s: State, p: core.Project, mut v: web.View<Msg>) {
+    let live = p.is_live()
+    let slug = p.slug()
+    let href = if live { "${s.base}/play/${slug}/" } else { p.github() }
+    v.link(href, key: slug, class: if live { "card" } else { "card card--native" }) { v =>
+        v.div(class: "card__screen") { v =>
+            // The name stays behind the picture, so a missing picture is still a cover.
+            v.span(class: "card__cover", decorative: true) { v => v.text(p.name()) }
+            if p.shot || !live {
+                v.el("img", class: "card__shot") { v =>
+                    v.attr("src", if p.shot { "${s.base}/shots/${slug}.webp" } else { "https://opengraph.githubassets.com/1/${p.repo}" })
+                    v.attr("alt", "")
+                    v.attr("loading", "lazy")
+                    v.attr("width", "640")
+                    v.attr("height", "400")
+                }
+            }
+            if live {
+                v.span(class: "card__go") { v => v.text(if p.kind is .Play { "Play" } else { "Open" }) }
+            }
+        }
+        v.div(class: "card__text") { v =>
+            v.h3(class: "card__name") { v => v.text(p.name()) }
+            v.p(class: "card__about") { v => v.text(p.about) }
+            v.p(class: "card__meta") { v =>
+                v.span { v => v.text(p.owner()) }
+                let stars = "${p.stars} stars"
+                v.span(title: stars) { v => v.text("★ ${core.short_count(p.stars)}") }
+            }
+        }
+    }
+}
+
+pub fn draw(s: State, mut v: web.View<Msg>) {
+    let searching = !s.query.trim().is_empty()
+    v.div(class: "arcade") { v =>
+        v.div(class: "controls") { v =>
+            v.link(pick_url(s), key: "random", class: "random") { v => v.text("Play something random") }
+            v.field("q", "Search projects", s.query, kind: .Search, class: "search", placeholder: "Search all projects", autocomplete: "off") { move q => .Search(move q) }
+        }
+        v.div(class: "shelves", role: "group", label: "Shelves") { v =>
+            shelf_button(s, .Play, "s-play", "Play now", mut v)
+            shelf_button(s, .Site, "s-site", "Live sites", mut v)
+            shelf_button(s, .Native, "s-native", "Install to use", mut v)
+        }
+        v.div(class: "chips", role: "group", label: "Filters") { v =>
+            if !searching {
+                for name in core.CATEGORIES {
+                    let any = false
+                    for p in s.projects {
+                        if p.category == name && p.kind == kind_of(s.shelf) { any = true }
+                    }
+                    if any { v.button("c-${name}", name, .Pick(name.clone()), class: if s.category == name { "chip is-on" } else { "chip" }) }
+                }
+            }
+            v.button("community", "Hide Anomaly's own projects", .Community, class: if s.community { "chip chip--alt is-on" } else { "chip chip--alt" })
+        }
+        let shown: u64 = 0
+        v.div(class: "grid") { v =>
+            for p in s.projects {
+                if is_shown(s, p) {
+                    shown += 1
+                    draw_card(s, p, mut v)
+                }
+            }
+        }
+        if shown == 0 {
+            v.p(class: "empty") { v => v.text("No project matches. Try another word or clear the filters.") }
+        }
+    }
+}
+
+pub fn app() -> web.App<State, Msg, Props> {
+    web.App.from("arcade", init, draw, on).on_mount(on_mount).listen(listen)
+}
+
+@export("bw_call")
+pub fn bw_call(op: u32, h: u64, arg: u32, input: [u8], mut out: [u8]) -> u64 {
+    web.host.dispatch(app(), op, h, arg, input, mut out)
+}

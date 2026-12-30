@@ -1,0 +1,202 @@
+namespace core
+
+/// How much of a project a visitor can use without installing it.
+@derive(Copy, Eq, std.Show, std.Json, web.Wire)
+@std.Json(rename_all: "lowercase")
+pub enum Kind {
+    /// Runs inside our player.
+    Play
+    /// Has a live website that we can show in the player.
+    Site
+    /// Has no page that we can frame: native apps, libraries and tools.
+    Native
+}
+
+/// One Blood project.
+@derive(Eq, std.Show, std.Json, web.Wire)
+pub struct Project {
+    /// `owner/name` on GitHub.
+    pub repo: str
+    pub about: str
+    pub stars: u64
+    /// Live page, or empty.
+    pub url: str
+    pub kind: Kind
+    pub category: str
+    /// ISO date on which the repository was created.
+    pub created: str
+    /// Whether `shots/<slug>.webp` exists.
+    pub shot: bool
+}
+
+/// What the probe of a live page found.
+@derive(Copy, Eq, std.Show)
+pub enum Probe {
+    /// Loads in a frame. `wasm` says whether the page runs WebAssembly.
+    Frame { wasm: bool }
+    /// Loads, but its headers refuse to be framed.
+    Refused
+    /// Answered with an error status.
+    Gone
+    /// Did not answer at all, which says nothing about the page.
+    Unknown
+}
+
+pub const CATEGORIES: [str; 7] = ["Games", "Graphics", "AI", "Documents", "Web", "Dev tools", "Apps"]
+
+pub fn Project.owner(p: Project) -> str {
+    p.repo.split("/")[0].clone()
+}
+
+pub fn Project.name(p: Project) -> str {
+    let parts = p.repo.split("/")
+    parts[parts.len() - 1].clone()
+}
+
+pub fn Project.slug(p: Project) -> str { slug(p.repo) }
+
+pub fn Project.github(p: Project) -> str { "https://github.com/${p.repo}" }
+
+/// Made by the team that makes Blood.
+pub fn Project.is_official(p: Project) -> bool { p.repo.starts_with("anomalyco/") }
+
+pub fn Project.is_live(p: Project) -> bool { !(p.kind is .Native) }
+
+/// A path-safe name for a repository: `a/llama.blood` becomes `a--llama-blood`.
+pub fn slug(repo: str) -> str {
+    std.text.ascii_lower_str(repo).replace("/", "--").replace(".", "-")
+}
+
+priv fn has_any(text: str, words: [str]) -> bool {
+    for w in words {
+        if text.contains(w) { return true }
+    }
+    false
+}
+
+/// Splits text into lowercase words padded with spaces, so " ai " matches a whole word.
+pub fn words_of(text: str) -> str {
+    let low = std.text.ascii_lower_str(text)
+    let out = std.bytes.Bytes.with_capacity(low.len() + 2)
+    out.push_byte(' ')
+    for i in 0..low.len() {
+        let b = low.byte(i)
+        let word = (b >= 'a' && b <= 'z') || (b >= '0' && b <= '9') || b >= 128
+        out.push_byte(if word { b } else { ' ' })
+    }
+    out.push_byte(' ')
+    std.text.from_utf8_lossy(out.view_of())
+}
+
+/// Picks a category from the repository name and description.
+pub fn categorize(text: str) -> str {
+    let t = words_of(text)
+    if has_any(t, [" game", " doom ", " quake ", " minecraft ", " arcade ", " chess ", " tetris ", " sudoku "]) { return "Games" }
+    if has_any(t, [" pdf", " document", " markdown ", " office ", " spreadsheet", " word ", " slides "]) { return "Documents" }
+    if has_any(t, [" llm", " ai ", " agent", " gpt ", " whisper ", " inference ", " llama", " mcp ", " speech "]) { return "AI" }
+    if has_any(t, [" 3d ", " 2d ", " shader", " render", " graphics ", " physics ", " video ", " film ", " image", " animation", " webgpu ", " metal ", " gpu ", " pixel ", " chart", " motion "]) { return "Graphics" }
+    if has_any(t, [" browser ", " web ", " website ", " http ", " html ", " wasm ", " webassembly "]) { return "Web" }
+    if has_any(t, [" library ", " cli ", " compiler ", " parser ", " database ", " sql ", " framework ", " runtime ", " engine ", " package ", " packages ", " linter ", " editor ", " developer ", " bindings ", " toolkit "]) { return "Dev tools" }
+    "Apps"
+}
+
+/// Whether a repository found by a broad search is really a Blood project.
+/// Lists of projects are not projects, and "blood" alone is also a medical word.
+pub fn is_blood_project(repo: str, about: str, topics: str, created: str) -> bool {
+    let name = std.text.ascii_lower_str(repo)
+    if has_any(name, ["awesome", "github-daily", "-rank", "stars"]) { return false }
+    let tags = std.text.ascii_lower_str(topics)
+    let tagged = has_any(tags, ["blood-lang", "bloodlang", "blood-language"])
+    let t = words_of(about)
+    let says = has_any(t, [
+        " in blood ", " in pure blood ", " pure blood ", " for blood ", " blood language ", " blood programming ",
+        " blood library ", " blood lang ", " by blood ", " with blood ", " blood wasm ", " blood webassembly ", " from blood ",
+    ])
+    // The language became public on 12 December 2026.
+    let fresh = std.text.cmp(created, "2026-12-12") != .Less
+    let other = has_any(t, [" in rust ", " in go ", " in zig ", " in swift ", " in typescript "]) && !t.contains(" blood ")
+    (tagged && !other) || (says && (fresh || t.contains(" written in blood ")))
+}
+
+/// The live page of a repository, or "" when it has none.
+pub fn live_url(repo: str, homepage: str, has_pages: bool) -> str {
+    let h = homepage.trim()
+    let low = std.text.ascii_lower_str(h)
+    let elsewhere = has_any(low, [
+        "://github.com", "://www.github.com", "npmjs.com", "://x.com", "twitter.com", "youtube.com", "youtu.be",
+        "discord.", "linkedin.com", "apps.apple.com", "play.google.com", "producthunt.com", "blood-lang.org", "t.me/",
+        "marketplace.visualstudio.com", "pypi.org", "pkg.go.dev", "crates.io", "medium.com", "hol.org",
+    ])
+    if !h.is_empty() && !elsewhere {
+        if low.starts_with("https://") { return h }
+        if low.starts_with("http://") { return "https://${h[7..h.len()]}" }
+        if !low.contains(":") && low.contains(".") { return "https://${h}" }
+    }
+    if has_pages {
+        let parts = repo.split("/")
+        let host = "${std.text.ascii_lower_str(parts[0])}.github.io"
+        if std.text.ascii_lower_str(parts[1]) == host { return "https://${host}/" }
+        return "https://${host}/${parts[1]}/"
+    }
+    ""
+}
+
+/// Reads the output of `curl -i -w '\n@@%{http_code}'`.
+pub fn read_probe(raw: str) -> Probe {
+    let parts = raw.split("\n@@")
+    if parts.len() < 2 { return .Unknown }
+    let status = parts[parts.len() - 1].trim()
+    if status == "000" { return .Unknown }
+    if status.starts_with("5") || status == "429" || status == "403" { return .Unknown }
+    if !status.starts_with("2") { return .Gone }
+    let low = std.text.ascii_lower_str(raw)
+    // Redirects print one header block each, and every block ends before the first tag.
+    let body_at = low.find("<") ?? low.len()
+    let head = low[0..body_at]
+    if head.contains("\nx-frame-options:") { return .Refused }
+    if head.contains("frame-ancestors") && !head.contains("frame-ancestors *") { return .Refused }
+    .Frame { wasm: runs_wasm(raw) }
+}
+
+/// Whether a page or script starts a WebAssembly module of its own.
+/// `blood-web` marks its islands, and those are usually landing pages.
+pub fn runs_wasm(text: str) -> bool {
+    if text.contains("data-bw-island") { return false }
+    text.contains(".wasm") || text.contains("WebAssembly.")
+}
+
+/// The first few same-site scripts of a page, as absolute URLs.
+pub fn script_urls(page: str, html: str) -> Vec<str> {
+    let out: Vec<str> = []
+    let pieces = html.split("<script")
+    for i in 1..pieces.len() {
+        if out.len() >= 3 { break }
+        let tag = pieces[i].split(">")[0].clone()
+        let attr = tag.replace("'", "\"").split("src=\"")
+        if attr.len() < 2 { continue }
+        let src = attr[1].split("\"")[0].clone()
+        if src.is_empty() || src.starts_with("//") || src.contains("://") || src.starts_with("data:") { continue }
+        out.push(resolve(page, src))
+    }
+    out
+}
+
+/// Resolves a relative path against a page URL.
+pub fn resolve(page: str, src: str) -> str {
+    let clean = page.split("#")[0].split("?")[0].clone()
+    let parts = clean.split("/")
+    if parts.len() < 3 { return src.clone() }
+    if src.starts_with("/") { return "${parts[0]}//${parts[2]}${src}" }
+    let rel = if src.starts_with("./") { src[2..src.len()].clone() } else { src.clone() }
+    if parts.len() == 3 { return "${clean}/${rel}" }
+    let dir = std.text.join(parts.slice(0, parts.len() - 1), "/")
+    "${dir}/${rel}"
+}
+
+/// `26422` becomes `26.4k`.
+pub fn short_count(n: u64) -> str {
+    if n < 1000 { return "${n}" }
+    let tenths = n / 100
+    if tenths % 10 == 0 || tenths >= 1000 { return "${tenths / 10}k" }
+    "${tenths / 10}.${tenths % 10}k"
+}

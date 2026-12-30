@@ -1,0 +1,78 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  # Opens other people's pages in a browser, so it gets no write access at all.
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/blood
+      - id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      # Screenshots are kept for a week, then taken again.
+      - uses: actions/cache@v6
+        with:
+          path: |
+            data/projects.json
+            shots
+          key: projects-${{ steps.week.outputs.week }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: projects-${{ steps.week.outputs.week }}-
+      - run: ./build.sh sync --shots
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: test -s data/projects.json
+      - run: ./build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: projects
+          path: data/projects.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: sync
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
+
+  # Saves the list once a week. This also stops GitHub from pausing the schedule of a quiet repository.
+  save:
+    needs: sync
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.run_number % 28 == 0)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: projects
+          path: data
+      - run: |
+          git add data/projects.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the project list"
+          git push

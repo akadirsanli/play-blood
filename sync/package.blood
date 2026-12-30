@@ -1,0 +1,10 @@
+/// Finds Blood projects on GitHub, checks which ones run in a frame, and takes screenshots.
+Package {
+    name: "sync"
+    entry: "sync.main"
+    caps: [.Fs, .Process, .Env, .Stdio]
+    test_caps: []
+    deps: [
+        Dep { name: "core" }
+    ]
+}
