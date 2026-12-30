@@ -1,0 +1,20 @@
+name: Probe
+on:
+  push:
+    branches: [probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          set +e
+          echo "P1"; gh api graphql -f query='{repository(owner:"ilyasakin",name:"blooddoom"){stargazerCount stargazers(first:3,orderBy:{field:STARRED_AT,direction:DESC}){pageInfo{hasNextPage} edges{starredAt}}}}' 2>&1 | head -c 700
+          echo; echo "P2"; gh api -H "Accept: application/vnd.github.star+json" "repos/anomalyco/blood/stargazers?per_page=2&page=100" 2>&1 | head -c 500
+          echo; echo "P3"; gh api -H "Accept: application/vnd.github.star+json" "repos/akadirsanli/play-blood/stargazers?per_page=2" 2>&1 | head -c 300
+          echo; echo "P4"; gh api "repos/anomalyco/blood/events?per_page=100" --jq '[.[].type]|group_by(.)|map([.[0],length])|tojson' 2>&1 | head -c 400
+          echo; echo "P5"; curl -s -o /dev/null -w '%{http_code}\n' "https://api.star-history.com/svg?repos=anomalyco/blood"
