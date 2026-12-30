@@ -31,6 +31,12 @@ jobs:
             shots
           key: projects-${{ steps.week.outputs.week }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: projects-${{ steps.week.outputs.week }}-
+      # The star counts of every run. The daily commit keeps a copy.
+      - uses: actions/cache@v6
+        with:
+          path: data/stars.json
+          key: stars-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: stars-
       - run: ./build.sh sync --shots
         env:
           GH_TOKEN: ${{ github.token }}

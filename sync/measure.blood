@@ -2,34 +2,29 @@
 namespace sync
 
 priv const LANGUAGE: str = "anomalyco/blood"
-/// How many repositories one GraphQL request asks about.
-priv const BATCH: u64 = 40
-/// How many hundreds of recent stars are read for one repository.
-priv const MAX_ROUNDS: u64 = 60
-/// How many points of the language's star history are read.
-priv const CURVE_SAMPLES: u64 = 120
-/// GitHub does not list stars past this one.
-priv const LAST_LISTED_STAR: u64 = 40000
+/// How many projects one run may look up in the event stream, at up to three requests each.
+priv const MAX_LOOKUPS: u64 = 250
 
-/// The recent stars of the `i`th repository of a batch.
+/// The stars of every project at one moment. `data/stars.json` holds the last nine days of these.
 @derive(Eq, std.Json)
-struct Recent {
-    pub i: u64
-    pub stars: u64
-    pub more: bool
-    pub next: str
-    pub times: Vec<str>
+struct Mark {
+    pub at: str
+    pub stars: Map<str, u64>
 }
 
-/// Stars in total, in the last 24 hours and in the last 7 days.
-@derive(Eq, std.Show)
+/// New stars in the last 24 hours and in the last 7 days.
+@derive(Copy, Eq, std.Show)
 struct Gain {
-    pub stars: u64
     pub day: u64
     pub week: u64
-    pub known: bool
-    priv next: str
-    priv open: bool
+}
+
+/// What one page of a repository's events says about the last 24 hours.
+@derive(Eq, std.Json)
+struct Events {
+    pub n: u64
+    /// Whether the page ends before the 24 hours do.
+    pub more: bool
 }
 
 @derive(Eq, std.Json)
@@ -43,61 +38,83 @@ struct Language {
     pub commits: Vec<u64>
 }
 
-priv const RECENT_JQ: str = ".data|to_entries[]|select(.value)|{i:(.key[1:]|tonumber),stars:.value.stargazerCount,more:.value.stargazers.pageInfo.hasNextPage,next:(.value.stargazers.pageInfo.endCursor // \"\"),times:[.value.stargazers.edges[].starredAt]}|tojson"
-
 priv fn graphql(query: str, jq: str) -> Vec<str> { ["gh", "api", "graphql", "-f", "query=${query}", "--jq", jq.clone()] }
 
-/// Counts the new stars of each repository, reading back until the week is covered.
-priv fn count_gains(repos: [str], now: str) -> Vec<Gain> needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+/// Every count of one repository, oldest first.
+priv fn counts_of(marks: [Mark], repo: str) -> Vec<(i64, u64)> {
+    let out: Vec<(i64, u64)> = []
+    for m in marks {
+        if m.stars.get_cloned(repo) is .Some(n) { out.push((core.seconds(m.at), n)) }
+    }
+    out
+}
+
+/// Works out what each project gained by comparing it with our earlier counts.
+/// GitHub does not tell a workflow who starred what and when, so the counts are our own.
+/// Where they do not reach back a day yet, the public event stream fills in.
+priv fn count_gains(found: [Found], marks: [Mark], now: str) -> Vec<Gain> needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
     let t = core.seconds(now)
     let day = core.rfc3339(t - core.DAY)
-    let week = core.rfc3339(t - 7 * core.DAY)
     let out: Vec<Gain> = []
-    for _r in repos { out.push(Gain { stars: 0, day: 0, week: 0, known: false, next: "", open: true }) }
-    let requests: u64 = 0
-    for _round in 0..MAX_ROUNDS {
-        let open: Vec<u64> = []
-        for i in 0..out.len() { if out[i].open { open.push(i) } }
-        if open.is_empty() { break }
-        let argvs: Vec<Vec<str>> = []
-        let start: u64 = 0
-        while start < open.len() {
-            let end = std.num.min(start + BATCH, open.len())
-            let q = "{"
-            for k in start..end {
-                let i = open[k]
-                let parts = repos[i].split("/")
-                let after = if out[i].next.is_empty() { "" } else { ",after:\"${out[i].next}\"" }
-                q.push(" r${i}:repository(owner:\"${parts[0]}\",name:\"${parts[1]}\"){stargazerCount stargazers(first:100,orderBy:{field:STARRED_AT,direction:DESC}${after}){pageInfo{hasNextPage endCursor} edges{starredAt}}}")
-            }
-            q.push("}")
-            argvs.push(graphql(q, RECENT_JQ))
-            start = end
-        }
-        requests += argvs.len()
-        // Anything that gets no answer is left as it is.
-        for i in open { out[i].open = false }
-        for answer in run_all(argvs, 3)? {
-            for line in answer.lines() {
-                if (try std.json.decode<Recent>(line)) is .Ok(r) {
-                    if r.i >= out.len() { continue }
-                    let in_week = core.count_since(r.times, week)
-                    out[r.i].stars = r.stars
-                    out[r.i].known = true
-                    out[r.i].day += core.count_since(r.times, day)
-                    out[r.i].week += in_week
-                    out[r.i].next = r.next.clone()
-                    out[r.i].open = r.more && in_week == r.times.len()
-                }
-            }
-        }
+    let open: Vec<u64> = []
+    for i in 0..found.len() {
+        let f = found[i].clone()
+        let counts = counts_of(marks, f.repo)
+        let created = core.seconds(f.created)
+        let least = if counts.is_empty() { 0 } else { f.stars - std.num.min(f.stars, counts[0].1) }
+        let in_day = core.gained(counts, f.stars, created, t, t - core.DAY)
+        if in_day is .None && f.stars >= 3 && open.len() < MAX_LOOKUPS { open.push(i) }
+        out.push(Gain { day: in_day ?? least, week: core.gained(counts, f.stars, created, t, t - 7 * core.DAY) ?? least })
     }
-    say("counted stars with ${requests} requests")
+    say("looking up the events of ${open.len()} projects")
+    let seen: Vec<u64> = []
+    for _g in out { seen.push(0) }
+    for page in 1..=3u64 {
+        let argvs: Vec<Vec<str>> = []
+        for i in open {
+            argvs.push([
+                "gh", "api", "repos/${found[i].repo}/events?per_page=100&page=${page}", "--jq",
+                "{n:([.[]|select(.type==\"WatchEvent\" and .created_at>=\"${day}\")]|length),more:(length>=90 and .[-1].created_at>=\"${day}\")}|tojson",
+            ])
+        }
+        let answers = run_all(argvs, 6)?
+        let still: Vec<u64> = []
+        for k in 0..open.len() {
+            let i = open[k]
+            if (try std.json.decode<Events>(answers[k].trim())) is .Ok(e) {
+                seen[i] += e.n
+                if e.more { still.push(i) }
+            }
+        }
+        open = move still
+    }
+    for i in 0..out.len() {
+        out[i].day = std.num.min(std.num.max(out[i].day, seen[i]), found[i].stars)
+        out[i].week = std.num.max(out[i].week, out[i].day)
+    }
+    out
+}
+
+/// Adds the stars of today. Keeps every count of the last 30 hours and one a day for nine days.
+priv fn add_mark(marks: [Mark], found: [Found], language: u64, now: str) -> Vec<Mark> {
+    let t = core.seconds(now)
+    let out: Vec<Mark> = []
+    for m in marks {
+        let age = t - core.seconds(m.at)
+        let new_day = out.is_empty() || out[out.len() - 1].at[0..10] != m.at[0..10]
+        if age < 30 * 3600 || (new_day && age < 9 * core.DAY) { out.push(m.clone()) }
+    }
+    // Two runs in a row add nothing to know.
+    if out.len() > 0 && t - core.seconds(out[out.len() - 1].at) < 2 * 3600 { return out }
+    let stars: Map<str, u64> = Map.new()
+    for f in found { if f.stars > 0 { let _ = stars.insert(f.repo.clone(), f.stars) } }
+    if language > 0 { let _ = stars.insert(LANGUAGE.clone(), language) }
+    out.push(Mark { at: now.clone(), stars: move stars })
     out
 }
 
 /// Measures the language itself. Leaves `p` alone where GitHub does not answer.
-priv fn measure_language(mut p: core.Pulse, history: [core.Snapshot]) needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+priv fn measure_language(mut p: core.Pulse, marks: [Mark], history: [core.Snapshot]) needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
     let now = core.seconds(p.at)
     let days = core.last_days(p.at, 14)
     let week = core.rfc3339(now - 7 * core.DAY)[0..10].clone()
@@ -119,43 +136,22 @@ priv fn measure_language(mut p: core.Pulse, history: [core.Snapshot]) needs { st
         p.merged = l.merged
         p.releases = l.releases.clone()
         p.commits = []
-        for i in 0..std.num.min(days.len(), l.commits.len()) { p.commits.push(core.Point { at: days[i].clone(), n: l.commits[i] }) }
+        // Days before the repository's first commit are left out.
+        for i in 0..std.num.min(days.len(), l.commits.len()) { if l.commits[i] > 0 || p.commits.len() > 0 { p.commits.push(core.Point { at: days[i].clone(), n: l.commits[i] }) } }
     } else {
         say("no answer about the language; keeping the old numbers")
         return
     }
 
-    // The nth star's time says when the total reached n.
-    let listed = std.num.min(p.stars, LAST_LISTED_STAR)
-    let marks: Vec<u64> = []
-    let argvs: Vec<Vec<str>> = []
-    for k in 0..CURVE_SAMPLES {
-        let n = 1 + (listed - std.num.min(listed, 1)) * k / CURVE_SAMPLES
-        marks.push(n)
-        argvs.push(["gh", "api", "-H", "Accept: application/vnd.github.star+json", "repos/${LANGUAGE}/stargazers?per_page=1&page=${n}", "--jq", ".[0].starred_at"])
-    }
-    let samples: Vec<(i64, u64)> = []
-    let times = run_all(argvs, 8)?
-    for k in 0..marks.len() {
-        let t = core.seconds(times[k].trim())
-        if t > 0 && (samples.is_empty() || samples[samples.len() - 1].0 <= t) { samples.push((t, marks[k])) }
-    }
-    for h in history {
-        let t = core.seconds(h.at)
-        if samples.is_empty() || (samples[samples.len() - 1].0 < t && samples[samples.len() - 1].1 <= h.stars) { samples.push((t, h.stars)) }
-    }
-    samples.push((now, p.stars))
-    say("read ${samples.len()} points of the star history")
-    if samples.len() < 10 { return }
-    p.week = p.stars - std.num.min(p.stars, core.level_at(samples, now - 7 * core.DAY))
-    p.day = p.stars - std.num.min(p.stars, core.level_at(samples, now - core.DAY))
+    let counts = counts_of(marks, LANGUAGE)
+    // Unknown stays 0, which the site leaves out.
+    p.day = core.gained(counts, p.stars, 0, now, now - core.DAY) ?? 0
+    p.week = core.gained(counts, p.stars, 0, now, now - 7 * core.DAY) ?? 0
     p.curve = []
-    let first = samples[0].0
-    let span = (now / core.DAY - first / core.DAY + 1)
-    for d in core.last_days(p.at, span) {
-        let end = std.num.min(core.seconds("${d}T23:59:59Z"), now)
-        p.curve.push(core.Point { at: d.clone(), n: core.level_at(samples, end) })
+    for h in history {
+        if h.at[0..10] != p.at[0..10] { p.curve.push(core.Point { at: h.at[0..10].clone(), n: h.stars }) }
     }
+    p.curve.push(core.Point { at: p.at[0..10].clone(), n: p.stars })
 }
 
 /// Adds up every project that was found, listed or not.
@@ -215,7 +211,7 @@ priv fn update_readme(items: [core.Project], p: core.Pulse, home: str) needs { s
     if parts.len() != 3 { return }
     let order: Vec<core.Project> = items.to_vec()
     order.sort_by { a, b => core.compare(a, b, .Rising) }
-    let rows = "\n| Project | What it is | Stars | Last 24 hours |\n|---|---|--:|--:|\n"
+    let rows = "\n## Rising now\n\n| Project | What it is | Stars | Last 24 hours |\n|---|---|--:|--:|\n"
     let shown: u64 = 0
     for x in order {
         if shown == 10 || x.day == 0 { break }

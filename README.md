@@ -24,8 +24,6 @@ The site is written in Blood too, including the crawler, the page generator and 
 
 The numbers are open: [`pulse.json`](https://akadirsanli.github.io/play-blood/pulse.json) for today, [`history.json`](https://akadirsanli.github.io/play-blood/history.json) for every day so far, [`projects.json`](https://akadirsanli.github.io/play-blood/projects.json) for the projects, and a [feed](https://akadirsanli.github.io/play-blood/feed.xml) of releases and new projects.
 
-## Rising now
-
 <!-- rising -->
 <!-- rising -->
 

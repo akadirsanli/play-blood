@@ -38,6 +38,8 @@ pub struct Snapshot {
 pub struct Pulse {
     /// When this was measured, as RFC 3339.
     pub at: str = ""
+    /// When the counting began.
+    pub since: str = ""
 
     // The language.
     pub stars: u64 = 0
@@ -50,7 +52,7 @@ pub struct Pulse {
     pub merged: u64 = 0
     pub releases: Vec<Release> = []
     pub commits: Vec<Point> = []
-    /// Total stars at the end of each day.
+    /// Total stars on each day.
     pub curve: Vec<Point> = []
 
     // The projects.
@@ -124,6 +126,16 @@ pub fn level_at(samples: [(i64, u64)], t: i64) -> u64 {
         before = (at, n)
     }
     before.1
+}
+
+/// New stars since `since`, from earlier counts in time order. All of them are new when the project itself is.
+/// `.None` means that the counts do not reach back that far.
+pub fn gained(counts: [(i64, u64)], stars: u64, created: i64, now: i64, since: i64) -> Option<u64> {
+    if created >= since { return .Some(stars) }
+    if counts.is_empty() || counts[0].0 > since { return .None }
+    let all = counts.to_vec()
+    all.push((now, stars))
+    .Some(stars - std.num.min(stars, level_at(all, since)))
 }
 
 /// Puts the totals of today in place of any earlier ones of the same day.

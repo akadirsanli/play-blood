@@ -90,3 +90,13 @@ test "picks come first and rising means new stars" {
     old.pick = true
     assert compare(old, hot, .Rising) == std.Ordering.Less
 }
+
+test "a gain needs a count from before it" {
+    let counts: [(i64, u64)] = [(1000, 10), (2000, 20)]
+    assert gained(counts, 50, 0, 3000, 2000) == .Some(30)
+    assert gained(counts, 50, 0, 3000, 1500) == .Some(35)
+    assert gained(counts, 50, 0, 3000, 500) is .None
+    assert gained(counts, 50, 600, 3000, 500) == .Some(50)
+    // Stars can also be taken back.
+    assert gained(counts, 15, 0, 3000, 2000) == .Some(0)
+}

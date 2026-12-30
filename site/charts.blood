@@ -123,7 +123,7 @@ priv fn pulse_card(p: core.Pulse) -> str {
     out.push("<text x=\"32\" y=\"52\" fill=\"#dc1f3a\" font-size=\"26\" font-weight=\"700\">BLOOD PULSE</text>")
     out.push("<text x=\"808\" y=\"52\" fill=\"#96938d\" font-size=\"15\" text-anchor=\"end\">${core.short_date(p.at)}, ${p.at[0..4]}</text>")
     let cells = [
-        (core.short_count(p.stars), "stars on Blood", "+${core.short_count(p.day)} in 24 hours"),
+        (core.short_count(p.stars), "stars on Blood", if p.day > 0 { "+${core.short_count(p.day)} in 24 hours" } else { "" }),
         (core.grouped(p.projects), "projects", "+${core.grouped(p.new_day)} in 24 hours"),
         (core.grouped(p.playable), "run in the browser", ""),
         (core.grouped(p.owners), "builders", ""),

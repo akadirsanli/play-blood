@@ -5,6 +5,7 @@ namespace sync
 
 priv const DATA: str = "data/projects.json"
 priv const PULSE: str = "data/pulse.json"
+priv const STARS: str = "data/stars.json"
 priv const HISTORY: str = "data/history.json"
 priv const CURATED: str = "data/curated.json"
 priv const SHOTS: str = "shots"
@@ -177,6 +178,7 @@ priv fn run() needs { std.sys.Clock, std.sys.Fs, std.sys.Process, std.sys.Stdio,
     // A damaged file stops the run: starting over would lose the history.
     let last = if std.sys.Fs.exists(PULSE)? { std.json.decode<core.Pulse>(std.sys.Fs.read_text(PULSE)?)? } else { core.Pulse {} }
     let history: Vec<core.Snapshot> = if std.sys.Fs.exists(HISTORY)? { std.json.decode<Vec<core.Snapshot>>(std.sys.Fs.read_text(HISTORY)?)? } else { [] }
+    let marks: Vec<Mark> = if std.sys.Fs.exists(STARS)? { std.json.decode<Vec<Mark>>(std.sys.Fs.read_text(STARS)?)? } else { [] }
     let now = core.rfc3339(std.time.wall_ns() / 1_000_000_000)
 
     // 1. Find repositories.
@@ -206,13 +208,9 @@ priv fn run() needs { std.sys.Clock, std.sys.Fs, std.sys.Process, std.sys.Stdio,
     say("${found.len()} Blood projects")
 
     // 2. Count the stars that each project gained.
-    let repos: Vec<str> = []
     let created: Vec<str> = []
-    for f in found {
-        repos.push(f.repo.clone())
-        created.push(f.created.clone())
-    }
-    let gains = count_gains(repos, now)?
+    for f in found { created.push(f.created.clone()) }
+    let gains = count_gains(found, marks, now)?
 
     // 3. Ask every live page whether it can be framed.
     let items: Vec<core.Project> = []
@@ -220,15 +218,6 @@ priv fn run() needs { std.sys.Clock, std.sys.Fs, std.sys.Process, std.sys.Stdio,
     let probed: Vec<u64> = []
     for n in 0..found.len() {
         let f = found[n].clone()
-        let gain = gains[n].clone()
-        if !gain.known {
-            if find_old(old, f.repo) is .Some(o) {
-                gain.day = o.day
-                gain.week = o.week
-            }
-        }
-        // A repository younger than the week gained all of its stars in it.
-        if core.seconds(f.created) > core.seconds(now) - 7 * core.DAY { gain.week = std.num.max(gain.week, gain.stars) }
         let url = core.live_url(f.repo, f.homepage, f.pages)
         let category = core.categorize("${f.repo} ${f.about}")
         for x in curated.fixes {
@@ -242,9 +231,9 @@ priv fn run() needs { std.sys.Clock, std.sys.Fs, std.sys.Process, std.sys.Stdio,
             probes.push(probe_args(url))
         }
         items.push(core.Project {
-            repo: f.repo.clone(), about: shorten(f.about), stars: if gain.known { gain.stars } else { f.stars }, url: move url, kind: .Native,
+            repo: f.repo.clone(), about: shorten(f.about), stars: f.stars, url: move url, kind: .Native,
             category: move category, created: f.created[0..std.num.min(f.created.len(), 10)].clone(), shot: false,
-            day: gain.day, week: gain.week, pick: curated.picks.contains(f.repo),
+            day: gains[n].day, week: gains[n].week, pick: curated.picks.contains(f.repo),
         })
     }
     let answers = run_all(probes, 16)?
@@ -315,13 +304,15 @@ priv fn run() needs { std.sys.Clock, std.sys.Fs, std.sys.Process, std.sys.Stdio,
     // 6. Measure the language and add today to the history.
     let pulse = move last
     pulse.at = now.clone()
-    measure_language(mut pulse, history)?
+    measure_language(mut pulse, marks, history)?
     measure_projects(mut pulse, items, created)
     core.record(mut history, core.Snapshot {
         at: now.clone(), stars: pulse.stars, projects: pulse.projects, playable: pulse.playable, project_stars: pulse.project_stars,
     })
-    std.sys.write_text(PULSE, "${std.json.format_pretty(std.json.encode(pulse))?}\n")?
     std.sys.write_text(HISTORY, "${std.json.format_pretty(std.json.encode(history))?}\n")?
+    pulse.since = history[0].at.clone()
+    std.sys.write_text(PULSE, "${std.json.format_pretty(std.json.encode(pulse))?}\n")?
+    std.sys.write_text(STARS, "${std.json.encode(add_mark(marks, found, pulse.stars, now))}\n")?
     let repo = std.sys.Env.var("GITHUB_REPOSITORY") ?? "akadirsanli/play-blood"
     update_readme(kept, pulse, core.home_of(repo))?
 }
