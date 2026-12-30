@@ -1,0 +1,229 @@
+/// Reads stars, releases and commits from the GitHub API.
+namespace sync
+
+priv const LANGUAGE: str = "anomalyco/blood"
+/// How many repositories one GraphQL request asks about.
+priv const BATCH: u64 = 40
+/// How many hundreds of recent stars are read for one repository.
+priv const MAX_ROUNDS: u64 = 60
+/// How many points of the language's star history are read.
+priv const CURVE_SAMPLES: u64 = 120
+/// GitHub does not list stars past this one.
+priv const LAST_LISTED_STAR: u64 = 40000
+
+/// The recent stars of the `i`th repository of a batch.
+@derive(Eq, std.Json)
+struct Recent {
+    pub i: u64
+    pub stars: u64
+    pub more: bool
+    pub next: str
+    pub times: Vec<str>
+}
+
+/// Stars in total, in the last 24 hours and in the last 7 days.
+@derive(Eq, std.Show)
+struct Gain {
+    pub stars: u64
+    pub day: u64
+    pub week: u64
+    pub known: bool
+    priv next: str
+    priv open: bool
+}
+
+@derive(Eq, std.Json)
+struct Language {
+    pub stars: u64
+    pub forks: u64
+    pub issues: u64
+    pub pulls: u64
+    pub merged: u64
+    pub releases: Vec<core.Release>
+    pub commits: Vec<u64>
+}
+
+priv const RECENT_JQ: str = ".data|to_entries[]|select(.value)|{i:(.key[1:]|tonumber),stars:.value.stargazerCount,more:.value.stargazers.pageInfo.hasNextPage,next:(.value.stargazers.pageInfo.endCursor // \"\"),times:[.value.stargazers.edges[].starredAt]}|tojson"
+
+priv fn graphql(query: str, jq: str) -> Vec<str> { ["gh", "api", "graphql", "-f", "query=${query}", "--jq", jq.clone()] }
+
+/// Counts the new stars of each repository, reading back until the week is covered.
+priv fn count_gains(repos: [str], now: str) -> Vec<Gain> needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let t = core.seconds(now)
+    let day = core.rfc3339(t - core.DAY)
+    let week = core.rfc3339(t - 7 * core.DAY)
+    let out: Vec<Gain> = []
+    for _r in repos { out.push(Gain { stars: 0, day: 0, week: 0, known: false, next: "", open: true }) }
+    let requests: u64 = 0
+    for _round in 0..MAX_ROUNDS {
+        let open: Vec<u64> = []
+        for i in 0..out.len() { if out[i].open { open.push(i) } }
+        if open.is_empty() { break }
+        let argvs: Vec<Vec<str>> = []
+        let start: u64 = 0
+        while start < open.len() {
+            let end = std.num.min(start + BATCH, open.len())
+            let q = "{"
+            for k in start..end {
+                let i = open[k]
+                let parts = repos[i].split("/")
+                let after = if out[i].next.is_empty() { "" } else { ",after:\"${out[i].next}\"" }
+                q.push(" r${i}:repository(owner:\"${parts[0]}\",name:\"${parts[1]}\"){stargazerCount stargazers(first:100,orderBy:{field:STARRED_AT,direction:DESC}${after}){pageInfo{hasNextPage endCursor} edges{starredAt}}}")
+            }
+            q.push("}")
+            argvs.push(graphql(q, RECENT_JQ))
+            start = end
+        }
+        requests += argvs.len()
+        // Anything that gets no answer is left as it is.
+        for i in open { out[i].open = false }
+        for answer in run_all(argvs, 3)? {
+            for line in answer.lines() {
+                if (try std.json.decode<Recent>(line)) is .Ok(r) {
+                    if r.i >= out.len() { continue }
+                    let in_week = core.count_since(r.times, week)
+                    out[r.i].stars = r.stars
+                    out[r.i].known = true
+                    out[r.i].day += core.count_since(r.times, day)
+                    out[r.i].week += in_week
+                    out[r.i].next = r.next.clone()
+                    out[r.i].open = r.more && in_week == r.times.len()
+                }
+            }
+        }
+    }
+    say("counted stars with ${requests} requests")
+    out
+}
+
+/// Measures the language itself. Leaves `p` alone where GitHub does not answer.
+priv fn measure_language(mut p: core.Pulse, history: [core.Snapshot]) needs { std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
+    let now = core.seconds(p.at)
+    let days = core.last_days(p.at, 14)
+    let week = core.rfc3339(now - 7 * core.DAY)[0..10].clone()
+    let commits = ""
+    let list = ""
+    for i in 0..days.len() {
+        commits.push(" d${i}:history(since:\"${days[i]}T00:00:00Z\",until:\"${days[i]}T23:59:59Z\"){totalCount}")
+        if i > 0 { list.push(",") }
+        list.push(".d${i}.totalCount")
+    }
+    let query = "{repository(owner:\"anomalyco\",name:\"blood\"){stargazerCount forkCount issues(states:OPEN){totalCount} pullRequests(states:OPEN){totalCount} releases(first:12,orderBy:{field:CREATED_AT,direction:DESC}){nodes{tagName publishedAt url isDraft}} defaultBranchRef{target{... on Commit{${commits}}}}} search(query:\"repo:${LANGUAGE} is:pr is:merged merged:>=${week}\",type:ISSUE){issueCount}}"
+    let jq = ".data|{stars:.repository.stargazerCount,forks:.repository.forkCount,issues:.repository.issues.totalCount,pulls:.repository.pullRequests.totalCount,merged:.search.issueCount,releases:[.repository.releases.nodes[]|select(.isDraft|not)|{tag:.tagName,at:.publishedAt,url:.url}],commits:(.repository.defaultBranchRef.target|[${list}])}|tojson"
+    let answers = run_all([graphql(query, jq)], 1)?
+    if (try std.json.decode<Language>(answers[0].trim())) is .Ok(l) {
+        p.stars = l.stars
+        p.forks = l.forks
+        p.issues = l.issues
+        p.pulls = l.pulls
+        p.merged = l.merged
+        p.releases = l.releases.clone()
+        p.commits = []
+        for i in 0..std.num.min(days.len(), l.commits.len()) { p.commits.push(core.Point { at: days[i].clone(), n: l.commits[i] }) }
+    } else {
+        say("no answer about the language; keeping the old numbers")
+        return
+    }
+
+    // The nth star's time says when the total reached n.
+    let listed = std.num.min(p.stars, LAST_LISTED_STAR)
+    let marks: Vec<u64> = []
+    let argvs: Vec<Vec<str>> = []
+    for k in 0..CURVE_SAMPLES {
+        let n = 1 + (listed - std.num.min(listed, 1)) * k / CURVE_SAMPLES
+        marks.push(n)
+        argvs.push(["gh", "api", "-H", "Accept: application/vnd.github.star+json", "repos/${LANGUAGE}/stargazers?per_page=1&page=${n}", "--jq", ".[0].starred_at"])
+    }
+    let samples: Vec<(i64, u64)> = []
+    let times = run_all(argvs, 8)?
+    for k in 0..marks.len() {
+        let t = core.seconds(times[k].trim())
+        if t > 0 && (samples.is_empty() || samples[samples.len() - 1].0 <= t) { samples.push((t, marks[k])) }
+    }
+    for h in history {
+        let t = core.seconds(h.at)
+        if samples.is_empty() || (samples[samples.len() - 1].0 < t && samples[samples.len() - 1].1 <= h.stars) { samples.push((t, h.stars)) }
+    }
+    samples.push((now, p.stars))
+    say("read ${samples.len()} points of the star history")
+    if samples.len() < 10 { return }
+    p.week = p.stars - std.num.min(p.stars, core.level_at(samples, now - 7 * core.DAY))
+    p.day = p.stars - std.num.min(p.stars, core.level_at(samples, now - core.DAY))
+    p.curve = []
+    let first = samples[0].0
+    let span = (now / core.DAY - first / core.DAY + 1)
+    for d in core.last_days(p.at, span) {
+        let end = std.num.min(core.seconds("${d}T23:59:59Z"), now)
+        p.curve.push(core.Point { at: d.clone(), n: core.level_at(samples, end) })
+    }
+}
+
+/// Adds up every project that was found, listed or not.
+priv fn measure_projects(mut p: core.Pulse, items: [core.Project], created: [str]) {
+    let now = core.seconds(p.at)
+    p.projects = items.len()
+    p.playable = 0
+    p.project_stars = 0
+    p.born = []
+    p.categories = []
+    let owners: Vec<core.Builder> = []
+    let at: Map<str, u64> = Map.new()
+    for x in items {
+        if x.kind is .Play { p.playable += 1 }
+        p.project_stars += x.stars
+        let name = x.owner()
+        let i = at.get_cloned(name) ?? owners.len()
+        if i == owners.len() {
+            let _ = at.insert(name.clone(), i)
+            owners.push(core.Builder { name: move name, projects: 0, stars: 0 })
+        }
+        owners[i].projects += 1
+        owners[i].stars += x.stars
+    }
+    p.owners = owners.len()
+    owners.sort_by { a, b => b.stars.cmp(a.stars) }
+    p.builders = []
+    for i in 0..std.num.min(owners.len(), 10) { p.builders.push(owners[i].clone()) }
+    p.new_day = core.count_since(created, core.rfc3339(now - core.DAY))
+    p.new_week = core.count_since(created, core.rfc3339(now - 7 * core.DAY))
+    for d in core.last_days(p.at, 21) {
+        // The language became public on 12 December 2026.
+        if std.text.cmp(d, "2026-12-12") == .Less { continue }
+        let n: u64 = 0
+        for c in created { if c.starts_with(d) { n += 1 } }
+        p.born.push(core.Point { at: d.clone(), n })
+    }
+    for name in core.CATEGORIES {
+        let n: u64 = 0
+        for x in items { if x.category == name { n += 1 } }
+        p.categories.push(core.Point { at: name.clone(), n })
+    }
+    p.categories.sort_by { a, b => b.n.cmp(a.n) }
+}
+
+/// Keeps a description from turning into Markdown.
+priv fn plain(text: str) -> str {
+    let out = text.clone()
+    for mark in ["|", "<", ">", "[", "]", "`", "*", "_", "\\", "@", "\n", "\r"] { out = out.replace(mark, " ") }
+    out
+}
+
+/// Writes the table of rising projects between the two marks in the README.
+priv fn update_readme(items: [core.Project], p: core.Pulse, home: str) needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let text = std.sys.Fs.read_text("README.md")?
+    let parts = text.split("<!-- rising -->")
+    if parts.len() != 3 { return }
+    let order: Vec<core.Project> = items.to_vec()
+    order.sort_by { a, b => core.compare(a, b, .Rising) }
+    let rows = "\n| Project | What it is | Stars | Last 24 hours |\n|---|---|--:|--:|\n"
+    let shown: u64 = 0
+    for x in order {
+        if shown == 10 || x.day == 0 { break }
+        shown += 1
+        let link = if x.is_live() { "${home}/play/${x.slug()}/" } else { x.github() }
+        rows.push("| [${x.repo}](${link}) | ${plain(x.about)} | ${core.short_count(x.stars)} | +${core.short_count(x.day)} |\n")
+    }
+    if shown == 0 { return }
+    rows.push("\nMeasured ${core.short_date(p.at)}, ${p.at[0..4]}. Updated every day.\n")
+    std.sys.write_text("README.md", "${parts[0]}<!-- rising -->\n${rows}\n<!-- rising -->${parts[2]}")?
+}

@@ -4,6 +4,8 @@
 namespace sync
 
 priv const DATA: str = "data/projects.json"
+priv const PULSE: str = "data/pulse.json"
+priv const HISTORY: str = "data/history.json"
 priv const CURATED: str = "data/curated.json"
 priv const SHOTS: str = "shots"
 /// How many projects without a live page to list.
@@ -14,6 +16,8 @@ priv const MAX_SITE: u64 = 200
 priv const MAX_PROBES: u64 = 1200
 /// How many screenshots one run takes. The next run takes the rest.
 priv const MAX_NEW_SHOTS: u64 = 240
+/// A picture with fewer bytes than this shows an empty page or a line of text.
+priv const BLANK_SHOT: u64 = 3500
 priv const AGENT: str = "Mozilla/5.0 (compatible; play-blood)"
 
 /// One search result, shaped by `REPO_JQ`.
@@ -37,6 +41,8 @@ struct Curated {
     pub include: Vec<str>
     /// Projects never to list.
     pub exclude: Vec<str>
+    /// The maintainer's own picks, shown first and labelled "Our pick".
+    pub picks: Vec<str> = []
     /// Fixes for one project each.
     pub fixes: Vec<Fix>
 }
@@ -154,11 +160,24 @@ priv fn take_shots(items: [core.Project], answered: Set<str>) needs { std.sys.Fs
     }
     say("taking ${argvs.len()} screenshots")
     let _ = run_all(argvs, 4)?
+    let blank: u64 = 0
+    for p in queue {
+        let path = "${SHOTS}/${p.slug()}.webp"
+        if std.sys.Fs.exists(path)? && std.sys.Fs.read(path)?.len() < BLANK_SHOT {
+            std.sys.Fs.remove(path)?
+            blank += 1
+        }
+    }
+    say("removed ${blank} blank ones")
 }
 
-priv fn run() needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Env } fails { std.sys.IoError, std.json.Bad, std.Malformed } {
+priv fn run() needs { std.sys.Clock, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Env } fails { std.sys.IoError, std.json.Bad, std.Malformed } {
     let curated = std.json.decode<Curated>(std.sys.Fs.read_text(CURATED)?)?
     let old = read_old()
+    // A damaged file stops the run: starting over would lose the history.
+    let last = if std.sys.Fs.exists(PULSE)? { std.json.decode<core.Pulse>(std.sys.Fs.read_text(PULSE)?)? } else { core.Pulse {} }
+    let history: Vec<core.Snapshot> = if std.sys.Fs.exists(HISTORY)? { std.json.decode<Vec<core.Snapshot>>(std.sys.Fs.read_text(HISTORY)?)? } else { [] }
+    let now = core.rfc3339(std.time.wall_ns() / 1_000_000_000)
 
     // 1. Find repositories.
     let found: Vec<Found> = []
@@ -186,11 +205,30 @@ priv fn run() needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Env } 
     found.sort_by { a, b => b.stars.cmp(a.stars) }
     say("${found.len()} Blood projects")
 
-    // 2. Ask every live page whether it can be framed.
+    // 2. Count the stars that each project gained.
+    let repos: Vec<str> = []
+    let created: Vec<str> = []
+    for f in found {
+        repos.push(f.repo.clone())
+        created.push(f.created.clone())
+    }
+    let gains = count_gains(repos, now)?
+
+    // 3. Ask every live page whether it can be framed.
     let items: Vec<core.Project> = []
     let probes: Vec<Vec<str>> = []
     let probed: Vec<u64> = []
-    for f in found {
+    for n in 0..found.len() {
+        let f = found[n].clone()
+        let gain = gains[n].clone()
+        if !gain.known {
+            if find_old(old, f.repo) is .Some(o) {
+                gain.day = o.day
+                gain.week = o.week
+            }
+        }
+        // A repository younger than the week gained all of its stars in it.
+        if core.seconds(f.created) > core.seconds(now) - 7 * core.DAY { gain.week = std.num.max(gain.week, gain.stars) }
         let url = core.live_url(f.repo, f.homepage, f.pages)
         let category = core.categorize("${f.repo} ${f.about}")
         for x in curated.fixes {
@@ -204,8 +242,9 @@ priv fn run() needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Env } 
             probes.push(probe_args(url))
         }
         items.push(core.Project {
-            repo: f.repo.clone(), about: shorten(f.about), stars: f.stars, url: move url, kind: .Native,
+            repo: f.repo.clone(), about: shorten(f.about), stars: if gain.known { gain.stars } else { f.stars }, url: move url, kind: .Native,
             category: move category, created: f.created[0..std.num.min(f.created.len(), 10)].clone(), shot: false,
+            day: gain.day, week: gain.week, pick: curated.picks.contains(f.repo),
         })
     }
     let answers = run_all(probes, 16)?
@@ -235,7 +274,7 @@ priv fn run() needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Env } 
         }
     }
 
-    // 3. A page is playable when it or its own scripts load WebAssembly.
+    // 4. A page is playable when it or its own scripts load WebAssembly.
     let sources = run_all(scripts, 16)?
     for k in 0..sources.len() {
         if core.runs_wasm(sources[k]) && !answers_island(answers, probed, script_of[k]) { items[script_of[k]].kind = .Play }
@@ -251,7 +290,7 @@ priv fn run() needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Env } 
         }
     }
 
-    // 4. Keep every playable project and the most starred of the rest.
+    // 5. Keep every playable project and the most starred of the rest.
     let kept: Vec<core.Project> = []
     let play: u64 = 0
     let site: u64 = 0
@@ -262,7 +301,7 @@ priv fn run() needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Env } 
             .Site => { site += 1; site <= MAX_SITE }
             .Native => { native += 1; native <= MAX_NATIVE }
         }
-        if keep { kept.push(p.clone()) }
+        if keep || p.pick { kept.push(p.clone()) }
     }
     let args = std.os.args()
     if args.contains("--shots") { take_shots(kept, answered)? }
@@ -272,6 +311,19 @@ priv fn run() needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Env } 
 
     std.sys.write_text(DATA, "${std.json.format_pretty(std.json.encode(kept))?}\n")?
     say("found ${play} playable, ${site} live sites, ${native} others; listed ${kept.len()}")
+
+    // 6. Measure the language and add today to the history.
+    let pulse = move last
+    pulse.at = now.clone()
+    measure_language(mut pulse, history)?
+    measure_projects(mut pulse, items, created)
+    core.record(mut history, core.Snapshot {
+        at: now.clone(), stars: pulse.stars, projects: pulse.projects, playable: pulse.playable, project_stars: pulse.project_stars,
+    })
+    std.sys.write_text(PULSE, "${std.json.format_pretty(std.json.encode(pulse))?}\n")?
+    std.sys.write_text(HISTORY, "${std.json.format_pretty(std.json.encode(history))?}\n")?
+    let repo = std.sys.Env.var("GITHUB_REPOSITORY") ?? "akadirsanli/play-blood"
+    update_readme(kept, pulse, core.home_of(repo))?
 }
 
 /// Whether the page of project `i` is a `blood-web` page, whose own runtime mentions WebAssembly.

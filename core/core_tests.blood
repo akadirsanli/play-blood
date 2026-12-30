@@ -59,3 +59,34 @@ test "a desktop app is not playable on its product page" {
     assert !is_installed("Endless runner (macOS Metal, Browser WebGL2)")
     assert !is_installed("Fast PDF engine")
 }
+
+test "a growing total is read between its samples" {
+    let samples: [(i64, u64)] = [(100, 0), (200, 50), (300, 60)]
+    assert level_at(samples, 150) == 25 && level_at(samples, 200) == 50
+    assert level_at(samples, 50) == 0 && level_at(samples, 900) == 60
+}
+
+test "days and numbers are written for people" {
+    assert last_days("2026-12-31T23:00:00Z", 2) == ["2026-12-30", "2026-12-31"]
+    assert last_days("2027-01-01T01:00:00Z", 2)[0] == "2026-12-31"
+    assert short_date("2027-01-05T10:00:00Z") == "Jan 5"
+    assert grouped(27814) == "27,814" && grouped(100) == "100" && grouped(1000000) == "1,000,000"
+    assert count_since(["2026-12-30T10:00:00Z", "2026-12-29T09:59:59Z"], "2026-12-29T10:00:00Z") == 1
+}
+
+test "one day has one snapshot" {
+    let days: Vec<Snapshot> = []
+    for (at, stars) in [("2026-12-30T01:00:00Z", 5u64), ("2026-12-30T07:00:00Z", 6), ("2026-12-31T01:00:00Z", 7)] {
+        record(mut days, Snapshot { at: at.clone(), stars, projects: 0, playable: 0, project_stars: 0 })
+    }
+    assert days.len() == 2 && days[0].stars == 6 && days[1].stars == 7
+}
+
+test "picks come first and rising means new stars" {
+    let old = Project { repo: "a/old", about: "", stars: 900, url: "", kind: .Native, category: "Apps", created: "2026-12-13", shot: false, day: 1 }
+    let hot = Project { repo: "a/hot", about: "", stars: 40, url: "", kind: .Native, category: "Apps", created: "2026-12-29", shot: false, day: 30 }
+    assert compare(hot, old, .Rising) == std.Ordering.Less && compare(old, hot, .Top) == std.Ordering.Less
+    assert compare(hot, old, .New) == std.Ordering.Less
+    old.pick = true
+    assert compare(old, hot, .Rising) == std.Ordering.Less
+}

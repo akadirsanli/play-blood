@@ -25,6 +25,7 @@ pub struct State {
     /// Selected category, or empty for all of them.
     pub category: str = ""
     pub community: bool = false
+    pub order: core.Order = .Rising
     /// Position, among the playable projects, of the one on the big screen.
     pub pick: u64 = 0
     /// Random number for the pick, and whether it has been used.
@@ -39,6 +40,7 @@ pub enum Msg {
     Open(Shelf)
     Pick(str)
     Community
+    Sort(core.Order)
     /// Puts a random project on the big screen, without starting it.
     Shuffle
     Start
@@ -60,6 +62,7 @@ pub fn on(mut s: State, move msg: Msg, mut _cmds: web.Cmds<Msg>) {
         }
         .Pick(name) => { s.category = if s.category == name { "" } else { name } }
         .Community => { s.community = !s.community }
+        .Sort(order) => { s.order = order }
         .Shuffle => {
             reshuffle(mut s)
             s.shuffled = true
@@ -110,14 +113,15 @@ priv fn kind_of(shelf: Shelf) -> core.Kind {
     }
 }
 
-/// What the big screen chooses from: games and graphics, or everything playable when there are none.
+/// What the big screen chooses from: games and graphics with a picture, or everything playable when there are none.
+/// No picture means that the page stayed empty when we opened it, or that we have not opened it yet.
 priv fn pool(s: State) -> Vec<core.Project> {
     let all: Vec<core.Project> = []
     let fun: Vec<core.Project> = []
     for p in s.projects {
         if p.kind is .Play {
             all.push(p.clone())
-            if p.category == "Games" || p.category == "Graphics" { fun.push(p.clone()) }
+            if p.shot && (p.category == "Games" || p.category == "Graphics") { fun.push(p.clone()) }
         }
     }
     if fun.is_empty() { all } else { fun }
@@ -165,6 +169,7 @@ priv fn draw_card(s: State, p: core.Project, mut v: web.View<Msg>) {
                     v.attr("height", "400")
                 }
             }
+            if p.pick { v.span(class: "card__pick") { v => v.text("Our pick") } }
             if live {
                 v.span(class: "card__go") { v => v.text(if p.kind is .Play { "Play" } else { "Open" }) }
             }
@@ -174,8 +179,11 @@ priv fn draw_card(s: State, p: core.Project, mut v: web.View<Msg>) {
             v.p(class: "card__about") { v => v.text(p.about) }
             v.p(class: "card__meta") { v =>
                 v.span { v => v.text(p.owner()) }
-                let stars = "${p.stars} stars"
-                v.span(title: stars) { v => v.text("★ ${core.short_count(p.stars)}") }
+                let stars = "${p.stars} stars, ${p.day} of them new in 24 hours"
+                v.span(title: stars) { v =>
+                    v.text("★ ${core.short_count(p.stars)}")
+                    if p.day > 0 { v.span(class: "gain") { v => v.text(" +${core.short_count(p.day)}") } }
+                }
             }
         }
     }
@@ -233,10 +241,21 @@ priv fn draw_hero(s: State, mut v: web.View<Msg>) {
                 v.text(" written in the Blood programming language. nothing to install, they all open ")
                 stamp("right here", mut v)
             }
-            v.p(class: "dim") { v => v.text("the list updates itself every six hours.") }
         }
         draw_stage(s, mut v)
     }
+}
+
+priv fn sort_button(s: State, order: core.Order, key: str, name: str, mut v: web.View<Msg>) {
+    v.button(key, name, .Sort(order), class: if s.order == order { "chip is-on" } else { "chip" })
+}
+
+/// The projects on screen, in the chosen order.
+pub fn shown(s: State) -> Vec<core.Project> {
+    let out: Vec<core.Project> = []
+    for p in s.projects { if is_shown(s, p) { out.push(p.clone()) } }
+    out.sort_by { a, b => core.compare(a, b, s.order) }
+    out
 }
 
 pub fn draw(s: State, mut v: web.View<Msg>) {
@@ -259,18 +278,16 @@ pub fn draw(s: State, mut v: web.View<Msg>) {
                     if any { v.button("c-${name}", name, .Pick(name.clone()), class: if s.category == name { "chip is-on" } else { "chip" }) }
                 }
             }
-            v.button("community", "Hide Anomaly's own projects", .Community, class: if s.community { "chip chip--alt is-on" } else { "chip chip--alt" })
-        }
-        let shown: u64 = 0
-        v.div(class: "grid") { v =>
-            for p in s.projects {
-                if is_shown(s, p) {
-                    shown += 1
-                    draw_card(s, p, mut v)
-                }
+            v.button("community", "Hide Anomaly's own projects", .Community, class: if s.community { "chip is-on" } else { "chip" })
+            v.div(class: "sorts", role: "group", label: "Order") { v =>
+                sort_button(s, .Rising, "o-rising", "Rising", mut v)
+                sort_button(s, .Top, "o-top", "Most stars", mut v)
+                sort_button(s, .New, "o-new", "Newest", mut v)
             }
         }
-        if shown == 0 {
+        let items = shown(s)
+        v.div(class: "grid") { v => for p in items { draw_card(s, p, mut v) } }
+        if items.is_empty() {
             v.p(class: "empty") { v => v.text("No project matches. Try another word or clear the filters.") }
         }
     }

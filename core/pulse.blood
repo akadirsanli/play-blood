@@ -1,0 +1,158 @@
+/// The daily measurements of the Blood language and the projects around it.
+namespace core
+
+/// A labelled amount: a day, a category or anything else a chart puts on its axis.
+@derive(Eq, std.Show, std.Json)
+pub struct Point {
+    pub at: str
+    pub n: u64
+}
+
+@derive(Eq, std.Show, std.Json)
+pub struct Release {
+    pub tag: str
+    pub at: str
+    pub url: str
+}
+
+@derive(Eq, std.Show, std.Json)
+pub struct Builder {
+    pub name: str
+    pub projects: u64
+    pub stars: u64
+}
+
+/// The totals of one day. `data/history.json` holds one of these for every day.
+@derive(Eq, std.Show, std.Json)
+pub struct Snapshot {
+    pub at: str
+    /// Stars of the language.
+    pub stars: u64
+    pub projects: u64
+    pub playable: u64
+    /// Stars of all the projects together.
+    pub project_stars: u64
+}
+
+@derive(Eq, std.Show, std.Json, std.Default)
+pub struct Pulse {
+    /// When this was measured, as RFC 3339.
+    pub at: str = ""
+
+    // The language.
+    pub stars: u64 = 0
+    pub day: u64 = 0
+    pub week: u64 = 0
+    pub forks: u64 = 0
+    pub issues: u64 = 0
+    pub pulls: u64 = 0
+    /// Pull requests merged in the last seven days.
+    pub merged: u64 = 0
+    pub releases: Vec<Release> = []
+    pub commits: Vec<Point> = []
+    /// Total stars at the end of each day.
+    pub curve: Vec<Point> = []
+
+    // The projects.
+    pub projects: u64 = 0
+    pub playable: u64 = 0
+    pub owners: u64 = 0
+    pub project_stars: u64 = 0
+    pub new_day: u64 = 0
+    pub new_week: u64 = 0
+    /// New projects on each day.
+    pub born: Vec<Point> = []
+    pub categories: Vec<Point> = []
+    pub builders: Vec<Builder> = []
+}
+
+pub const DAY: i64 = 86400
+
+/// Seconds since 1970 of an RFC 3339 time, or 0 when it is not one.
+pub fn seconds(at: str) -> i64 {
+    let t = try std.time.parse_rfc3339(at)
+    match t {
+        .Ok(x) => x.ns / 1_000_000_000
+        .Err(_) => 0
+    }
+}
+
+pub fn rfc3339(secs: i64) -> str { std.time.format_rfc3339(std.time.Timestamp { ns: secs * 1_000_000_000 }) }
+
+/// The last `n` days up to and including the day of `at`, oldest first.
+pub fn last_days(at: str, n: i64) -> Vec<str> {
+    let out: Vec<str> = []
+    let now = seconds(at)
+    for i in 0..n { out.push(rfc3339(now - (n - 1 - i) * DAY)[0..10].clone()) }
+    out
+}
+
+/// `2026-12-24` as `Dec 24`.
+pub fn short_date(day: str) -> str {
+    if day.len() < 10 { return day.clone() }
+    let t = std.time.Timestamp { ns: seconds("${day[0..10]}T00:00:00Z") * 1_000_000_000 }
+    std.time.format_civil(std.time.utc(t), "%b %e").replace("  ", " ")
+}
+
+/// `27814` as `27,814`.
+pub fn grouped(n: u64) -> str {
+    let digits = "${n}"
+    let out = ""
+    for i in 0..digits.len() {
+        if i > 0 && (digits.len() - i) % 3 == 0 { out.push(",") }
+        out.push(digits[i..i + 1])
+    }
+    out
+}
+
+/// How many of these times are at or after `since`. All are UTC, so they compare as text.
+pub fn count_since(times: [str], since: str) -> u64 {
+    let n: u64 = 0
+    for t in times { if std.text.cmp(t, since) != .Less { n += 1 } }
+    n
+}
+
+/// Reads a growing total at time `t` from samples in time order, along a straight line between two of them.
+pub fn level_at(samples: [(i64, u64)], t: i64) -> u64 {
+    let before: (i64, u64) = (0, 0)
+    for (at, n) in samples {
+        if at >= t {
+            if at == before.0 || before.0 == 0 || n < before.1 { return n }
+            let part = (t - before.0).to_f64() / (at - before.0).to_f64()
+            return before.1 + ((n - before.1).to_f64() * part).to_u64()
+        }
+        before = (at, n)
+    }
+    before.1
+}
+
+/// Puts the totals of today in place of any earlier ones of the same day.
+pub fn record(mut days: Vec<Snapshot>, move today: Snapshot) {
+    if days.len() > 0 && days[days.len() - 1].at[0..10] == today.at[0..10] {
+        days.truncate(days.len() - 1)
+    }
+    days.push(move today)
+}
+
+/// The order of a shelf.
+@derive(Copy, Eq, std.Show, web.Wire)
+pub enum Order {
+    /// Most stars gained lately.
+    @std.Default(default)
+    Rising
+    /// Most stars in total.
+    Top
+    New
+}
+
+/// Compares two projects for a shelf. Our own picks always come first.
+pub fn compare(a: Project, b: Project, by: Order) -> std.Ordering {
+    if a.pick != b.pick { return if a.pick { .Less } else { .Greater } }
+    let first: std.Ordering = match by {
+        .Rising => if a.day != b.day { b.day.cmp(a.day) } else { b.week.cmp(a.week) }
+        .Top => .Equal
+        .New => std.text.cmp(b.created, a.created)
+    }
+    if first != .Equal { return first }
+    if a.stars != b.stars { b.stars.cmp(a.stars) } else { std.text.cmp(a.repo, b.repo) }
+}

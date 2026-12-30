@@ -1,0 +1,142 @@
+/// Charts drawn as plain HTML and SVG. They need no script: the hover labels are CSS.
+namespace site
+
+priv fn peak_of(points: [core.Point]) -> u64 {
+    let top: u64 = 1
+    for p in points { top = std.num.max(top, p.n) }
+    top
+}
+
+priv fn percent(n: u64, top: u64) -> str { "${n * 1000 / std.num.max(top, 1) / 10}.${n * 1000 / std.num.max(top, 1) % 10}%" }
+
+/// The first, middle and last label under a chart.
+priv fn draw_axis(points: [core.Point], mut v: web.View<()>) {
+    v.p(class: "axis") { v =>
+        for i in [0u64, points.len() / 2, points.len() - 1] {
+            v.span { v => v.text(core.short_date(points[i].at)) }
+        }
+    }
+}
+
+/// The numbers of a chart as a table, closed until someone asks for it.
+priv fn draw_table(points: [core.Point], label: str, unit: str, mut v: web.View<()>) {
+    v.el("details", class: "numbers") { v =>
+        v.el("summary") { v => v.text("Show the numbers") }
+        v.el("table") { v =>
+            v.el("thead") { v =>
+                v.el("tr") { v =>
+                    v.el("th") { v => v.text(label) }
+                    v.el("th") { v => v.text(unit) }
+                }
+            }
+            v.el("tbody") { v =>
+                for p in points {
+                    v.el("tr") { v =>
+                        v.el("td") { v => v.text(if label == "Day" { core.short_date(p.at) } else { p.at.clone() }) }
+                        v.el("td") { v => v.text(core.grouped(p.n)) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// One column for each day. The highest one carries its number.
+priv fn draw_columns(points: [core.Point], unit: str, mut v: web.View<()>) {
+    if points.is_empty() { return }
+    let top = peak_of(points)
+    let marked = false
+    v.div(class: "cols") { v =>
+        for i in 0..points.len() {
+            let p = points[i].clone()
+            // The last day is today, which is not over.
+            let tip = "${core.short_date(p.at)}: ${core.grouped(p.n)} ${unit}${if i + 1 == points.len() { " so far" } else { "" }}"
+            let height = "height:${percent(p.n, top)}"
+            let is_top = p.n == top && !marked
+            if is_top { marked = true }
+            v.div(class: "col") { v =>
+                v.attr("data-tip", tip)
+                v.span(class: "col__bar") { v =>
+                    v.attr("style", height)
+                    if is_top { v.span(class: "col__top") { v => v.text(core.grouped(p.n)) } }
+                }
+            }
+        }
+    }
+    draw_axis(points, mut v)
+    draw_table(points, "Day", unit, mut v)
+}
+
+/// One bar for each name, longest first.
+priv fn draw_bars(points: [core.Point], label: str, unit: str, mut v: web.View<()>) {
+    let top = peak_of(points)
+    v.div(class: "bars") { v =>
+        for p in points {
+            let width = "width:${percent(p.n, top)}"
+            v.div(class: "bars__row") { v =>
+                v.attr("title", "${p.at}: ${core.grouped(p.n)} ${unit}")
+                v.span(class: "bars__name") { v => v.text(p.at) }
+                v.span(class: "bars__track") { v => v.span(class: "bars__bar") { v => v.attr("style", width) } }
+                v.span(class: "bars__n") { v => v.text(core.grouped(p.n)) }
+            }
+        }
+    }
+}
+
+/// The points of a line across a box of `w` by `h`, from zero at the bottom to `top`.
+priv fn line_path(points: [core.Point], w: u64, h: u64, top: u64) -> str {
+    let out = ""
+    let last = std.num.max(points.len() - std.num.min(points.len(), 1), 1)
+    for i in 0..points.len() {
+        out.push(if i == 0 { "M" } else { "L" })
+        out.push("${i * w / last} ${h - points[i].n * h / top}")
+    }
+    out
+}
+
+/// A growing total over time, with a label for each day under the pointer.
+priv fn draw_line(points: [core.Point], unit: str, mut v: web.View<()>) {
+    if points.len() < 2 { return }
+    let top = peak_of(points)
+    let path = line_path(points, 1000, 300, top)
+    let last = points[points.len() - 1].clone()
+    v.div(class: "line") { v =>
+        v.html(web.Html.trusted("<svg viewBox=\"0 0 1000 300\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path class=\"line__fill\" d=\"${path}L1000 300L0 300Z\"/><path class=\"line__ink\" d=\"${path}\"/></svg>"))
+        v.span(class: "line__end") { v => v.text(core.grouped(last.n)) }
+        v.div(class: "line__days") { v =>
+            v.attr("style", "--days:${points.len()}")
+            for p in points {
+                v.div(class: "col") { v =>
+                    v.attr("data-tip", "${core.short_date(p.at)}: ${core.short_count(p.n)} ${unit}")
+                    v.span(class: "line__dot") { v => v.attr("style", "bottom:${percent(p.n, top)}") }
+                }
+            }
+        }
+    }
+    draw_axis(points, mut v)
+    draw_table(points, "Day", unit, mut v)
+}
+
+/// The card that READMEs embed: `/pulse.svg`. It can use no web fonts and no scripts.
+priv fn pulse_card(p: core.Pulse) -> str {
+    let out = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"840\" height=\"300\" viewBox=\"0 0 840 300\" role=\"img\" aria-label=\"Blood pulse\" font-family=\"ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\"><rect width=\"840\" height=\"300\" fill=\"#0a0a0a\"/>"
+    out.push("<text x=\"32\" y=\"52\" fill=\"#dc1f3a\" font-size=\"26\" font-weight=\"700\">BLOOD PULSE</text>")
+    out.push("<text x=\"808\" y=\"52\" fill=\"#96938d\" font-size=\"15\" text-anchor=\"end\">${core.short_date(p.at)}, ${p.at[0..4]}</text>")
+    let cells = [
+        (core.short_count(p.stars), "stars on Blood", "+${core.short_count(p.day)} in 24 hours"),
+        (core.grouped(p.projects), "projects", "+${core.grouped(p.new_day)} in 24 hours"),
+        (core.grouped(p.playable), "run in the browser", ""),
+        (core.grouped(p.owners), "builders", ""),
+    ]
+    let x: u64 = 32
+    for (value, name, note) in cells {
+        out.push("<text x=\"${x}\" y=\"112\" fill=\"#f4f2ee\" font-size=\"32\" font-weight=\"700\">${value}</text><text x=\"${x}\" y=\"138\" fill=\"#c9c6c0\" font-size=\"14\">${name}</text><text x=\"${x}\" y=\"160\" fill=\"#ff4258\" font-size=\"14\">${note}</text>")
+        x += 202
+    }
+    if p.curve.len() > 1 {
+        let path = line_path(p.curve, 776, 90, peak_of(p.curve))
+        out.push("<g transform=\"translate(32 184)\"><path d=\"${path}L776 90L0 90Z\" fill=\"#dc1f3a\" fill-opacity=\".14\"/><path d=\"${path}\" fill=\"none\" stroke=\"#dc1f3a\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g>")
+    }
+    out.push("</svg>\n")
+    out
+}

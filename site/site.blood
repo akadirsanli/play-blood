@@ -15,7 +15,7 @@ struct Place {
     pub css: str
 }
 
-priv fn Place.link(p: Place, path: str) -> str { "${p.base}${path}" }
+pub fn Place.link(p: Place, path: str) -> str { "${p.base}${path}" }
 
 priv fn Place.github(p: Place) -> str { "https://github.com/${p.repo}" }
 
@@ -51,6 +51,7 @@ priv fn draw_top(at: Place, mut v: web.View<()>) {
             v.text(TITLE)
         }
         v.nav(class: "top__nav", label: "Site") { v =>
+            v.link(at.link("/pulse/")) { v => v.text("Pulse") }
             v.link(at.submit()) { v => v.text("Add a project") }
             v.link(at.github()) { v => v.text("Star on GitHub") }
         }
@@ -62,18 +63,20 @@ priv fn draw_foot(at: Place, mut v: web.View<()>) {
         v.p { v => v.text("A community site, not affiliated with Anomaly. Projects belong to their authors and run on their own servers.") }
         v.p { v =>
             v.link("https://github.com/anomalyco/blood") { v => v.text("The Blood language") }
+            v.link(at.link("/feed.xml")) { v => v.text("Feed") }
             v.link(at.link("/projects.json")) { v => v.text("Data as JSON") }
             v.link(at.github()) { v => v.text("Source, in Blood") }
         }
     }
 }
 
-priv fn add_home(mut s: web.build.Site, at: Place, items: [core.Project], wasm: str) {
+priv fn add_home(mut s: web.build.Site, at: Place, items: [core.Project], pulse: core.Pulse, wasm: str) {
     let canonical = s.canonical("/")
     let head = head_of(at, "Play Blood: run Blood projects in your browser", TAGLINE, canonical, s.canonical("/social.png"))
     let props = arcade.Props { projects: items.to_vec(), base: at.base.clone() }
     s.add_page("/", head) { v =>
         draw_top(at, mut v)
+        draw_ticker(at, pulse, mut v)
         v.main(class: "home") { v =>
             v.mount(arcade.app().with(props.clone()), src: wasm, build_id: "1", boot: .Eager)
             v.section(class: "join") { v =>
@@ -98,7 +101,7 @@ priv fn mode_button(cls: str, value: str, text: str, mut v: web.View<()>) {
     }
 }
 
-priv fn add_player(mut s: web.build.Site, at: Place, p: core.Project, next: core.Project) {
+priv fn add_player(mut s: web.build.Site, at: Place, p: core.Project, next: core.Project, like: [core.Project]) {
     let route = "/play/${p.slug()}"
     let page = s.canonical("${route}/")
     let name = p.name()
@@ -112,6 +115,7 @@ priv fn add_player(mut s: web.build.Site, at: Place, p: core.Project, next: core
                 v.div(class: "bar__title") { v =>
                     v.h1 { v => v.text(name) }
                     v.span { v => v.text("by ${p.owner()}") }
+                    if p.week > 0 { v.span(class: "gain") { v => v.text("+${core.short_count(p.week)} stars this week") } }
                 }
                 v.nav(class: "bar__acts", label: "Project") { v =>
                     v.link(p.github(), class: "btn btn--star") { v => v.text("★ Star ${core.short_count(p.stars)}") }
@@ -146,6 +150,25 @@ priv fn add_player(mut s: web.build.Site, at: Place, p: core.Project, next: core
                     }
                 }
             }
+            if like.len() > 0 {
+                v.section(class: "more") { v =>
+                    v.h2 { v => v.text("More ${p.category}") }
+                    v.div(class: "more__row") { v =>
+                        for x in like {
+                            v.link(at.link("/play/${x.slug()}/"), class: "more__link") { v =>
+                                v.el("img") { v =>
+                                    v.attr("src", at.link("/shots/${x.slug()}.webp"))
+                                    v.attr("alt", "")
+                                    v.attr("width", "1120")
+                                    v.attr("height", "700")
+                                    v.attr("loading", "lazy")
+                                }
+                                v.span { v => v.text(x.name()) }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -175,6 +198,21 @@ priv fn llms_text(items: [core.Project]) -> str {
     out
 }
 
+/// Up to six pictured projects of the same category, starting after `p` so that every project gets its turn.
+priv fn like_it(live: [core.Project], i: u64) -> Vec<core.Project> {
+    let out: Vec<core.Project> = []
+    for k in 1..live.len() {
+        let x = live[(i + k) % live.len()].clone()
+        if x.shot && x.category == live[i].category { out.push(x) }
+        if out.len() == 6 { break }
+    }
+    out
+}
+
+priv fn read_or<T: std.Json>(path: str, move fallback: T) -> T needs { std.sys.Fs } fails { std.sys.IoError, std.json.Bad, std.Malformed } {
+    if std.sys.Fs.exists(path)? { std.json.decode<T>(std.sys.Fs.read_text(path)?)? } else { fallback }
+}
+
 priv fn run() needs { std.sys.Fs, std.sys.Stdio, std.sys.Env } fails { std.sys.IoError, std.json.Bad, std.Malformed } {
     let repo = std.sys.Env.var("GITHUB_REPOSITORY") ?? "akadirsanli/play-blood"
     let parts = repo.split("/")
@@ -183,6 +221,9 @@ priv fn run() needs { std.sys.Fs, std.sys.Stdio, std.sys.Env } fails { std.sys.I
 
     let raw = std.sys.Fs.read_text("data/projects.json")?
     let items = std.json.decode<Vec<core.Project>>(raw)?
+    items.sort_by { a, b => core.compare(a, b, .Rising) }
+    let pulse = read_or<core.Pulse>("data/pulse.json", core.Pulse {})?
+    let history = read_or<Vec<core.Snapshot>>("data/history.json", [])?
 
     let s = web.build.Site.for_subpath("dist", base)
     s.clean = true
@@ -195,14 +236,19 @@ priv fn run() needs { std.sys.Fs, std.sys.Stdio, std.sys.Env } fails { std.sys.I
     let wasm = s.add_asset("arcade.wasm", "target/arcade.wasm")?
     let at = Place { repo: move repo, origin: s.origin.clone(), base: move base, css: move css }
 
-    add_home(mut s, at, items, wasm)
+    add_home(mut s, at, items, pulse, wasm)
+    if !pulse.at.is_empty() { add_pulse(mut s, at, items, pulse, history) }
     let live: Vec<core.Project> = []
     // Playable projects come first, so "Next" stays in the fun part for as long as it can.
     for p in items { if p.kind is .Play { live.push(p.clone()) } }
     for p in items { if p.kind is .Site { live.push(p.clone()) } }
-    for i in 0..live.len() { add_player(mut s, at, live[i], live[(i + 1) % live.len()]) }
+    for i in 0..live.len() { add_player(mut s, at, live[i], live[(i + 1) % live.len()], like_it(live, i)) }
     add_missing(mut s, at)
     s.add_raw("projects.json", raw)
+    s.add_raw("pulse.json", std.json.encode(pulse))
+    s.add_raw("history.json", std.json.encode(history))
+    s.add_raw("pulse.svg", pulse_card(pulse))
+    s.add_raw("feed.xml", feed(at, items, pulse))
     s.add_raw("llms.txt", llms_text(items))
 
     let report = s.build()?

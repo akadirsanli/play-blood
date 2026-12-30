@@ -4,7 +4,7 @@ on:
     branches: [main]
   schedule:
     - cron: "17 */6 * * *"
-    - cron: "43 3 * * 1" # also saves the list, see the last job
+    - cron: "43 3 * * *" # also saves the day, see the last job
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,7 +39,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: projects
-          path: data/projects.json
+          path: |
+            data/*.json
+            README.md
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -57,23 +59,25 @@ jobs:
       - id: pages
         uses: actions/deploy-pages@v5
 
-  # Saves the list once a week. This also stops GitHub from pausing the schedule of a quiet repository.
+  # Saves the list and the numbers once a day, which builds up the history. This also stops GitHub from pausing the schedule of a quiet repository.
   save:
     needs: sync
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 3 * * 1'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 3 * * *'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
       - uses: actions/download-artifact@v8
         with:
           name: projects
-          path: data
       - run: |
-          git add data/projects.json
+          git add data README.md
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update the project list"
-          git push
+          git commit -m "Update the projects and the daily numbers"
+          git pull --rebase origin main
+          git push origin HEAD:main

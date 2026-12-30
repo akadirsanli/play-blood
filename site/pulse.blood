@@ -1,0 +1,188 @@
+/// The page that shows what is happening around the language.
+namespace site
+
+priv fn draw_stat(value: str, name: str, note: str, mut v: web.View<()>) {
+    v.div(class: "stat") { v =>
+        v.p(class: "stat__name") { v => v.text(name) }
+        v.p(class: "stat__n") { v => v.text(value) }
+        if !note.is_empty() { v.p(class: "stat__note") { v => v.text(note) } }
+    }
+}
+
+priv fn place_of(at: Place, p: core.Project) -> str {
+    if p.is_live() { at.link("/play/${p.slug()}/") } else { p.github() }
+}
+
+/// A ranked list of projects, each with one number.
+priv fn draw_ranking(at: Place, title: str, items: [core.Project], number: |core.Project| -> str, mut v: web.View<()>) {
+    v.section(class: "panel") { v =>
+        v.h2 { v => v.text(title) }
+        if items.is_empty() { v.p(class: "dim") { v => v.text("Nothing yet.") } }
+        v.el("ol", class: "ranks") { v =>
+            for p in items {
+                v.el("li") { v =>
+                    v.link(place_of(at, p), class: "rank") { v =>
+                        v.span(class: "rank__name") { v => v.text(p.name()) }
+                        v.span(class: "rank__n") { v => v.text(number(p)) }
+                        v.span(class: "rank__about") { v => v.text(p.about) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// The first ten projects in an order, leaving out those that `keep` refuses.
+priv fn top_ten(items: [core.Project], order: |core.Project, core.Project| -> std.Ordering, keep: |core.Project| -> bool) -> Vec<core.Project> {
+    let all: Vec<core.Project> = []
+    for p in items { if keep(p) { all.push(p.clone()) } }
+    all.sort_by(order)
+    let out: Vec<core.Project> = []
+    for i in 0..std.num.min(all.len(), 10) { out.push(all[i].clone()) }
+    out
+}
+
+/// The line under the site's header that sums up the day.
+priv fn draw_ticker(at: Place, p: core.Pulse, mut v: web.View<()>) {
+    if p.at.is_empty() { return }
+    v.link(at.link("/pulse/"), class: "ticker") { v =>
+        if p.releases.len() > 0 {
+            v.span { v => v.text("Blood ${p.releases[0].tag}, ${core.short_date(p.releases[0].at)}") }
+        }
+        v.span { v =>
+            v.text("${core.short_count(p.stars)} stars ")
+            v.el("b") { v => v.text("+${core.short_count(p.day)}") }
+        }
+        v.span { v =>
+            v.text("${core.grouped(p.projects)} projects ")
+            v.el("b") { v => v.text("+${core.grouped(p.new_day)}") }
+        }
+        v.span(class: "ticker__go") { v => v.text("in 24 hours. see the pulse →") }
+    }
+}
+
+priv fn add_pulse(mut s: web.build.Site, at: Place, items: [core.Project], p: core.Pulse, history: [core.Snapshot]) {
+    let about = "Daily numbers on the Blood programming language: stars, releases, commits, and the projects that are growing fastest."
+    let canonical = s.canonical("/pulse/")
+    let head = head_of(at, "Blood Pulse: daily stats of the Blood language", about, canonical, s.canonical("/social.png"))
+    let day = top_ten(items, { a, b => b.day.cmp(a.day) }, { x => x.day > 0 })
+    let week = top_ten(items, { a, b => b.week.cmp(a.week) }, { x => x.week > 0 })
+    let newest = top_ten(items, { a, b => if a.created == b.created { b.stars.cmp(a.stars) } else { std.text.cmp(b.created, a.created) } }, { x => x.is_live() })
+    let growth: Vec<core.Point> = []
+    for h in history { growth.push(core.Point { at: h.at[0..10].clone(), n: h.project_stars }) }
+    s.add_page("/pulse", head) { v =>
+        draw_top(at, mut v)
+        v.main(class: "home pulse") { v =>
+            v.header(class: "pulse__head") { v =>
+                v.h1(class: "poster") { v => v.text("Blood Pulse") }
+                v.p(class: "lead") { v => v.text("How the Blood language and everything built with it grew today.") }
+                v.p(class: "dim") { v => v.text("Measured on GitHub on ${core.short_date(p.at)} at ${p.at[11..16]} UTC. Updated every six hours.") }
+            }
+            v.div(class: "stats") { v =>
+                draw_stat(core.grouped(p.stars), "Stars on Blood", "+${core.short_count(p.day)} in 24 hours", mut v)
+                draw_stat(core.grouped(p.projects), "Projects written in Blood", "+${core.grouped(p.new_day)} in 24 hours", mut v)
+                draw_stat(core.grouped(p.playable), "Run in the browser", "", mut v)
+                draw_stat(core.grouped(p.owners), "Builders", "${core.short_count(p.project_stars)} stars earned", mut v)
+            }
+            v.div(class: "panels") { v =>
+                v.section(class: "panel panel--wide") { v =>
+                    v.h2 { v => v.text("Stars on the language") }
+                    v.p(class: "dim") { v => v.text("+${core.short_count(p.week)} in the last seven days") }
+                    draw_line(p.curve, "stars", mut v)
+                }
+                draw_ranking(at, "Rising in 24 hours", day, { x => "+${core.grouped(x.day)}" }, mut v)
+                draw_ranking(at, "Rising in 7 days", week, { x => "+${core.grouped(x.week)}" }, mut v)
+                draw_ranking(at, "Just launched", newest, { x => core.short_date(x.created) }, mut v)
+                v.section(class: "panel") { v =>
+                    v.h2 { v => v.text("New projects a day") }
+                    v.p(class: "dim") { v => v.text("${core.grouped(p.new_week)} in the last seven days") }
+                    draw_columns(p.born, "new projects", mut v)
+                }
+                v.section(class: "panel") { v =>
+                    v.h2 { v => v.text("Commits to the language") }
+                    v.p(class: "dim") { v => v.text("${core.grouped(p.merged)} pull requests merged in seven days") }
+                    draw_columns(p.commits, "commits", mut v)
+                }
+                v.section(class: "panel") { v =>
+                    v.h2 { v => v.text("What people build") }
+                    v.p(class: "dim") { v => v.text("Projects in each category") }
+                    draw_bars(p.categories, "Category", "projects", mut v)
+                }
+                if growth.len() >= 5 {
+                    v.section(class: "panel panel--wide") { v =>
+                        v.h2 { v => v.text("Stars on all projects together") }
+                        draw_line(growth, "stars", mut v)
+                    }
+                }
+                v.section(class: "panel") { v =>
+                    v.h2 { v => v.text("Releases of Blood") }
+                    v.el("ol", class: "ranks") { v =>
+                        for r in p.releases {
+                            v.el("li") { v =>
+                                v.link(r.url, class: "rank") { v =>
+                                    v.span(class: "rank__name") { v => v.text(r.tag) }
+                                    v.span(class: "rank__n") { v => v.text(core.short_date(r.at)) }
+                                }
+                            }
+                        }
+                    }
+                }
+                v.section(class: "panel") { v =>
+                    v.h2 { v => v.text("Most starred builders") }
+                    v.el("ol", class: "ranks") { v =>
+                        for b in p.builders {
+                            v.el("li") { v =>
+                                v.link("https://github.com/${b.name}", class: "rank") { v =>
+                                    v.span(class: "rank__name") { v => v.text(b.name) }
+                                    v.span(class: "rank__n") { v => v.text("★ ${core.short_count(b.stars)}") }
+                                    v.span(class: "rank__about") { v => v.text(if b.projects == 1 { "1 project" } else { "${b.projects} projects" }) }
+                                }
+                            }
+                        }
+                    }
+                }
+                v.section(class: "panel") { v =>
+                    v.h2 { v => v.text("Take it with you") }
+                    v.p { v => v.text("This card updates itself. Put it in your README, or follow new projects and releases by feed.") }
+                    v.el("img", class: "pulse__card") { v =>
+                        v.attr("src", at.link("/pulse.svg"))
+                        v.attr("alt", "Blood pulse card with today's numbers")
+                        v.attr("width", "840")
+                        v.attr("height", "300")
+                        v.attr("loading", "lazy")
+                    }
+                    v.div(class: "pulse__acts") { v =>
+                        v.el("button", class: "btn") { v =>
+                            v.attr("type", "button")
+                            v.tap(.Copy { text: "[![Blood pulse](${at.origin}${at.base}/pulse.svg)](${canonical})", done: "Copied" })
+                            v.text("Copy card")
+                        }
+                        v.link(at.link("/feed.xml"), class: "btn btn--line") { v => v.text("Feed") }
+                        v.link(at.link("/pulse.json"), class: "btn btn--line") { v => v.text("Data") }
+                    }
+                }
+            }
+        }
+        draw_foot(at, mut v)
+    }
+}
+
+/// An Atom feed of releases and of the newest live projects.
+priv fn feed(at: Place, items: [core.Project], p: core.Pulse) -> str {
+    let home = "${at.origin}${at.base}"
+    let entries: Vec<(str, str)> = []
+    for r in p.releases {
+        let url = web.escape_html(r.url)
+        entries.push((r.at.clone(), "<entry><title>Blood ${web.escape_html(r.tag)} is out</title><id>${url}</id><link href=\"${url}\"/><updated>${r.at}</updated><summary>A new release of the Blood language.</summary></entry>\n"))
+    }
+    for x in top_ten(items, { a, b => std.text.cmp(b.created, a.created) }, { x => x.is_live() && x.stars > 0 }) {
+        let url = "${home}/play/${x.slug()}/"
+        let time = "${x.created}T00:00:00Z"
+        entries.push((time.clone(), "<entry><title>${web.escape_html(x.name())} by ${web.escape_html(x.owner())}</title><id>${url}</id><link href=\"${url}\"/><updated>${time}</updated><summary>${web.escape_html(x.about)}</summary></entry>\n"))
+    }
+    entries.sort_by { a, b => std.text.cmp(b.0, a.0) }
+    let out = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\"><title>Play Blood</title><subtitle>New Blood releases and projects</subtitle><id>${home}/</id><link href=\"${home}/\"/><link rel=\"self\" href=\"${home}/feed.xml\"/><updated>${if p.at.is_empty() { "2026-12-30T00:00:00Z" } else { p.at.clone() }}</updated><author><name>Play Blood</name></author>\n"
+    for (_, e) in entries { out.push(e) }
+    out.push("</feed>\n")
+    out
+}

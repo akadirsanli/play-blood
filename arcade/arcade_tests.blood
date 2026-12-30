@@ -52,3 +52,13 @@ test "shuffle always moves to another playable project" {
     on(mut s, .Stop, mut cmds)
     assert !s.running
 }
+
+test "a shelf can be sorted without changing the big screen" {
+    let s = state()
+    let cmds = web.Cmds.new<Msg>()
+    s.projects[3].day = 9
+    let before = picked(s)
+    assert shown(s)[0].repo == "c/life"
+    on(mut s, .Sort(.Top), mut cmds)
+    assert shown(s)[0].repo == "a/doom" && picked(s) == before
+}

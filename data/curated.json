@@ -5,6 +5,7 @@
     "acifani/vita", "ilyasakin/blooddoom", "ilyasakin/bloodquake", "ananjaemin/bloodless-shave"
   ],
   "exclude": ["anomalyco/blood", "lusor-ai/lusor"],
+  "picks": [],
   "fixes": [
     {"repo": "ilyasakin/blooddoom", "kind": "play", "category": "Games"},
     {"repo": "ilyasakin/bloodquake", "kind": "play", "category": "Games"},
