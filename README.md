@@ -7,7 +7,7 @@
   <a href="https://github.com/akadirsanli/play-blood/issues/new?template=project.yml">Add a project</a>
 </p>
 
-Play Blood finds projects written in the [Blood programming language](https://github.com/anomalyco/blood) and lets you run them in your browser. There is nothing to install: pick a game, a shader or a tool, and it opens on the page.
+Play Blood finds projects written in the [Blood programming language](https://github.com/anomalyco/blood) and lets you run them in your browser. There is nothing to install: press **Shuffle**, or pick a game, a shader or a tool, and it opens on the page.
 
 - **Play now:** projects that run as WebAssembly in the browser.
 - **Live sites:** projects with a website you can look around in.
@@ -55,4 +55,4 @@ A fork works without changes: set **Settings → Pages → Source** to **GitHub 
 
 Play Blood is a community project and isn't affiliated with Anomaly. Listed projects belong to their authors and run on their own servers, inside a sandboxed frame. To have yours removed, open an issue.
 
-[MIT](LICENSE). The Bricolage Grotesque font is under the [Open Font License](static/fonts/OFL.txt).
+[MIT](LICENSE). The Anton and OpenMono fonts are under the Open Font License, see [`static/fonts`](static/fonts/).

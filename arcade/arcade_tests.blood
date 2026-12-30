@@ -37,10 +37,18 @@ test "official projects can be hidden" {
     assert !is_shown(s, s.projects[2])
 }
 
-test "the random button always opens a playable project" {
+test "shuffle always moves to another playable project" {
     let s = state()
     let cmds = web.Cmds.new<Msg>()
     on_mount(mut s, web.Env { seed: (7, 0) }, mut cmds)
     on(mut s, .Shuffle, mut cmds)
-    assert pick_url(s) == "/play-blood/play/c--life/"
+    assert !s.running && s.shuffled
+    for _i in 0..20u64 {
+        let before = s.pick
+        on(mut s, .Next, mut cmds)
+        assert s.running && s.pick != before
+        assert picked(s) is .Some(_)
+    }
+    on(mut s, .Stop, mut cmds)
+    assert !s.running
 }

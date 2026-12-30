@@ -25,11 +25,13 @@ pub struct State {
     /// Selected category, or empty for all of them.
     pub category: str = ""
     pub community: bool = false
-    /// Position in the playable projects that the random button opens.
+    /// Position, among the playable projects, of the one on the big screen.
     pub pick: u64 = 0
     /// Random number for the pick, and whether it has been used.
     pub seed: u64 = 0
     pub shuffled: bool = false
+    /// Whether the big screen runs the project or only shows its picture.
+    pub running: bool = false
 }
 
 pub enum Msg {
@@ -37,7 +39,12 @@ pub enum Msg {
     Open(Shelf)
     Pick(str)
     Community
+    /// Puts a random project on the big screen, without starting it.
     Shuffle
+    Start
+    Stop
+    /// Runs another random project.
+    Next
 }
 
 pub fn init(move p: Props) -> State {
@@ -54,11 +61,25 @@ pub fn on(mut s: State, move msg: Msg, mut _cmds: web.Cmds<Msg>) {
         .Pick(name) => { s.category = if s.category == name { "" } else { name } }
         .Community => { s.community = !s.community }
         .Shuffle => {
-            let n = count_kind(s.projects, .Play)
-            if n > 0 { s.pick = s.seed % n }
+            reshuffle(mut s)
             s.shuffled = true
         }
+        .Start => { s.running = true }
+        .Stop => { s.running = false }
+        .Next => {
+            reshuffle(mut s)
+            s.running = true
+        }
     }
+}
+
+/// Moves to a different playable project. `seed` steps through a 64-bit linear congruential sequence.
+@overflow(wrap)
+priv fn reshuffle(mut s: State) {
+    let n = count_kind(s.projects, .Play)
+    if n < 2 { return }
+    s.seed = s.seed * 6364136223846793005 + 1442695040888963407
+    s.pick = (s.pick + 1 + (s.seed >> 33) % (n - 1)) % n
 }
 
 pub fn on_mount(mut s: State, env: web.Env, mut _cmds: web.Cmds<Msg>) {
@@ -69,6 +90,8 @@ pub fn on_mount(mut s: State, env: web.Env, mut _cmds: web.Cmds<Msg>) {
 /// only adopts the server's HTML, and would leave the old link in place.
 pub fn listen(s: State, mut sub: web.Subs<Msg>) {
     if !s.shuffled { sub.after("shuffle", std.time.millis(1), .Shuffle) }
+    sub.shortcut("r", .Next)
+    sub.shortcut("Escape", .Stop, prevent: false)
 }
 
 pub fn count_kind(items: [core.Project], kind: core.Kind) -> u64 {
@@ -87,16 +110,16 @@ priv fn kind_of(shelf: Shelf) -> core.Kind {
     }
 }
 
-/// Address of the random pick.
-pub fn pick_url(s: State) -> str {
+/// The project on the big screen.
+pub fn picked(s: State) -> Option<core.Project> {
     let at: u64 = 0
     for p in s.projects {
         if p.kind is .Play {
-            if at == s.pick { return "${s.base}/play/${p.slug()}/" }
+            if at == s.pick { return .Some(p.clone()) }
             at += 1
         }
     }
-    "${s.base}/"
+    .None
 }
 
 /// Whether a project is on screen. A search looks at every shelf.
@@ -122,7 +145,7 @@ priv fn draw_card(s: State, p: core.Project, mut v: web.View<Msg>) {
     let live = p.is_live()
     let slug = p.slug()
     let href = if live { "${s.base}/play/${slug}/" } else { p.github() }
-    v.link(href, key: slug, class: if live { "card" } else { "card card--native" }) { v =>
+    v.link(href, key: slug, class: "card") { v =>
         v.div(class: "card__screen") { v =>
             // The name stays behind the picture, so a missing picture is still a cover.
             v.span(class: "card__cover", decorative: true) { v => v.text(p.name()) }
@@ -151,13 +174,69 @@ priv fn draw_card(s: State, p: core.Project, mut v: web.View<Msg>) {
     }
 }
 
+priv fn draw_shot(s: State, p: core.Project, cls: str, mut v: web.View<Msg>) {
+    let key = "shot-${p.slug()}"
+    v.el("img", key: key, class: cls) { v =>
+        v.attr("src", "${s.base}/shots/${p.slug()}.webp")
+        v.attr("alt", "")
+        v.attr("width", "1120")
+        v.attr("height", "700")
+    }
+}
+
+/// The big screen: one playable project that runs without leaving the page.
+priv fn draw_stage(s: State, mut v: web.View<Msg>) {
+    let .Some(p) = picked(s) else { return }
+    let name = p.name()
+    v.section(class: "cabinet", label: "Now playing") { v =>
+        v.div(class: "cabinet__screen") { v =>
+            if s.running {
+                core.draw_frame(p, mut v)
+            } else {
+                if p.shot { draw_shot(s, p, "cabinet__shot", mut v) }
+                let start = "Play ${name}"
+                v.button("start", start, .Start, class: "cabinet__start")
+            }
+        }
+        v.div(class: "cabinet__bar") { v =>
+            v.p(class: "cabinet__name") { v =>
+                v.text(name)
+                v.span(class: "dim") { v => v.text(" by ${p.owner()}") }
+            }
+            v.div(class: "cabinet__keys") { v =>
+                if s.running { v.button("stop", "Stop", .Stop, class: "key") }
+                v.link("${s.base}/play/${p.slug()}/", key: "full", class: "key") { v => v.text("Full page") }
+                v.button("next", "Shuffle", .Next, class: "key key--hot", title: "Press R to shuffle")
+            }
+        }
+    }
+}
+
+priv fn stamp(text: str, mut v: web.View<Msg>) {
+    v.el("mark", class: "stamp") { v => v.text(text) }
+}
+
+priv fn draw_hero(s: State, mut v: web.View<Msg>) {
+    let live = count_kind(s.projects, .Play) + count_kind(s.projects, .Site)
+    v.section(class: "hero") { v =>
+        v.div(class: "hero__say") { v =>
+            v.h1(class: "poster") { v => v.text("Play Blood") }
+            v.p(class: "lead") { v =>
+                stamp("${live} projects", mut v)
+                v.text(" written in the Blood programming language. nothing to install, they all open ")
+                stamp("right here", mut v)
+            }
+            v.p(class: "dim") { v => v.text("the list updates itself every six hours.") }
+        }
+        draw_stage(s, mut v)
+    }
+}
+
 pub fn draw(s: State, mut v: web.View<Msg>) {
     let searching = !s.query.trim().is_empty()
     v.div(class: "arcade") { v =>
-        v.div(class: "controls") { v =>
-            v.link(pick_url(s), key: "random", class: "random") { v => v.text("Play something random") }
-            v.field("q", "Search projects", s.query, kind: .Search, class: "search", placeholder: "Search all projects", autocomplete: "off") { move q => .Search(move q) }
-        }
+        draw_hero(s, mut v)
+        v.field("q", "Search projects", s.query, kind: .Search, class: "search", placeholder: "search all projects", autocomplete: "off") { move q => .Search(move q) }
         v.div(class: "shelves", role: "group", label: "Shelves") { v =>
             shelf_button(s, .Play, "s-play", "Play now", mut v)
             shelf_button(s, .Site, "s-site", "Live sites", mut v)

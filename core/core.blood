@@ -200,3 +200,15 @@ pub fn short_count(n: u64) -> str {
     if tenths % 10 == 0 || tenths >= 1000 { return "${tenths / 10}k" }
     "${tenths / 10}.${tenths % 10}k"
 }
+
+/// Draws the frame that runs a project. The sandbox stops it from taking over the tab.
+pub fn draw_frame<M>(p: Project, mut v: web.View<M>) {
+    let name = p.name()
+    let key = "run-${p.slug()}"
+    v.el("iframe", key: key, class: "stage__frame", title: name) { v =>
+        v.attr("src", p.url)
+        v.attr("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-modals allow-downloads")
+        v.attr("allow", "fullscreen; autoplay; gamepad; clipboard-write; cross-origin-isolated")
+        v.attr("referrerpolicy", "strict-origin-when-cross-origin")
+    }
+}

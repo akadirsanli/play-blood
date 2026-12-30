@@ -25,17 +25,31 @@ priv fn head_of(at: Place, title: str, about: str, canonical: str, image: str) -
     web.Head {
         title, description: about, canonical,
         icons: web.Icons { svg: at.link("/favicon.svg") },
-        color_scheme: "light",
-        theme_color: "#efe6d5",
+        color_scheme: "dark",
+        theme_color: "#0a0a0a",
         styles: [at.css.clone()],
-        preload_fonts: [at.link("/fonts/bricolage.woff2")],
+        preload_fonts: [at.link("/fonts/anton.woff2"), at.link("/fonts/openmono-regular-latin.woff2")],
         social: web.Social { card: .LargeImage, site_name: TITLE, image: image.clone() },
     }
 }
 
+/// Rough ink edges, used by the poster lettering and the stamps.
+priv const INK: str = """
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".03 .04" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter><filter id="stamp" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".06 .09" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></svg>
+"""
+
 priv fn draw_top(at: Place, mut v: web.View<()>) {
+    v.html(web.Html.trusted(INK))
     v.header(class: "top") { v =>
-        v.link(at.link("/"), class: "logo") { v => v.text(TITLE) }
+        v.link(at.link("/"), class: "logo") { v =>
+            v.el("img") { v =>
+                v.attr("src", at.link("/favicon.svg"))
+                v.attr("alt", "")
+                v.attr("width", "22")
+                v.attr("height", "22")
+            }
+            v.text(TITLE)
+        }
         v.nav(class: "top__nav", label: "Site") { v =>
             v.link(at.submit()) { v => v.text("Add a project") }
             v.link(at.github()) { v => v.text("Star on GitHub") }
@@ -58,14 +72,9 @@ priv fn add_home(mut s: web.build.Site, at: Place, items: [core.Project], wasm: 
     let canonical = s.canonical("/")
     let head = head_of(at, "Play Blood: run Blood projects in your browser", TAGLINE, canonical, s.canonical("/social.png"))
     let props = arcade.Props { projects: items.to_vec(), base: at.base.clone() }
-    let live = arcade.count_kind(items, .Play) + arcade.count_kind(items, .Site)
     s.add_page("/", head) { v =>
         draw_top(at, mut v)
         v.main(class: "home") { v =>
-            v.section(class: "hero") { v =>
-                v.h1 { v => v.text("Don’t read about Blood. Play it.") }
-                v.p { v => v.text("${live} projects written in the Blood programming language that open right here, with nothing to install. The list updates itself every six hours.") }
-            }
             v.mount(arcade.app().with(props.clone()), src: wasm, build_id: "1", boot: .Eager)
             v.section(class: "join") { v =>
                 v.h2 { v => v.text("Built something in Blood?") }
@@ -117,12 +126,7 @@ priv fn add_player(mut s: web.build.Site, at: Place, p: core.Project, next: core
             }
             v.div(class: "stage") { v =>
                 v.p(class: "stage__wait") { v => v.text("Loading ${name}. If nothing appears, use “Open original”.") }
-                v.el("iframe", class: "stage__frame", title: name) { v =>
-                    v.attr("src", p.url)
-                    v.attr("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-modals allow-downloads")
-                    v.attr("allow", "fullscreen; autoplay; gamepad; clipboard-write; cross-origin-isolated")
-                    v.attr("referrerpolicy", "strict-origin-when-cross-origin")
-                }
+                core.draw_frame(p, mut v)
                 mode_button("btn when-wide", "normal", "Exit full view", mut v)
             }
             v.section(class: "about") { v =>
@@ -152,8 +156,8 @@ priv fn add_missing(mut s: web.build.Site, at: Place) {
     s.add_page("/404.html", head) { v =>
         draw_top(at, mut v)
         v.main(class: "home") { v =>
-            v.section(class: "hero") { v =>
-                v.h1 { v => v.text("That project isn’t here.") }
+            v.section(class: "lost") { v =>
+                v.h1(class: "poster") { v => v.text("That project isn’t here.") }
                 v.p { v => v.text("It may have moved or gone offline since you got the link.") }
                 v.link(at.link("/"), class: "btn") { v => v.text("See all projects") }
             }
