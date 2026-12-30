@@ -91,13 +91,25 @@ pub fn words_of(text: str) -> str {
 /// Picks a category from the repository name and description.
 pub fn categorize(text: str) -> str {
     let t = words_of(text)
-    if has_any(t, [" game", " doom ", " quake ", " minecraft ", " arcade ", " chess ", " tetris ", " sudoku "]) { return "Games" }
+    if has_any(t, [
+        " game", " doom ", " quake ", " minecraft ", " arcade ", " chess ", " tetris ", " sudoku ", " minesweeper ", " 2048 ",
+        " shooter ", " fps ", " rts ", " rpg ", " roguelite ", " roguelike ", " platformer ", " pinball ", " endless runner ",
+        " battle royale ", " metroidvania ", " tower defense ", " maze ", " road combat ",
+    ]) { return "Games" }
     if has_any(t, [" pdf", " document", " markdown ", " office ", " spreadsheet", " word ", " slides "]) { return "Documents" }
     if has_any(t, [" llm", " ai ", " agent", " gpt ", " whisper ", " inference ", " llama", " mcp ", " speech "]) { return "AI" }
     if has_any(t, [" 3d ", " 2d ", " shader", " render", " graphics ", " physics ", " video ", " film ", " image", " animation", " webgpu ", " metal ", " gpu ", " pixel ", " chart", " motion "]) { return "Graphics" }
     if has_any(t, [" browser ", " web ", " website ", " http ", " html ", " wasm ", " webassembly "]) { return "Web" }
     if has_any(t, [" library ", " cli ", " compiler ", " parser ", " database ", " sql ", " framework ", " runtime ", " engine ", " package ", " packages ", " linter ", " editor ", " developer ", " bindings ", " toolkit "]) { return "Dev tools" }
     "Apps"
+}
+
+/// Whether the description is of a program for a computer or phone, with no word about running in a browser.
+/// The live page of such a project is its product page, even when that page loads WebAssembly.
+pub fn is_installed(text: str) -> bool {
+    let t = words_of(text)
+    has_any(t, [" macos ", " mac ", " iphone ", " ios ", " android ", " linux ", " windows ", " wayland "])
+        && !has_any(t, [" browser", " web ", " website ", " wasm ", " webassembly ", " webgpu ", " webgl", " online ", " demo", " play", " game"])
 }
 
 /// Whether a repository found by a broad search is really a Blood project.

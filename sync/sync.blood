@@ -240,6 +240,9 @@ priv fn run() needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Env } 
     for k in 0..sources.len() {
         if core.runs_wasm(sources[k]) && !answers_island(answers, probed, script_of[k]) { items[script_of[k]].kind = .Play }
     }
+    for i in 0..items.len() {
+        if items[i].kind is .Play && core.is_installed("${items[i].repo} ${items[i].about}") { items[i].kind = .Site }
+    }
     for x in curated.fixes {
         if x.kind is .Some(kind) {
             for i in 0..items.len() {

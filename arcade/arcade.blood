@@ -76,7 +76,7 @@ pub fn on(mut s: State, move msg: Msg, mut _cmds: web.Cmds<Msg>) {
 /// Moves to a different playable project. `seed` steps through a 64-bit linear congruential sequence.
 @overflow(wrap)
 priv fn reshuffle(mut s: State) {
-    let n = count_kind(s.projects, .Play)
+    let n = pool(s).len()
     if n < 2 { return }
     s.seed = s.seed * 6364136223846793005 + 1442695040888963407
     s.pick = (s.pick + 1 + (s.seed >> 33) % (n - 1)) % n
@@ -110,16 +110,23 @@ priv fn kind_of(shelf: Shelf) -> core.Kind {
     }
 }
 
-/// The project on the big screen.
-pub fn picked(s: State) -> Option<core.Project> {
-    let at: u64 = 0
+/// What the big screen chooses from: games and graphics, or everything playable when there are none.
+priv fn pool(s: State) -> Vec<core.Project> {
+    let all: Vec<core.Project> = []
+    let fun: Vec<core.Project> = []
     for p in s.projects {
         if p.kind is .Play {
-            if at == s.pick { return .Some(p.clone()) }
-            at += 1
+            all.push(p.clone())
+            if p.category == "Games" || p.category == "Graphics" { fun.push(p.clone()) }
         }
     }
-    .None
+    if fun.is_empty() { all } else { fun }
+}
+
+/// The project on the big screen.
+pub fn picked(s: State) -> Option<core.Project> {
+    let of = pool(s)
+    if s.pick < of.len() { .Some(of[s.pick].clone()) } else { .None }
 }
 
 /// Whether a project is on screen. A search looks at every shelf.

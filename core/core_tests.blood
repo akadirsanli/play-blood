@@ -50,4 +50,12 @@ test "categories match whole words" {
     assert categorize("DOOM .wad engine in pure Blood") == "Games"
     assert categorize("Fast HTML-to-PDF engine") == "Documents"
     assert categorize("Sends mail") == "Apps"
+    assert categorize("A side-scrolling planet-defence shooter") == "Games"
+    assert categorize("Local model runner") == "Apps"
+}
+
+test "a desktop app is not playable on its product page" {
+    assert is_installed("A native macOS disk explorer built with Blood and Metal")
+    assert !is_installed("Endless runner (macOS Metal, Browser WebGL2)")
+    assert !is_installed("Fast PDF engine")
 }
