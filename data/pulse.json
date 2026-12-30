@@ -1,0 +1,287 @@
+{
+  "at": "2026-12-30T19:21:52Z",
+  "stars": 27863,
+  "day": 0,
+  "week": 0,
+  "forks": 1348,
+  "issues": 3815,
+  "pulls": 326,
+  "merged": 6621,
+  "releases": [
+    {
+      "tag": "v0.0.28",
+      "at": "2026-12-30T09:29:24Z",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.28"
+    },
+    {
+      "tag": "v0.0.27",
+      "at": "2026-12-30T03:19:07Z",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.27"
+    },
+    {
+      "tag": "v0.0.26",
+      "at": "2026-12-28T19:13:20Z",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.26"
+    },
+    {
+      "tag": "v0.0.25",
+      "at": "2026-12-27T06:47:00Z",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.25"
+    },
+    {
+      "tag": "v0.0.24",
+      "at": "2026-12-26T19:17:25Z",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.24"
+    },
+    {
+      "tag": "v0.0.23",
+      "at": "2026-12-25T08:48:55Z",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.23"
+    },
+    {
+      "tag": "v0.0.22",
+      "at": "2026-12-24T05:33:25Z",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.22"
+    },
+    {
+      "tag": "v0.0.21",
+      "at": "2026-12-23T22:05:32Z",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.21"
+    },
+    {
+      "tag": "v0.0.20",
+      "at": "2026-12-23T16:02:57Z",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.20"
+    },
+    {
+      "tag": "v0.0.19",
+      "at": "2026-12-22T20:38:16Z",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.19"
+    }
+  ],
+  "commits": [
+    {
+      "at": "2026-12-17",
+      "n": 0
+    },
+    {
+      "at": "2026-12-18",
+      "n": 0
+    },
+    {
+      "at": "2026-12-19",
+      "n": 0
+    },
+    {
+      "at": "2026-12-20",
+      "n": 0
+    },
+    {
+      "at": "2026-12-21",
+      "n": 0
+    },
+    {
+      "at": "2026-12-22",
+      "n": 34
+    },
+    {
+      "at": "2026-12-23",
+      "n": 1239
+    },
+    {
+      "at": "2026-12-24",
+      "n": 965
+    },
+    {
+      "at": "2026-12-25",
+      "n": 947
+    },
+    {
+      "at": "2026-12-26",
+      "n": 959
+    },
+    {
+      "at": "2026-12-27",
+      "n": 895
+    },
+    {
+      "at": "2026-12-28",
+      "n": 505
+    },
+    {
+      "at": "2026-12-29",
+      "n": 721
+    },
+    {
+      "at": "2026-12-30",
+      "n": 410
+    }
+  ],
+  "curve": [],
+  "projects": 1606,
+  "playable": 189,
+  "owners": 1155,
+  "project_stars": 28690,
+  "new_day": 236,
+  "new_week": 1313,
+  "born": [
+    {
+      "at": "2026-12-12",
+      "n": 1
+    },
+    {
+      "at": "2026-12-13",
+      "n": 6
+    },
+    {
+      "at": "2026-12-14",
+      "n": 4
+    },
+    {
+      "at": "2026-12-15",
+      "n": 3
+    },
+    {
+      "at": "2026-12-16",
+      "n": 2
+    },
+    {
+      "at": "2026-12-17",
+      "n": 0
+    },
+    {
+      "at": "2026-12-18",
+      "n": 1
+    },
+    {
+      "at": "2026-12-19",
+      "n": 2
+    },
+    {
+      "at": "2026-12-20",
+      "n": 1
+    },
+    {
+      "at": "2026-12-21",
+      "n": 10
+    },
+    {
+      "at": "2026-12-22",
+      "n": 40
+    },
+    {
+      "at": "2026-12-23",
+      "n": 235
+    },
+    {
+      "at": "2026-12-24",
+      "n": 160
+    },
+    {
+      "at": "2026-12-25",
+      "n": 161
+    },
+    {
+      "at": "2026-12-26",
+      "n": 183
+    },
+    {
+      "at": "2026-12-27",
+      "n": 182
+    },
+    {
+      "at": "2026-12-28",
+      "n": 188
+    },
+    {
+      "at": "2026-12-29",
+      "n": 201
+    },
+    {
+      "at": "2026-12-30",
+      "n": 183
+    }
+  ],
+  "categories": [
+    {
+      "at": "Apps",
+      "n": 595
+    },
+    {
+      "at": "AI",
+      "n": 236
+    },
+    {
+      "at": "Dev tools",
+      "n": 198
+    },
+    {
+      "at": "Games",
+      "n": 197
+    },
+    {
+      "at": "Web",
+      "n": 193
+    },
+    {
+      "at": "Graphics",
+      "n": 129
+    },
+    {
+      "at": "Documents",
+      "n": 58
+    }
+  ],
+  "builders": [
+    {
+      "name": "anomalyco",
+      "projects": 10,
+      "stars": 9307
+    },
+    {
+      "name": "context-dot-dev",
+      "projects": 1,
+      "stars": 5431
+    },
+    {
+      "name": "erkamyaman",
+      "projects": 2,
+      "stars": 653
+    },
+    {
+      "name": "samueljcook",
+      "projects": 1,
+      "stars": 510
+    },
+    {
+      "name": "s-kris",
+      "projects": 1,
+      "stars": 508
+    },
+    {
+      "name": "Heman10x-NGU",
+      "projects": 3,
+      "stars": 479
+    },
+    {
+      "name": "Dafenxz0",
+      "projects": 1,
+      "stars": 461
+    },
+    {
+      "name": "cyriltovena",
+      "projects": 1,
+      "stars": 458
+    },
+    {
+      "name": "awesamarth",
+      "projects": 1,
+      "stars": 404
+    },
+    {
+      "name": "UrosNikolic",
+      "projects": 1,
+      "stars": 379
+    }
+  ]
+}
