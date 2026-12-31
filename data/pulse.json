@@ -1,12 +1,13 @@
 {
-  "at": "2026-12-30T19:21:52Z",
-  "stars": 27863,
+  "at": "2026-12-31T11:35:54Z",
+  "since": "2026-12-30T19:21:52Z",
+  "stars": 30575,
   "day": 0,
   "week": 0,
-  "forks": 1348,
-  "issues": 3815,
-  "pulls": 326,
-  "merged": 6621,
+  "forks": 1509,
+  "issues": 3854,
+  "pulls": 364,
+  "merged": 5765,
   "releases": [
     {
       "tag": "v0.0.28",
@@ -61,26 +62,6 @@
   ],
   "commits": [
     {
-      "at": "2026-12-17",
-      "n": 0
-    },
-    {
-      "at": "2026-12-18",
-      "n": 0
-    },
-    {
-      "at": "2026-12-19",
-      "n": 0
-    },
-    {
-      "at": "2026-12-20",
-      "n": 0
-    },
-    {
-      "at": "2026-12-21",
-      "n": 0
-    },
-    {
       "at": "2026-12-22",
       "n": 34
     },
@@ -114,16 +95,30 @@
     },
     {
       "at": "2026-12-30",
-      "n": 410
+      "n": 539
+    },
+    {
+      "at": "2026-12-31",
+      "n": 253
     }
   ],
-  "curve": [],
-  "projects": 1606,
-  "playable": 189,
-  "owners": 1155,
-  "project_stars": 28690,
-  "new_day": 236,
-  "new_week": 1313,
+  "curve": [
+    {
+      "at": "2026-12-30",
+      "n": 27863
+    },
+    {
+      "at": "2026-12-31",
+      "n": 30575
+    }
+  ],
+  "projects": 1624,
+  "playable": 191,
+  "owners": 1183,
+  "project_stars": 32030,
+  "size": 20941223,
+  "new_day": 169,
+  "new_week": 1216,
   "born": [
     {
       "at": "2026-12-12",
@@ -143,7 +138,7 @@
     },
     {
       "at": "2026-12-16",
-      "n": 2
+      "n": 1
     },
     {
       "at": "2026-12-17",
@@ -155,7 +150,7 @@
     },
     {
       "at": "2026-12-19",
-      "n": 2
+      "n": 3
     },
     {
       "at": "2026-12-20",
@@ -167,121 +162,133 @@
     },
     {
       "at": "2026-12-22",
-      "n": 40
+      "n": 38
     },
     {
       "at": "2026-12-23",
-      "n": 235
+      "n": 226
     },
     {
       "at": "2026-12-24",
-      "n": 160
+      "n": 149
     },
     {
       "at": "2026-12-25",
-      "n": 161
+      "n": 155
     },
     {
       "at": "2026-12-26",
-      "n": 183
+      "n": 167
     },
     {
       "at": "2026-12-27",
-      "n": 182
+      "n": 165
     },
     {
       "at": "2026-12-28",
-      "n": 188
+      "n": 182
     },
     {
       "at": "2026-12-29",
-      "n": 201
+      "n": 190
     },
     {
       "at": "2026-12-30",
-      "n": 183
+      "n": 210
+    },
+    {
+      "at": "2026-12-31",
+      "n": 65
     }
   ],
   "categories": [
     {
       "at": "Apps",
-      "n": 595
+      "n": 562
     },
     {
       "at": "AI",
-      "n": 236
-    },
-    {
-      "at": "Dev tools",
-      "n": 198
+      "n": 242
     },
     {
       "at": "Games",
-      "n": 197
+      "n": 196
     },
     {
       "at": "Web",
-      "n": 193
+      "n": 191
+    },
+    {
+      "at": "Dev tools",
+      "n": 181
     },
     {
       "at": "Graphics",
-      "n": 129
+      "n": 131
     },
     {
       "at": "Documents",
       "n": 58
+    },
+    {
+      "at": "Music",
+      "n": 35
+    },
+    {
+      "at": "Learn",
+      "n": 28
     }
   ],
   "builders": [
     {
       "name": "anomalyco",
-      "projects": 10,
-      "stars": 9307
+      "projects": 11,
+      "stars": 10110
     },
     {
       "name": "context-dot-dev",
       "projects": 1,
-      "stars": 5431
+      "stars": 5719
     },
     {
       "name": "erkamyaman",
       "projects": 2,
-      "stars": 653
-    },
-    {
-      "name": "samueljcook",
-      "projects": 1,
-      "stars": 510
-    },
-    {
-      "name": "s-kris",
-      "projects": 1,
-      "stars": 508
-    },
-    {
-      "name": "Heman10x-NGU",
-      "projects": 3,
-      "stars": 479
+      "stars": 695
     },
     {
       "name": "Dafenxz0",
       "projects": 1,
-      "stars": 461
+      "stars": 667
+    },
+    {
+      "name": "s-kris",
+      "projects": 1,
+      "stars": 645
+    },
+    {
+      "name": "Heman10x-NGU",
+      "projects": 3,
+      "stars": 543
+    },
+    {
+      "name": "samueljcook",
+      "projects": 1,
+      "stars": 512
     },
     {
       "name": "cyriltovena",
       "projects": 1,
-      "stars": 458
+      "stars": 495
     },
     {
       "name": "awesamarth",
       "projects": 1,
-      "stars": 404
+      "stars": 431
     },
     {
-      "name": "UrosNikolic",
+      "name": "bikinmotion",
       "projects": 1,
-      "stars": 379
+      "stars": 415
     }
   ]
 }
