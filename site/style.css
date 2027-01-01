@@ -155,6 +155,7 @@ h1, h2, h3, p { margin: 0; }
 .stat__name { color: var(--dim); }
 .stat__n { color: var(--ink); font-size: clamp(1.7rem, 2.9vw, 2.6rem); font-weight: 700; line-height: 1.2; }
 .stat__note { color: var(--hot); }
+[hidden] { display: none !important; }
 .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem clamp(1.5rem, 3vw, 3rem); padding-top: 3rem; }
 .panel { min-width: 0; }
 .panel--wide { grid-column: 1 / -1; }

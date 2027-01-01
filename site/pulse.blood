@@ -172,6 +172,10 @@ priv fn add_pulse(mut s: web.build.Site, at: Place, items: [core.Project], p: co
                     }
                 }
             }
+            v.div(class: "panels") { v =>
+                v.attr("data-visit-stats", at.base)
+                v.attr("hidden", "")
+            }
         }
         draw_foot(at, mut v)
     }

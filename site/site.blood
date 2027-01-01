@@ -58,6 +58,14 @@ fn draw_top(at: Place, mut v: web.View<()>) {
     }
 }
 
+/// Loads the visit counter.
+fn draw_counter(at: Place, mut v: web.View<()>) {
+    v.el("script") { v =>
+        v.attr("src", at.link("/count.js"))
+        v.attr("defer", "")
+    }
+}
+
 fn draw_foot(at: Place, mut v: web.View<()>) {
     v.footer(class: "foot") { v =>
         v.p { v => v.text("A community site, not affiliated with Anomaly. Projects belong to their authors and run on their own servers.") }
@@ -66,8 +74,13 @@ fn draw_foot(at: Place, mut v: web.View<()>) {
             v.link(at.link("/feed.xml")) { v => v.text("Feed") }
             v.link(at.link("/projects.json")) { v => v.text("Data as JSON") }
             v.link(at.github()) { v => v.text("Source, in Blood") }
+            v.span { v =>
+                v.attr("data-visits", "")
+                v.attr("hidden", "")
+            }
         }
     }
+    draw_counter(at, mut v)
 }
 
 priv fn add_home(mut s: web.build.Site, at: Place, items: [core.Project], pulse: core.Pulse, wasm: str) {
@@ -141,6 +154,10 @@ priv fn add_player(mut s: web.build.Site, at: Place, p: core.Project, next: core
                         let stars = "★ ${core.grouped(p.stars)} stars"
                         v.span { v => v.text(stars) }
                         if p.size > 0 { v.span { v => v.text("${core.short_size(p.size)} repository") } }
+                        v.span { v =>
+                            v.attr("data-opens", p.slug())
+                            v.attr("hidden", "")
+                        }
                         v.span { v => v.text("since ${core.short_date(p.created)}, ${p.created[0..4]}") }
                     }
                 }
@@ -180,6 +197,7 @@ priv fn add_player(mut s: web.build.Site, at: Place, p: core.Project, next: core
                 }
             }
         }
+        draw_counter(at, mut v)
     }
 }
 

@@ -71,7 +71,7 @@ Every project page has a **Copy badge** button for your README:
 | [`arcade`](arcade/) | The home page: live screen, search, filters and sorting, compiled to WebAssembly |
 | [`site`](site/) | Draws the pages, the charts and the feed, and writes them to `dist/` |
 
-The only JavaScript is the small runtime of [`blood-web`](https://github.com/anomalyco/blood-web), kept unchanged in [`vendor/js`](vendor/js/). GitHub Actions runs everything, and GitHub Pages hosts the result.
+The JavaScript is the small runtime of [`blood-web`](https://github.com/anomalyco/blood-web), kept unchanged in [`vendor/js`](vendor/js/), and the [visit counter](counter/worker.js). The counter keeps daily totals of pages, sources, countries and device types, without cookies, IP addresses or visitor ids. GitHub Actions runs everything, and GitHub Pages hosts the result.
 
 ## Build it yourself
 
