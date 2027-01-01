@@ -1,14 +1,24 @@
 {
-  "at": "2026-12-31T11:35:54Z",
+  "at": "2027-01-01T11:51:25Z",
   "since": "2026-12-30T19:21:52Z",
-  "stars": 30575,
-  "day": 0,
+  "stars": 33749,
+  "day": 3131,
   "week": 0,
-  "forks": 1509,
-  "issues": 3854,
-  "pulls": 364,
-  "merged": 5765,
+  "forks": 1729,
+  "issues": 3307,
+  "pulls": 371,
+  "merged": 5364,
   "releases": [
+    {
+      "tag": "v0.0.30",
+      "at": "2027-01-01T02:42:17Z",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.30"
+    },
+    {
+      "tag": "v0.0.29",
+      "at": "2026-12-31T20:45:43Z",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.29"
+    },
     {
       "tag": "v0.0.28",
       "at": "2026-12-30T09:29:24Z",
@@ -99,7 +109,11 @@
     },
     {
       "at": "2026-12-31",
-      "n": 253
+      "n": 468
+    },
+    {
+      "at": "2027-01-01",
+      "n": 337
     }
   ],
   "curve": [
@@ -110,15 +124,19 @@
     {
       "at": "2026-12-31",
       "n": 30575
+    },
+    {
+      "at": "2027-01-01",
+      "n": 33749
     }
   ],
-  "projects": 1624,
-  "playable": 191,
-  "owners": 1183,
-  "project_stars": 32030,
-  "size": 20941223,
-  "new_day": 169,
-  "new_week": 1216,
+  "projects": 1670,
+  "playable": 197,
+  "owners": 1239,
+  "project_stars": 38471,
+  "size": 27651158,
+  "new_day": 111,
+  "new_week": 1154,
   "born": [
     {
       "at": "2026-12-12",
@@ -126,11 +144,11 @@
     },
     {
       "at": "2026-12-13",
-      "n": 6
+      "n": 5
     },
     {
       "at": "2026-12-14",
-      "n": 4
+      "n": 3
     },
     {
       "at": "2026-12-15",
@@ -154,65 +172,69 @@
     },
     {
       "at": "2026-12-20",
-      "n": 1
+      "n": 0
     },
     {
       "at": "2026-12-21",
-      "n": 10
+      "n": 8
     },
     {
       "at": "2026-12-22",
-      "n": 38
+      "n": 36
     },
     {
       "at": "2026-12-23",
-      "n": 226
+      "n": 214
     },
     {
       "at": "2026-12-24",
-      "n": 149
+      "n": 138
     },
     {
       "at": "2026-12-25",
-      "n": 155
+      "n": 144
     },
     {
       "at": "2026-12-26",
-      "n": 167
+      "n": 149
     },
     {
       "at": "2026-12-27",
-      "n": 165
+      "n": 159
     },
     {
       "at": "2026-12-28",
-      "n": 182
+      "n": 170
     },
     {
       "at": "2026-12-29",
-      "n": 190
+      "n": 176
     },
     {
       "at": "2026-12-30",
-      "n": 210
+      "n": 216
     },
     {
       "at": "2026-12-31",
-      "n": 65
+      "n": 144
+    },
+    {
+      "at": "2027-01-01",
+      "n": 44
     }
   ],
   "categories": [
     {
       "at": "Apps",
-      "n": 562
+      "n": 587
     },
     {
       "at": "AI",
-      "n": 242
+      "n": 249
     },
     {
       "at": "Games",
-      "n": 196
+      "n": 199
     },
     {
       "at": "Web",
@@ -220,75 +242,75 @@
     },
     {
       "at": "Dev tools",
-      "n": 181
+      "n": 180
     },
     {
       "at": "Graphics",
-      "n": 131
+      "n": 135
     },
     {
       "at": "Documents",
-      "n": 58
+      "n": 59
     },
     {
       "at": "Music",
-      "n": 35
+      "n": 36
     },
     {
       "at": "Learn",
-      "n": 28
+      "n": 34
     }
   ],
   "builders": [
     {
       "name": "anomalyco",
-      "projects": 11,
-      "stars": 10110
+      "projects": 12,
+      "stars": 11337
     },
     {
       "name": "context-dot-dev",
       "projects": 1,
-      "stars": 5719
+      "stars": 6079
     },
     {
-      "name": "erkamyaman",
-      "projects": 2,
-      "stars": 695
+      "name": "py2many",
+      "projects": 1,
+      "stars": 1362
     },
     {
       "name": "Dafenxz0",
       "projects": 1,
-      "stars": 667
+      "stars": 938
     },
     {
       "name": "s-kris",
       "projects": 1,
-      "stars": 645
+      "stars": 774
+    },
+    {
+      "name": "erkamyaman",
+      "projects": 2,
+      "stars": 769
     },
     {
       "name": "Heman10x-NGU",
-      "projects": 3,
-      "stars": 543
-    },
-    {
-      "name": "samueljcook",
-      "projects": 1,
-      "stars": 512
+      "projects": 4,
+      "stars": 648
     },
     {
       "name": "cyriltovena",
       "projects": 1,
-      "stars": 495
-    },
-    {
-      "name": "awesamarth",
-      "projects": 1,
-      "stars": 431
+      "stars": 554
     },
     {
       "name": "bikinmotion",
       "projects": 1,
-      "stars": 415
+      "stars": 515
+    },
+    {
+      "name": "samueljcook",
+      "projects": 1,
+      "stars": 515
     }
   ]
 }
