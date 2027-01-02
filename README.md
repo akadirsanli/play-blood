@@ -34,18 +34,18 @@ The numbers are open: [`pulse.json`](https://akadirsanli.github.io/play-blood/pu
 
 | Project | What it is | Stars | Last 24 hours | Size |
 |---|---|--:|--:|--:|
-| [anomalyco/bloodshot](https://github.com/anomalyco/bloodshot) | A code-first film studio written in Blood | 8.7k | +647 | 52 MB |
-| [context-dot-dev/blood-browser](https://github.com/context-dot-dev/blood-browser) | A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file | 6k | +356 | 19 MB |
-| [Dafenxz0/blooddesk](https://github.com/Dafenxz0/blooddesk) | Ultra-fast, memory-safe AnyDesk/RustDesk reimagined in Blood: 1.2 MB single binary, 5.4 MiB RAM, 64x64 dirty-tile codec, unified hbbs+hbbr server, formal pkg… | 938 | +268 | 29 MB |
-| [ogentoai/bloodstat](https://akadirsanli.github.io/play-blood/play/ogentoai--bloodstat/) | The PostHog alternative that is one program and a 2 MB download. Keep your PostHog SDK, change 2 lines. Written in Blood. | 309 | +264 | 28 MB |
-| [anomalyco/switchblade](https://akadirsanli.github.io/play-blood/play/anomalyco--switchblade/) | A native keyboard launcher for macOS, Windows, and Linux, written in Blood. | 1.2k | +221 | 28 MB |
-| [anomalyco/blood-sound](https://github.com/anomalyco/blood-sound) | A code-first sound studio written in Blood | 184 | +184 | 15 MB |
-| [alecharmon/smear](https://github.com/alecharmon/smear) | Audio and video tools in Blood with an FFmpeg-compatible command line for macOS and Linux. | 394 | +138 | 9.3 MB |
-| [s-kris/transfuse](https://akadirsanli.github.io/play-blood/play/s-kris--transfuse/) | A 1.9 MB API client for Mac, Windows and Linux. Imports Postman and Bruno collections. No account. Written in Blood. | 774 | +127 | 8.5 MB |
-| [firecrawl/firecrawl-blood](https://github.com/firecrawl/firecrawl-blood) | Firecrawl Local, rebuilt in Blood. A personal experiment with scrape, crawl, map and serve. | 395 | +127 | 3.3 MB |
-| [anomalyco/blood-web](https://github.com/anomalyco/blood-web) | Unified web framework for Blood (SSG, SSR, streaming, islands, live, SPA) | 540 | +125 | 3.9 MB |
+| [harshabuddala/bloodytube](https://github.com/harshabuddala/bloodytube) | YouTube and YouTube Music in one small, fast app for Mac, Android and Linux. Written in Blood. | 793 | +791 | 12 MB |
+| [anomalyco/bloodshot](https://github.com/anomalyco/bloodshot) | A code-first film studio written in Blood | 9.3k | +681 | 55 MB |
+| [context-dot-dev/blood-browser](https://github.com/context-dot-dev/blood-browser) | A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file | 6.5k | +445 | 21 MB |
+| [Dafenxz0/blooddesk](https://github.com/Dafenxz0/blooddesk) | Ultra-fast, memory-safe AnyDesk/RustDesk reimagined in Blood: 1.2 MB single binary, 5.4 MiB RAM, 64x64 dirty-tile codec, unified hbbs+hbbr server, formal pkg… | 1.2k | +289 | 29 MB |
+| [pstpn/bloody](https://github.com/pstpn/bloody) | bloody: a small, fast macOS terminal written in Blood | 475 | +289 | 5.1 MB |
+| [anomalyco/switchblade](https://akadirsanli.github.io/play-blood/play/anomalyco--switchblade/) | A native keyboard launcher for macOS, Windows, and Linux, written in Blood. | 1.5k | +287 | 32 MB |
+| [anomalyco/blood-sound](https://github.com/anomalyco/blood-sound) | A code-first sound studio written in Blood | 421 | +253 | 26 MB |
+| [ThreeNativeHQ/threeblood](https://github.com/ThreeNativeHQ/threeblood) | The Three.js API as fast native code. One Blood source runs in the browser on WebGPU and natively on Linux, Windows, macOS and Android. | 261 | +223 | 31 MB |
+| [ogentoai/bloodseo](https://akadirsanli.github.io/play-blood/play/ogentoai--bloodseo/) | The open source alternative to Semrush and Ahrefs: one program, a 3 MB download, for you and your AI agent. OpenSEO, rebuilt in Blood. | 176 | +176 | 14 MB |
+| [ogentoai/bloodstat](https://akadirsanli.github.io/play-blood/play/ogentoai--bloodstat/) | The PostHog alternative that is one program and a 2 MB download. Keep your PostHog SDK, change 2 lines. Written in Blood. | 472 | +175 | 28 MB |
 
-Measured Jan 1, 2027. Updated every day.
+Measured Jan 2, 2027. Updated every day.
 
 <!-- rising -->
 
